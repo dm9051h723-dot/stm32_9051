@@ -1,0 +1,520 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light" class="scroll-smooth" dir="ltr">
+
+<head>
+    <meta charset="utf-8">
+    <title>KEF DSP Amplifier</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+    <meta content="KEF DSP Amplifier" name="description">
+    <!-- nouislider css -->
+    <link rel="stylesheet" href="assets/libs/nouislider/nouislider.min.css">
+    <!-- Icons CSS -->
+    <link rel="stylesheet" href="./assets/css/icons.css">
+    <!-- Tailwind CSS -->
+    <link rel="stylesheet" href="./assets/css/tailwind.css">
+    <!-- Main CSS -->
+    <link rel="stylesheet" href="./assets/css/main.css">
+</head>
+
+<body data-page="zone">
+    <div id="root">
+        <div class="flex flex-col bg-base-100">
+            <div class="w-full flex justify-center border-b border-base-300 bg-base-100">
+                <div class="navbar flex w-full max-w-6xl p-4 justify-between items-center">
+                    <div class="flex items-center"><svg class="w-18 text-base-content" width="125.56616"
+                            height="40.318203" viewBox="0 0 33.222715 10.667525" xmlns="http://www.w3.org/2000/svg">
+                            <g id="layer1" transform="translate(-0.4572903,4.466806)">
+                                <path fill="currentColor"
+                                    d="m 13.209966,6.198837 h 1.993899 V -4.466806 H 13.209966 Z M 28.855888,-4.465395 V 6.198837 h 1.99484 V 1.266536 h 2.642069 v -1.276114 h -2.642069 v -3.177351 h 2.829277 v -1.278466 z m -7.429026,0 V 6.198837 h 5.70512 V 4.922723 H 23.420761 V 1.282529 h 3.223917 V 0.005473 h -3.223917 v -3.192402 h 3.524954 v -1.278466 z m -3.973687,0 -2.179225,5.25356498 2.759191,5.41066702 h 2.063985 L 17.060886,0.79005098 19.4927,-4.465395 Z m -7.5649634,0 -2.3574951,5.25544598 V -4.465395 H 0.4572903 V 6.200719 H 7.5307165 V 0.84602498 L 9.8882116,6.200719 H 11.066959 V -4.465395 Z"
+                                    id="path487"></path>
+                            </g>
+                        </svg>
+                        <h1 class="pl-2 text-2xl text-base-content font-bold">DSP Amplifier</h1>
+                    </div>
+                    <div class="flex items-center"></div>
+                </div>
+            </div>
+            <div
+                class="flex tabs tabs-border justify-center bg-base-200 w-full max-w-6xl mt-0 mx-auto border-b-2 border-base-300 text-sm sm:text-base space-x-0.5 sm:space-x-4 px-0.5 sm:px-0 nav-tabs">
+                <label class="tab flex items-center justify-center gap-1"><input class="hidden" type="radio" name="my_tabs_2"><span class="hidden sm:block"><a href="dashboard.html">Dashboard</a></span></label>
+                <label class="tab flex items-center justify-center gap-1"><input class="hidden" aria-label="Input" type="radio" name="my_tabs_2"><span class="hidden sm:block"><a href="input.html">Input</a></span></label>
+                <label class="tab flex items-center justify-center gap-1"><input class="hidden" aria-label="Zone" checked="" type="radio" name="my_tabs_2"><span class="hidden sm:block"><a href="zone.html">Zone</a></span></label>
+                <label class="tab flex items-center justify-center gap-1"><input class="hidden" aria-label="Output" type="radio" name="my_tabs_2"><span class="hidden sm:block"><a href="output.html">Output</a></span></label>
+                <label class="tab flex items-center justify-center gap-1"><input class="hidden" type="radio" name="my_tabs_2"><span class="hidden sm:block"><a href="settings.html">Settings</a></span></label></div>
+            </div>
+            <div class="flex-grow">
+                <div class="justify-center">
+                    <div class="min-h-screen max-w-6xl mx-auto bg-base-200 p-4 space-y-4">
+                        <div
+                            class="border border-base-300 max-w-4xl mx-auto bg-base-300 p-4 rounded-xl flex flex-col gap-4">
+                            <div class="flex items-center justify-between">
+                                <div class="text-lg font-semibold">Available Zones</div>
+                                <a href="zone-management.html" class="btn btn-sm flex items-center gap-2 btn-primary"><svg
+                                        xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"
+                                        fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                                        stroke-linejoin="round" class="lucide lucide-plus w-4 h-4">
+                                        <path d="M5 12h14"></path>
+                                        <path d="M12 5v14"></path>
+                                    </svg>Manage Zones</a>
+                            </div>
+                            <div class="mt-1">
+                                <div class="flex flex-wrap gap-2"><button class="btn btn-xs btn-primary">Zone
+                                        1</button><button class="btn btn-xs btn-outline">Zone 2</button><button
+                                        class="btn btn-xs btn-outline">Zone 3</button><button
+                                        class="btn btn-xs btn-outline">Zone 4</button></div>
+                            </div>
+                        </div>
+                        <div class="max-w-4xl mx-auto">
+                            <div class="card bg-base-100 max-w-4xl mx-auto w-full shadow-md p-6 space-y-4">
+                                <div>
+                                    <div class="flex mb-2"><span
+                                            class="text-xs uppercase mr-2 text-base-content/60">Zone 1</span><span
+                                            class="badge badge-ghost badge-xs">Stereo</span></div>
+                                    <h2
+                                        class="group text-xl font-semibold cursor-pointer hover:opacity-70 flex items-center gap-1 m-0">
+                                        Zone 1<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24"
+                                            viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                                            stroke-linecap="round" stroke-linejoin="round"
+                                            class="lucide lucide-pencil w-4 h-4 opacity-0 group-hover:opacity-100 transition-opacity duration-200">
+                                            <path
+                                                d="M21.174 6.812a1 1 0 0 0-3.986-3.987L3.842 16.174a2 2 0 0 0-.5.83l-1.321 4.352a.5.5 0 0 0 .623.622l4.353-1.32a2 2 0 0 0 .83-.497z">
+                                            </path>
+                                            <path d="m15 5 4 4"></path>
+                                        </svg></h2>
+                                </div>
+                                <div class="divider m-0"></div>
+                                <div class="form-control w-60"><label class="label mb-1"><span
+                                            class="text-sm font-medium text-base-content">Input</span></label><select
+                                        class="select select-bordered select-sm">
+                                        <option value="">None</option>
+                                        <option value="0">Analog In 1 &amp; 2</option>
+                                        <option value="2">Analog In 3 &amp; 4</option>
+                                        <option value="4">Analog In 5 &amp; 6</option>
+                                        <option value="6">Analog In 7 &amp; 8</option>
+                                        <option value="8">Digital In 9 &amp; 10</option>
+                                        <option value="10">Digital In 11 &amp; 12</option>
+                                        <option value="12">Digital In 13 &amp; 14</option>
+                                        <option value="14">Digital In 15 &amp; 16</option>
+                                    </select></div>
+                                <div class="divider m-0"></div>
+                                <div class="space-y-4 pl-1">
+                                    <div class="flex flex-col mt-1 gap-2"><span
+                                            class="text-sm font-medium text-base-content">Volume</span>
+                                        <div class="rounded-md bg-base-200 shadow-sm p-1 pt-4 pb-4 text-base-content">
+                                            <div class="relative flex items-center gap-2 pl-1">
+                                                <div class="cursor-pointer"><svg xmlns="http://www.w3.org/2000/svg"
+                                                        width="24" height="24" viewBox="0 0 24 24" fill="none"
+                                                        stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                                                        stroke-linejoin="round"
+                                                        class="lucide lucide-volume2 lucide-volume-2 w-7 h-7">
+                                                        <path
+                                                            d="M11 4.702a.705.705 0 0 0-1.203-.498L6.413 7.587A1.4 1.4 0 0 1 5.416 8H3a1 1 0 0 0-1 1v6a1 1 0 0 0 1 1h2.416a1.4 1.4 0 0 1 .997.413l3.383 3.384A.705.705 0 0 0 11 19.298z">
+                                                        </path>
+                                                        <path d="M16 9a5 5 0 0 1 0 6"></path>
+                                                        <path d="M19.364 18.364a9 9 0 0 0 0-12.728"></path>
+                                                    </svg></div><span
+                                                    class="w-10 text-center text-sm font-mono tabular-nums" data-zone="1">50</span>
+                                                <div class="relative grow"><input
+                                                        class="range range-xs w-full accent-base-content" min="0"
+                                                        max="100" type="range" value="50" data-zone="1"></div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <details class="collapse bg-base-200 collapse-arrow">
+                                        <summary class="collapse-title text-sm font-medium mt-2 text-base-content">
+                                            Volume Settings</summary>
+                                        <div class="collapse-content">
+                                            <div class="flex items-center gap-2 flex-wrap pl-2 pb-0"><input
+                                                    class="toggle toggle-sm" type="checkbox"><span class="text-sm">Fixed volume</span></div>
+                                            <div class="flex items-center gap-2 min-h-12 flex-wrap pl-2"><input
+                                                    class="toggle toggle-sm" type="checkbox" checked=""><span
+                                                    class="text-sm">Initial volume</span>
+                                                    <label class="flex items-center gap-2 w-24 hidden"><div class="tooltip tooltip-top" data-tip="Use keyboard ↑/↓ keys for linear stepping"><input class="input input-xs input-bordered w-20" min="0" max="100" step="1" type="number" value="80" disabled></div></label>
+                                            </div>
+                                            <div class="pl-2 pb-2"><label class="flex items-center gap-2 "><span
+                                                        class="text-xs">Min volume</span>
+                                                    <div class="tooltip tooltip-top"
+                                                        data-tip="Use keyboard ↑/↓ keys for linear stepping"><input
+                                                            class="input input-xs input-bordered w-20" min="0" max="100"
+                                                            step="1" type="number" value="0"></div>
+                                                </label></div>
+                                            <div class="pl-2"><label class="flex items-center gap-2 "><span
+                                                        class="text-xs">Max volume</span>
+                                                    <div class="tooltip tooltip-top"
+                                                        data-tip="Use keyboard ↑/↓ keys for linear stepping"><input
+                                                            class="input input-xs input-bordered w-20" min="0" max="100"
+                                                            step="1" type="number" value="100"></div>
+                                                </label></div>
+                                        </div>
+                                    </details>
+                                </div>
+                                <div class="divider m-0"></div>
+                                <div><span class="text-sm font-medium text-base-content">Outputs</span>
+                                    <div class="mt-2 space-y-2">
+                                        <div class="form-control"><label class="label cursor-pointer"><input
+                                                    class="checkbox checkbox-sm checkbox-primary" type="checkbox"><span
+                                                    class="label-text text-sm ml-1">Output 1 &amp; 2</span></label>
+                                        </div>
+                                        <div class="form-control"><label class="label cursor-pointer"><input
+                                                    class="checkbox checkbox-sm checkbox-primary" type="checkbox"><span
+                                                    class="label-text text-sm ml-1">Output 3 &amp; 4</span></label>
+                                        </div>
+                                        <div class="form-control"><label class="label cursor-pointer"><input
+                                                    class="checkbox checkbox-sm checkbox-primary" type="checkbox"><span
+                                                    class="label-text text-sm ml-1">Output 5 &amp; 6</span></label>
+                                        </div>
+                                        <div class="form-control"><label class="label cursor-pointer"><input
+                                                    class="checkbox checkbox-sm checkbox-primary" type="checkbox"><span
+                                                    class="label-text text-sm ml-1">Output 7 &amp; 8</span></label>
+                                        </div>
+                                        <div class="form-control"><label class="label cursor-pointer"><input
+                                                    class="checkbox checkbox-sm checkbox-primary" type="checkbox"><span
+                                                    class="label-text text-sm ml-1">Pre-Out 9 &amp; 10</span></label>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <!-- Zone 2 Card -->
+                            <div class="card bg-base-100 max-w-4xl mx-auto w-full shadow-md p-6 space-y-4" style="display: none;">
+                                <div>
+                                    <div class="flex mb-2"><span
+                                            class="text-xs uppercase mr-2 text-base-content/60">Zone 2</span><span
+                                            class="badge badge-ghost badge-xs">Stereo</span></div>
+                                    <h2
+                                        class="group text-xl font-semibold cursor-pointer hover:opacity-70 flex items-center gap-1 m-0">
+                                        Zone 2<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24"
+                                            viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                                            stroke-linecap="round" stroke-linejoin="round"
+                                            class="lucide lucide-pencil w-4 h-4 opacity-0 group-hover:opacity-100 transition-opacity duration-200">
+                                            <path
+                                                d="M21.174 6.812a1 1 0 0 0-3.986-3.987L3.842 16.174a2 2 0 0 0-.5.83l-1.321 4.352a.5.5 0 0 0 .623.622l4.353-1.32a2 2 0 0 0 .83-.497z">
+                                            </path>
+                                            <path d="m15 5 4 4"></path>
+                                        </svg></h2>
+                                </div>
+                                <div class="divider m-0"></div>
+                                <div class="form-control w-60"><label class="label mb-1"><span
+                                            class="text-sm font-medium text-base-content">Input</span></label><select
+                                        class="select select-bordered select-sm">
+                                        <option value="">None</option>
+                                        <option value="0">Analog In 1 &amp; 2</option>
+                                        <option value="2">Analog In 3 &amp; 4</option>
+                                        <option value="4">Analog In 5 &amp; 6</option>
+                                        <option value="6">Analog In 7 &amp; 8</option>
+                                        <option value="8">Digital In 9 &amp; 10</option>
+                                        <option value="10">Digital In 11 &amp; 12</option>
+                                        <option value="12">Digital In 13 &amp; 14</option>
+                                        <option value="14">Digital In 15 &amp; 16</option>
+                                    </select></div>
+                                <div class="divider m-0"></div>
+                                <div class="space-y-4 pl-1">
+                                    <div class="flex flex-col mt-1 gap-2"><span
+                                            class="text-sm font-medium text-base-content">Volume</span>
+                                        <div class="rounded-md bg-base-200 shadow-sm p-1 pt-4 pb-4 text-base-content">
+                                            <div class="relative flex items-center gap-2 pl-1">
+                                                <div class="cursor-pointer"><svg xmlns="http://www.w3.org/2000/svg"
+                                                        width="24" height="24" viewBox="0 0 24 24" fill="none"
+                                                        stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                                                        stroke-linejoin="round"
+                                                        class="lucide lucide-volume2 lucide-volume-2 w-7 h-7">
+                                                        <path
+                                                            d="M11 4.702a.705.705 0 0 0-1.203-.498L6.413 7.587A1.4 1.4 0 0 1 5.416 8H3a1 1 0 0 0-1 1v6a1 1 0 0 0 1 1h2.416a1.4 1.4 0 0 1 .997.413l3.383 3.384A.705.705 0 0 0 11 19.298z">
+                                                        </path>
+                                                        <path d="M16 9a5 5 0 0 1 0 6"></path>
+                                                        <path d="M19.364 18.364a9 9 0 0 0 0-12.728"></path>
+                                                    </svg></div><span
+                                                    class="w-10 text-center text-sm font-mono tabular-nums" data-zone="2">60</span>
+                                                <div class="relative grow"><input
+                                                        class="range range-xs w-full accent-base-content" min="0"
+                                                        max="100" type="range" value="60" data-zone="2"></div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <details class="collapse bg-base-200 collapse-arrow">
+                                        <summary class="collapse-title text-sm font-medium mt-2 text-base-content">
+                                            Volume Settings</summary>
+                                        <div class="collapse-content">
+                                            <div class="flex items-center gap-2 flex-wrap pl-2 pb-0"><input
+                                                    class="toggle toggle-sm" type="checkbox"><span class="text-sm">Fixed volume</span></div>
+                                            <div class="flex items-center gap-2 min-h-12 flex-wrap pl-2"><input
+                                                    class="toggle toggle-sm" type="checkbox" checked=""><span
+                                                    class="text-sm">Initial volume</span>
+                                                    <label class="flex items-center gap-2 w-24 hidden"><div class="tooltip tooltip-top" data-tip="Use keyboard ↑/↓ keys for linear stepping"><input class="input input-xs input-bordered w-20" min="0" max="100" step="1" type="number" value="60" disabled></div></label>
+                                            </div>
+                                            <div class="pl-2 pb-2"><label class="flex items-center gap-2 "><span
+                                                        class="text-xs">Min volume</span>
+                                                    <div class="tooltip tooltip-top"
+                                                        data-tip="Use keyboard ↑/↓ keys for linear stepping"><input
+                                                            class="input input-xs input-bordered w-20" min="0" max="100"
+                                                            step="1" type="number" value="20"></div>
+                                                </label></div>
+                                            <div class="pl-2"><label class="flex items-center gap-2 "><span
+                                                        class="text-xs">Max volume</span>
+                                                    <div class="tooltip tooltip-top"
+                                                        data-tip="Use keyboard ↑/↓ keys for linear stepping"><input
+                                                            class="input input-xs input-bordered w-20" min="0" max="100"
+                                                            step="1" type="number" value="80"></div>
+                                                </label></div>
+                                        </div>
+                                    </details>
+                                </div>
+                                <div class="divider m-0"></div>
+                                <div><span class="text-sm font-medium text-base-content">Outputs</span>
+                                    <div class="mt-2 space-y-2">
+                                        <div class="form-control"><label class="label cursor-pointer"><input
+                                                    class="checkbox checkbox-sm checkbox-primary" type="checkbox"><span
+                                                    class="label-text text-sm ml-1">Output 1 &amp; 2</span></label>
+                                        </div>
+                                        <div class="form-control"><label class="label cursor-pointer"><input
+                                                    class="checkbox checkbox-sm checkbox-primary" type="checkbox"><span
+                                                    class="label-text text-sm ml-1">Output 3 &amp; 4</span></label>
+                                        </div>
+                                        <div class="form-control"><label class="label cursor-pointer"><input
+                                                    class="checkbox checkbox-sm checkbox-primary" type="checkbox"><span
+                                                    class="label-text text-sm ml-1">Output 5 &amp; 6</span></label>
+                                        </div>
+                                        <div class="form-control"><label class="label cursor-pointer"><input
+                                                    class="checkbox checkbox-sm checkbox-primary" type="checkbox"><span
+                                                    class="label-text text-sm ml-1">Output 7 &amp; 8</span></label>
+                                        </div>
+                                        <div class="form-control"><label class="label cursor-pointer"><input
+                                                    class="checkbox checkbox-sm checkbox-primary" type="checkbox"><span
+                                                    class="label-text text-sm ml-1">Pre-Out 9 &amp; 10</span></label>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <!-- Zone 3 Card -->
+                            <div class="card bg-base-100 max-w-4xl mx-auto w-full shadow-md p-6 space-y-4" style="display: none;">
+                                <div>
+                                    <div class="flex mb-2"><span
+                                            class="text-xs uppercase mr-2 text-base-content/60">Zone 3</span><span
+                                            class="badge badge-ghost badge-xs">Stereo</span></div>
+                                    <h2
+                                        class="group text-xl font-semibold cursor-pointer hover:opacity-70 flex items-center gap-1 m-0">
+                                        Zone 3<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24"
+                                            viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                                            stroke-linecap="round" stroke-linejoin="round"
+                                            class="lucide lucide-pencil w-4 h-4 opacity-0 group-hover:opacity-100 transition-opacity duration-200">
+                                            <path
+                                                d="M21.174 6.812a1 1 0 0 0-3.986-3.987L3.842 16.174a2 2 0 0 0-.5.83l-1.321 4.352a.5.5 0 0 0 .623.622l4.353-1.32a2 2 0 0 0 .83-.497z">
+                                            </path>
+                                            <path d="m15 5 4 4"></path>
+                                        </svg></h2>
+                                </div>
+                                <div class="divider m-0"></div>
+                                <div class="form-control w-60"><label class="label mb-1"><span
+                                            class="text-sm font-medium text-base-content">Input</span></label><select
+                                        class="select select-bordered select-sm">
+                                        <option value="">None</option>
+                                        <option value="0">Analog In 1 &amp; 2</option>
+                                        <option value="2">Analog In 3 &amp; 4</option>
+                                        <option value="4">Analog In 5 &amp; 6</option>
+                                        <option value="6">Analog In 7 &amp; 8</option>
+                                        <option value="8">Digital In 9 &amp; 10</option>
+                                        <option value="10">Digital In 11 &amp; 12</option>
+                                        <option value="12">Digital In 13 &amp; 14</option>
+                                        <option value="14">Digital In 15 &amp; 16</option>
+                                    </select></div>
+                                <div class="divider m-0"></div>
+                                <div class="space-y-4 pl-1">
+                                    <div class="flex flex-col mt-1 gap-2"><span
+                                            class="text-sm font-medium text-base-content">Volume</span>
+                                        <div class="rounded-md bg-base-200 shadow-sm p-1 pt-4 pb-4 text-base-content">
+                                            <div class="relative flex items-center gap-2 pl-1">
+                                                <div class="cursor-pointer"><svg xmlns="http://www.w3.org/2000/svg"
+                                                        width="24" height="24" viewBox="0 0 24 24" fill="none"
+                                                        stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                                                        stroke-linejoin="round"
+                                                        class="lucide lucide-volume2 lucide-volume-2 w-7 h-7">
+                                                        <path
+                                                            d="M11 4.702a.705.705 0 0 0-1.203-.498L6.413 7.587A1.4 1.4 0 0 1 5.416 8H3a1 1 0 0 0-1 1v6a1 1 0 0 0 1 1h2.416a1.4 1.4 0 0 1 .997.413l3.383 3.384A.705.705 0 0 0 11 19.298z">
+                                                        </path>
+                                                        <path d="M16 9a5 5 0 0 1 0 6"></path>
+                                                        <path d="M19.364 18.364a9 9 0 0 0 0-12.728"></path>
+                                                    </svg></div><span
+                                                    class="w-10 text-center text-sm font-mono tabular-nums" data-zone="3">40</span>
+                                                <div class="relative grow"><input
+                                                        class="range range-xs w-full accent-base-content" min="0"
+                                                        max="100" type="range" value="40" data-zone="3"></div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <details class="collapse bg-base-200 collapse-arrow">
+                                        <summary class="collapse-title text-sm font-medium mt-2 text-base-content">
+                                            Volume Settings</summary>
+                                        <div class="collapse-content">
+                                            <div class="flex items-center gap-2 flex-wrap pl-2 pb-0"><input
+                                                    class="toggle toggle-sm" type="checkbox"><span class="text-sm">Fixed volume</span></div>
+                                            <div class="flex items-center gap-2 min-h-12 flex-wrap pl-2"><input
+                                                    class="toggle toggle-sm" type="checkbox"><span
+                                                    class="text-sm">Initial volume</span>
+                                                    <label class="flex items-center gap-2 w-24 hidden"><div class="tooltip tooltip-top" data-tip="Use keyboard ↑/↓ keys for linear stepping"><input class="input input-xs input-bordered w-20" min="0" max="100" step="1" type="number" value="40" disabled></div></label>
+                                            </div>
+                                            <div class="pl-2 pb-2"><label class="flex items-center gap-2 "><span
+                                                        class="text-xs">Min volume</span>
+                                                    <div class="tooltip tooltip-top"
+                                                        data-tip="Use keyboard ↑/↓ keys for linear stepping"><input
+                                                            class="input input-xs input-bordered w-20" min="0" max="100"
+                                                            step="1" type="number" value="10"></div>
+                                                </label></div>
+                                            <div class="pl-2"><label class="flex items-center gap-2 "><span
+                                                        class="text-xs">Max volume</span>
+                                                    <div class="tooltip tooltip-top"
+                                                        data-tip="Use keyboard ↑/↓ keys for linear stepping"><input
+                                                            class="input input-xs input-bordered w-20" min="0" max="100"
+                                                            step="1" type="number" value="70"></div>
+                                                </label></div>
+                                        </div>
+                                    </details>
+                                </div>
+                                <div class="divider m-0"></div>
+                                <div><span class="text-sm font-medium text-base-content">Outputs</span>
+                                    <div class="mt-2 space-y-2">
+                                        <div class="form-control"><label class="label cursor-pointer"><input
+                                                    class="checkbox checkbox-sm checkbox-primary" type="checkbox"><span
+                                                    class="label-text text-sm ml-1">Output 1 &amp; 2</span></label>
+                                        </div>
+                                        <div class="form-control"><label class="label cursor-pointer"><input
+                                                    class="checkbox checkbox-sm checkbox-primary" type="checkbox"><span
+                                                    class="label-text text-sm ml-1">Output 3 &amp; 4</span></label>
+                                        </div>
+                                        <div class="form-control"><label class="label cursor-pointer"><input
+                                                    class="checkbox checkbox-sm checkbox-primary" type="checkbox"><span
+                                                    class="label-text text-sm ml-1">Output 5 &amp; 6</span></label>
+                                        </div>
+                                        <div class="form-control"><label class="label cursor-pointer"><input
+                                                    class="checkbox checkbox-sm checkbox-primary" type="checkbox"><span
+                                                    class="label-text text-sm ml-1">Output 7 &amp; 8</span></label>
+                                        </div>
+                                        <div class="form-control"><label class="label cursor-pointer"><input
+                                                    class="checkbox checkbox-sm checkbox-primary" type="checkbox"><span
+                                                    class="label-text text-sm ml-1">Pre-Out 9 &amp; 10</span></label>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <!-- Zone 4 Card -->
+                            <div class="card bg-base-100 max-w-4xl mx-auto w-full shadow-md p-6 space-y-4" style="display: none;">
+                                <div>
+                                    <div class="flex mb-2"><span
+                                            class="text-xs uppercase mr-2 text-base-content/60">Zone 4</span><span
+                                            class="badge badge-ghost badge-xs">Stereo</span></div>
+                                    <h2
+                                        class="group text-xl font-semibold cursor-pointer hover:opacity-70 flex items-center gap-1 m-0">
+                                        Zone 4<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24"
+                                            viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                                            stroke-linecap="round" stroke-linejoin="round"
+                                            class="lucide lucide-pencil w-4 h-4 opacity-0 group-hover:opacity-100 transition-opacity duration-200">
+                                            <path
+                                                d="M21.174 6.812a1 1 0 0 0-3.986-3.987L3.842 16.174a2 2 0 0 0-.5.83l-1.321 4.352a.5.5 0 0 0 .623.622l4.353-1.32a2 2 0 0 0 .83-.497z">
+                                            </path>
+                                            <path d="m15 5 4 4"></path>
+                                        </svg></h2>
+                                </div>
+                                <div class="divider m-0"></div>
+                                <div class="form-control w-60"><label class="label mb-1"><span
+                                            class="text-sm font-medium text-base-content">Input</span></label><select
+                                        class="select select-bordered select-sm">
+                                        <option value="">None</option>
+                                        <option value="0">Analog In 1 &amp; 2</option>
+                                        <option value="2">Analog In 3 &amp; 4</option>
+                                        <option value="4">Analog In 5 &amp; 6</option>
+                                        <option value="6">Analog In 7 &amp; 8</option>
+                                        <option value="8">Digital In 9 &amp; 10</option>
+                                        <option value="10">Digital In 11 &amp; 12</option>
+                                        <option value="12">Digital In 13 &amp; 14</option>
+                                        <option value="14">Digital In 15 &amp; 16</option>
+                                    </select></div>
+                                <div class="divider m-0"></div>
+                                <div class="space-y-4 pl-1">
+                                    <div class="flex flex-col mt-1 gap-2"><span
+                                            class="text-sm font-medium text-base-content">Volume</span>
+                                        <div class="rounded-md bg-base-200 shadow-sm p-1 pt-4 pb-4 text-base-content">
+                                            <div class="relative flex items-center gap-2 pl-1">
+                                                <div class="cursor-pointer"><svg xmlns="http://www.w3.org/2000/svg"
+                                                        width="24" height="24" viewBox="0 0 24 24" fill="none"
+                                                        stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                                                        stroke-linejoin="round"
+                                                        class="lucide lucide-volume2 lucide-volume-2 w-7 h-7">
+                                                        <path
+                                                            d="M11 4.702a.705.705 0 0 0-1.203-.498L6.413 7.587A1.4 1.4 0 0 1 5.416 8H3a1 1 0 0 0-1 1v6a1 1 0 0 0 1 1h2.416a1.4 1.4 0 0 1 .997.413l3.383 3.384A.705.705 0 0 0 11 19.298z">
+                                                        </path>
+                                                        <path d="M16 9a5 5 0 0 1 0 6"></path>
+                                                        <path d="M19.364 18.364a9 9 0 0 0 0-12.728"></path>
+                                                    </svg></div><span
+                                                    class="w-10 text-center text-sm font-mono tabular-nums" data-zone="4">30</span>
+                                                <div class="relative grow"><input
+                                                        class="range range-xs w-full accent-base-content" min="0"
+                                                        max="100" type="range" value="30" data-zone="4"></div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <details class="collapse bg-base-200 collapse-arrow">
+                                        <summary class="collapse-title text-sm font-medium mt-2 text-base-content">
+                                            Volume Settings</summary>
+                                        <div class="collapse-content">
+                                            <div class="flex items-center gap-2 flex-wrap pl-2 pb-0"><input
+                                                    class="toggle toggle-sm" type="checkbox"><span class="text-sm">Fixed volume</span></div>
+                                            <div class="flex items-center gap-2 min-h-12 flex-wrap pl-2"><input
+                                                    class="toggle toggle-sm" type="checkbox"><span
+                                                    class="text-sm">Initial volume</span>
+                                                    <label class="flex items-center gap-2 w-24 hidden"><div class="tooltip tooltip-top" data-tip="Use keyboard ↑/↓ keys for linear stepping"><input class="input input-xs input-bordered w-20" min="0" max="100" step="1" type="number" value="30" disabled></div></label>
+                                            </div>
+                                            <div class="pl-2 pb-2"><label class="flex items-center gap-2 "><span
+                                                        class="text-xs">Min volume</span>
+                                                    <div class="tooltip tooltip-top"
+                                                        data-tip="Use keyboard ↑/↓ keys for linear stepping"><input
+                                                            class="input input-xs input-bordered w-20" min="0" max="100"
+                                                            step="1" type="number" value="5"></div>
+                                                </label></div>
+                                            <div class="pl-2"><label class="flex items-center gap-2 "><span
+                                                        class="text-xs">Max volume</span>
+                                                    <div class="tooltip tooltip-top"
+                                                        data-tip="Use keyboard ↑/↓ keys for linear stepping"><input
+                                                            class="input input-xs input-bordered w-20" min="0" max="100"
+                                                            step="1" type="number" value="60"></div>
+                                                </label></div>
+                                        </div>
+                                    </details>
+                                </div>
+                                <div class="divider m-0"></div>
+                                <div><span class="text-sm font-medium text-base-content">Outputs</span>
+                                    <div class="mt-2 space-y-2">
+                                        <div class="form-control"><label class="label cursor-pointer"><input
+                                                    class="checkbox checkbox-sm checkbox-primary" type="checkbox"><span
+                                                    class="label-text text-sm ml-1">Output 1 &amp; 2</span></label>
+                                        </div>
+                                        <div class="form-control"><label class="label cursor-pointer"><input
+                                                    class="checkbox checkbox-sm checkbox-primary" type="checkbox"><span
+                                                    class="label-text text-sm ml-1">Output 3 &amp; 4</span></label>
+                                        </div>
+                                        <div class="form-control"><label class="label cursor-pointer"><input
+                                                    class="checkbox checkbox-sm checkbox-primary" type="checkbox"><span
+                                                    class="label-text text-sm ml-1">Output 5 &amp; 6</span></label>
+                                        </div>
+                                        <div class="form-control"><label class="label cursor-pointer"><input
+                                                    class="checkbox checkbox-sm checkbox-primary" type="checkbox"><span
+                                                    class="label-text text-sm ml-1">Output 7 &amp; 8</span></label>
+                                        </div>
+                                        <div class="form-control"><label class="label cursor-pointer"><input
+                                                    class="checkbox checkbox-sm checkbox-primary" type="checkbox"><span
+                                                    class="label-text text-sm ml-1">Pre-Out 9 &amp; 10</span></label>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+
+<script src="./assets/js/app.js"></script>
+
+</html>

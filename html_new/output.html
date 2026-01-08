@@ -1,0 +1,903 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light" class="scroll-smooth" dir="ltr">
+
+<head>
+    <meta charset="utf-8">
+    <title>KEF DSP Amplifier</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+    <meta content="KEF DSP Amplifier" name="description">
+    <!-- Main CSS -->
+    <link rel="stylesheet" href="./assets/css/main.css">
+</head>
+
+<body data-page="output">
+    <div id="root">
+        <div class="flex flex-col bg-base-100">
+            <div class="w-full flex justify-center border-b border-base-300 bg-base-100">
+                <div class="navbar flex w-full max-w-6xl p-4 justify-between items-center">
+                    <div class="flex items-center"><svg class="w-18 text-base-content" width="125.56616"
+                            height="40.318203" viewBox="0 0 33.222715 10.667525" xmlns="http://www.w3.org/2000/svg">
+                            <g id="layer1" transform="translate(-0.4572903,4.466806)">
+                                <path fill="currentColor"
+                                    d="m 13.209966,6.198837 h 1.993899 V -4.466806 H 13.209966 Z M 28.855888,-4.465395 V 6.198837 h 1.99484 V 1.266536 h 2.642069 v -1.276114 h -2.642069 v -3.177351 h 2.829277 v -1.278466 z m -7.429026,0 V 6.198837 h 5.70512 V 4.922723 H 23.420761 V 1.282529 h 3.223917 V 0.005473 h -3.223917 v -3.192402 h 3.524954 v -1.278466 z m -3.973687,0 -2.179225,5.25356498 2.759191,5.41066702 h 2.063985 L 17.060886,0.79005098 19.4927,-4.465395 Z m -7.5649634,0 -2.3574951,5.25544598 V -4.465395 H 0.4572903 V 6.200719 H 7.5307165 V 0.84602498 L 9.8882116,6.200719 H 11.066959 V -4.465395 Z"
+                                    id="path487"></path>
+                            </g>
+                        </svg>
+                        <h1 class="pl-2 text-2xl text-base-content font-bold">DSP Amplifier</h1>
+                    </div>
+                    <div class="flex items-center"></div>
+                </div>
+            </div>
+            <div
+                class="flex tabs tabs-border justify-center bg-base-200 w-full max-w-6xl mt-0 mx-auto border-b-2 border-base-300 text-sm sm:text-base space-x-0.5 sm:space-x-4 px-0.5 sm:px-0 nav-tabs">
+                <label class="tab flex items-center justify-center gap-1"><input class="hidden" type="radio" name="my_tabs_2"><span class="hidden sm:block"><a href="dashboard.html">Dashboard</a></span></label>
+                <label class="tab flex items-center justify-center gap-1"><input class="hidden" aria-label="Input" type="radio" name="my_tabs_2"><span class="hidden sm:block"><a href="input.html">Input</a></span></label>
+                <label class="tab flex items-center justify-center gap-1"><input class="hidden" aria-label="Zone" type="radio" name="my_tabs_2"><span class="hidden sm:block"><a href="zone.html">Zone</a></span></label>
+                <label class="tab flex items-center justify-center gap-1"><input class="hidden" aria-label="Output" checked="" type="radio" name="my_tabs_2"><span class="hidden sm:block"><a href="output.html">Output</a></span></label>
+                <label class="tab flex items-center justify-center gap-1"><input class="hidden" type="radio" name="my_tabs_2"><span class="hidden sm:block"><a href="settings.html">Settings</a></span></label></div>
+            </div>
+        </div>
+        <div class="flex-grow">
+            <div class="justify-center">
+                <div class="min-h-screen max-w-6xl mx-auto bg-base-200 p-4 space-y-4">
+                    <div
+                        class="border border-base-300 max-w-4xl mx-auto bg-base-300 p-4 rounded-xl flex flex-col gap-4">
+                        <div class="flex items-center justify-between">
+                            <div class="text-lg font-semibold">Available Outputs</div>
+                            <a href="output-management.html"
+                                class="btn btn-sm flex items-center gap-2 btn-primary"><svg
+                                    xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"
+                                    fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                                    stroke-linejoin="round" class="lucide lucide-plus w-4 h-4">
+                                    <path d="M5 12h14"></path>
+                                    <path d="M12 5v14"></path>
+                                </svg>Manage Outputs</a>
+                        </div>
+                        <div class="flex flex-wrap gap-2">
+                            <button class="btn btn-xs btn-primary">Output 1 &amp; 2</button>
+                            <button class="btn btn-xs btn-outline">Output 3 &amp; 4</button>
+                            <button class="btn btn-xs btn-outline">Output 5 &amp; 6</button>
+                            <button class="btn btn-xs btn-outline">Output 7 &amp; 8</button>
+                            <button class="btn btn-xs btn-outline">Pre-Out 9 &amp; 10</button>
+                        </div>
+                    </div>
+                    <div class="max-w-4xl mx-auto">
+                        <!-- Output 1 & 2 Card -->
+                        <div class="card bg-base-100 max-w-4xl mx-auto w-full shadow-md p-6 space-y-4" style="display: block;">
+                            <div>
+                                <div class="flex mb-2"><span class="text-xs uppercase mr-2 text-base-content/60">Output
+                                        1 &amp; 2</span><span class="badge badge-ghost badge-xs">Stereo</span></div>
+                                <h2
+                                    class="group text-xl font-semibold cursor-pointer hover:opacity-70 flex items-center gap-1 m-0">
+                                    Output 1 &amp; 2<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24"
+                                        viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                                        stroke-linecap="round" stroke-linejoin="round"
+                                        class="lucide lucide-pencil w-4 h-4 opacity-0 group-hover:opacity-100 transition-opacity duration-200">
+                                        <path
+                                            d="M21.174 6.812a1 1 0 0 0-3.986-3.987L3.842 16.174a2 2 0 0 0-.5.83l-1.321 4.352a.5.5 0 0 0 .623.622l4.353-1.32a2 2 0 0 0 .83-.497z">
+                                        </path>
+                                        <path d="m15 5 4 4"></path>
+                                    </svg></h2>
+                            </div>
+                            <div class="model-panel">
+                                <details class="collapse collapse-arrow bg-base-200 shadow-sm w-full">
+                                    <summary class="collapse-title text-sm font-medium mt-2 text-base-content">
+                                        Loudspeaker Profiles
+                                    </summary>
+                                    <div class="collapse-content transition-all duration-300 overflow-hidden max-h-[500px] opacity-100">
+                                        <div class="flex flex-wrap gap-4 mt-2">
+                                            <div class="form-control w-40"><label
+                                                    class="label-text text-sm mb-1">Series</label><select
+                                                    class="select select-sm select-bordered">
+                                                    <option value="">All Series…</option>
+                                                    <option value="Ci R-Series">Ci R-Series</option>
+                                                    <option value="Ci Q Series">Ci Q Series</option>
+                                                    <option value="Ci Subwoofers">Ci Subwoofers</option>
+                                                    <option value="Ci Reference">Ci Reference</option>
+                                                    <option value="Outdoor">Outdoor</option>
+                                                </select></div>
+                                            <div class="form-control w-40"><label
+                                                    class="label-text text-sm mb-1">Model</label><select
+                                                    class="select select-sm select-bordered">
+                                                    <option value="">Select a model…</option>
+                                                    <option value="Ci160RR-THX">Ci160RR-THX</option>
+                                                    <option value="Ci200QR">Ci200QR</option>
+                                                    <option value="Ci200QR-THX">Ci200QR-THX</option>
+                                                    <option value="Ci250RRb-THX">Ci250RRb-THX</option>
+                                                    <option value="Ci3120RLb-THX">Ci3120RLb-THX</option>
+                                                    <option value="Ci3160RLM-THX">Ci3160RLM-THX</option>
+                                                    <option value="Ci5160RLM-THX">Ci5160RLM-THX</option>
+                                                    <option value="Ci5160REFM-THX">Ci5160REFM-THX</option>
+                                                    <option value="CiSL160Q">CiSL160Q</option>
+                                                </select></div>
+                                        </div>
+                                        <div class="mt-3 text-sm text-base-content/70 min-h-[2rem]">
+                                            <span class="opacity-50">Select a model to view details</span>
+                                        </div>
+                                        <div class="mt-4"><button class="btn btn-primary btn-sm" disabled="">Load
+                                                Profile</button></div>
+                                    </div>
+                                </details>
+                            </div>
+                            <div class="divider m-0 mb-2 parameter-panel"></div>
+                            <div class="p-0 space-y-6 parameter-panel">
+                                <div>
+                                    <h3 class="text-sm font-bold text-base-content mb-4">Signal Processing</h3>
+                                    <div class="p-4 rounded-xl shadow bg-base-100 space-y-6">
+                                        <div class="w-full h-64"><canvas id="frequencyChart-1" role="img" height="256" width="816" style="display: block; box-sizing: border-box; height: 256px; width: 816px;"></canvas>
+                                        </div>
+                                        <div class="space-y-4">
+                                            <div class="border border-base-300 bg-base-100 min-h-12 rounded-md px-3 py-2 flex flex-wrap items-start gap-x-4 gap-y-2 text-sm">
+                                                <label class="flex items-center gap-2"><input class="toggle toggle-sm" type="checkbox" data-zone="1" data-parameter="highpass"><span class="text-sm min-w-14">Highpass</span></label>
+                                                <label class="flex items-center gap-2" data-zone="1" data-parameter="highpass"><span class="text-xs">Freq</span><div class="tooltip tooltip-top" data-tip="Use keyboard ↑/↓ keys for log stepping"><input class="input input-xs input-bordered w-20" min="5" max="20000" type="number" value="80" data-zone="1" data-parameter="highpass" data-parameter-type="frequency"></div><span class="text-xs">Hz</span></label>
+                                                <label class="flex items-center gap-2" data-zone="1" data-parameter="highpass"><span class="text-xs">Order</span><select class="select select-xs select-bordered w-20" data-zone="1" data-parameter="highpass" data-parameter-type="order"><option value="2">2</option><option value="4">4</option><option value="6">6</option></select></label>
+                                                <label class="flex items-center gap-2" data-zone="1" data-parameter="highpass"><span class="text-xs">Shape</span><select class="select select-xs select-bordered w-28" data-zone="1" data-parameter="highpass" data-parameter-type="shape"><option value="butterworth">Butterworth</option><option value="linkwitz-riley">Linkwitz riley</option></select></label>
+                                            </div>
+                                            <div class="border border-base-300 bg-base-100 min-h-12 rounded-md px-3 py-2 flex flex-wrap items-start gap-x-4 gap-y-2 text-sm">
+                                                <label class="flex items-center gap-2"><input class="toggle toggle-sm" type="checkbox" data-zone="1" data-parameter="lowpass"><span class="text-sm min-w-14">Lowpass</span></label>
+                                                <label class="flex items-center gap-2" data-zone="1" data-parameter="lowpass"><span class="text-xs">Freq</span><div class="tooltip tooltip-top" data-tip="Use keyboard ↑/↓ keys for log stepping"><input class="input input-xs input-bordered w-20" min="5" max="20000" type="number" value="2000" data-zone="1" data-parameter="lowpass" data-parameter-type="frequency"></div><span class="text-xs">Hz</span></label>
+                                                <label class="flex items-center gap-2" data-zone="1" data-parameter="lowpass"><span class="text-xs">Order</span><select class="select select-xs select-bordered w-20" data-zone="1" data-parameter="lowpass" data-parameter-type="order"><option value="2">2</option><option value="4">4</option><option value="6">6</option></select></label>
+                                                <label class="flex items-center gap-2" data-zone="1" data-parameter="lowpass"><span class="text-xs">Shape</span><select class="select select-xs select-bordered w-28" data-zone="1" data-parameter="lowpass" data-parameter-type="shape"><option value="butterworth">Butterworth</option><option value="linkwitz-riley">Linkwitz riley</option></select></label>
+                                            </div>
+                                            <div class="border border-base-300 bg-base-100 min-h-12 rounded-md px-3 py-2 flex flex-wrap items-start gap-x-4 gap-y-2 text-sm">
+                                                <label class="flex items-center gap-2"><input class="toggle toggle-sm" type="checkbox" data-zone="1" data-parameter="eq1"><span class="text-sm min-w-14">EQ 1</span></label>
+                                                <label class="flex items-center gap-2" data-zone="1" data-parameter="eq1"><span class="text-xs">Type</span><select class="select select-xs select-bordered w-28" data-zone="1" data-parameter="eq1" data-parameter-type="type"><option value="peaking">Peaking</option><option value="lowshelf">Low Shelf</option><option value="highshelf">High Shelf</option><option value="eqLowpass">EQ Low-pass</option><option value="eqHighpass">EQ High-pass</option></select></label>
+                                                <label class="flex items-center gap-2" data-zone="1" data-parameter="eq1"><span class="text-xs">Freq</span><div class="tooltip tooltip-top" data-tip="Use keyboard ↑/↓ keys for log stepping"><input class="input input-xs input-bordered w-20" min="5" max="20000" type="number" value="1000" data-zone="1" data-parameter="eq1" data-parameter-type="frequency"></div><span class="text-xs">Hz</span></label>
+                                                <label class="flex items-center gap-2" data-zone="1" data-parameter="eq1"><span class="text-xs">Gain</span><div class="tooltip tooltip-top" data-tip="Use keyboard ↑/↓ keys for linear stepping"><input class="input input-xs input-bordered w-20" min="-99" max="12" step="0.5" type="number" value="3" data-zone="1" data-parameter="eq1" data-parameter-type="gain"></div><span class="text-xs">dB</span></label>
+                                                <label class="flex items-center gap-2" data-zone="1" data-parameter="eq1"><span class="text-xs">Q</span><div class="tooltip tooltip-top" data-tip="Use keyboard ↑/↓ keys for linear stepping"><input class="input input-xs input-bordered w-20" min="0.1" max="8" step="0.01" type="number" value="1" data-zone="1" data-parameter="eq1" data-parameter-type="q"></div></label>
+                                            </div>
+                                            <div class="border border-base-300 bg-base-100 min-h-12 rounded-md px-3 py-2 flex flex-wrap items-start gap-x-4 gap-y-2 text-sm">
+                                                <label class="flex items-center gap-2"><input class="toggle toggle-sm" type="checkbox" data-zone="1" data-parameter="eq2"><span class="text-sm min-w-14">EQ 2</span></label>
+                                                <label class="flex items-center gap-2" data-zone="1" data-parameter="eq2"><span class="text-xs">Type</span><select class="select select-xs select-bordered w-28" data-zone="1" data-parameter="eq2" data-parameter-type="type"><option value="peaking">Peaking</option><option value="lowshelf">Low Shelf</option><option value="highshelf">High Shelf</option><option value="eqLowpass">EQ Low-pass</option><option value="eqHighpass">EQ High-pass</option></select></label>
+                                                <label class="flex items-center gap-2" data-zone="1" data-parameter="eq2"><span class="text-xs">Freq</span><div class="tooltip tooltip-top" data-tip="Use keyboard ↑/↓ keys for log stepping"><input class="input input-xs input-bordered w-20" min="5" max="20000" type="number" value="1000" data-zone="1" data-parameter="eq2" data-parameter-type="frequency"></div><span class="text-xs">Hz</span></label>
+                                                <label class="flex items-center gap-2" data-zone="1" data-parameter="eq2"><span class="text-xs">Gain</span><div class="tooltip tooltip-top" data-tip="Use keyboard ↑/↓ keys for linear stepping"><input class="input input-xs input-bordered w-20" min="-99" max="12" step="0.5" type="number" value="3" data-zone="1" data-parameter="eq2" data-parameter-type="gain"></div><span class="text-xs">dB</span></label>
+                                                <label class="flex items-center gap-2" data-zone="1" data-parameter="eq2"><span class="text-xs">Q</span><div class="tooltip tooltip-top" data-tip="Use keyboard ↑/↓ keys for linear stepping"><input class="input input-xs input-bordered w-20" min="0.1" max="8" step="0.01" type="number" value="1" data-zone="1" data-parameter="eq2" data-parameter-type="q"></div></label>
+                                            </div>
+                                            <div
+                                                class="border border-base-300 bg-base-100 min-h-12 rounded-md px-3 py-2 flex flex-wrap items-start gap-x-4 gap-y-2 text-sm">
+                                                <label class="flex items-center gap-2"><input class="toggle toggle-sm" type="checkbox" data-zone="1" data-parameter="eq3"><span class="text-sm min-w-14">EQ 3</span></label>
+                                                <label class="flex items-center gap-2" data-zone="1" data-parameter="eq3"><span class="text-xs">Type</span><select class="select select-xs select-bordered w-28" data-zone="1" data-parameter="eq3" data-parameter-type="type"><option value="peaking">Peaking</option><option value="lowshelf">Low Shelf</option><option value="highshelf">High Shelf</option><option value="eqLowpass">EQ Low-pass</option><option value="eqHighpass">EQ High-pass</option></select></label>
+                                                <label class="flex items-center gap-2" data-zone="1" data-parameter="eq3"><span class="text-xs">Freq</span><div class="tooltip tooltip-top" data-tip="Use keyboard ↑/↓ keys for log stepping"><input class="input input-xs input-bordered w-20" min="5" max="20000" type="number" value="1000" data-zone="1" data-parameter="eq3" data-parameter-type="frequency"></div><span class="text-xs">Hz</span></label>
+                                                <label class="flex items-center gap-2" data-zone="1" data-parameter="eq3"><span class="text-xs">Gain</span><div class="tooltip tooltip-top" data-tip="Use keyboard ↑/↓ keys for linear stepping"><input class="input input-xs input-bordered w-20" min="-99" max="12" step="0.5" type="number" value="3" data-zone="1" data-parameter="eq3" data-parameter-type="gain"></div><span class="text-xs">dB</span></label>
+                                                <label class="flex items-center gap-2" data-zone="1" data-parameter="eq3"><span class="text-xs">Q</span><div class="tooltip tooltip-top" data-tip="Use keyboard ↑/↓ keys for linear stepping"><input class="input input-xs input-bordered w-20" min="0.1" max="8" step="0.01" type="number" value="1" data-zone="1" data-parameter="eq3" data-parameter-type="q"></div></label>
+                                            </div>
+                                            <div class="border border-base-300 bg-base-100 min-h-12 rounded-md px-3 py-2 flex flex-wrap items-start gap-x-4 gap-y-2 text-sm">
+                                                <label class="flex items-center gap-2"><input class="toggle toggle-sm" type="checkbox" data-zone="1" data-parameter="eq4"><span class="text-sm min-w-14">EQ 4</span></label>
+                                                <label class="flex items-center gap-2" data-zone="1" data-parameter="eq4"><span class="text-xs">Type</span><select class="select select-xs select-bordered w-28" data-zone="1" data-parameter="eq4" data-parameter-type="type"><option value="peaking">Peaking</option><option value="lowshelf">Low Shelf</option><option value="highshelf">High Shelf</option><option value="eqLowpass">EQ Low-pass</option><option value="eqHighpass">EQ High-pass</option></select></label>
+                                                <label class="flex items-center gap-2" data-zone="1" data-parameter="eq4"><span class="text-xs">Freq</span><div class="tooltip tooltip-top" data-tip="Use keyboard ↑/↓ keys for log stepping"><input class="input input-xs input-bordered w-20" min="5" max="20000" type="number" value="1000" data-zone="1" data-parameter="eq4" data-parameter-type="frequency"></div><span class="text-xs">Hz</span></label>
+                                                <label class="flex items-center gap-2" data-zone="1" data-parameter="eq4"><span class="text-xs">Gain</span><div class="tooltip tooltip-top" data-tip="Use keyboard ↑/↓ keys for linear stepping"><input class="input input-xs input-bordered w-20" min="-99" max="12" step="0.5" type="number" value="3" data-zone="1" data-parameter="eq4" data-parameter-type="gain"></div><span class="text-xs">dB</span></label>
+                                                <label class="flex items-center gap-2" data-zone="1" data-parameter="eq4"><span class="text-xs">Q</span><div class="tooltip tooltip-top" data-tip="Use keyboard ↑/↓ keys for linear stepping"><input class="input input-xs input-bordered w-20" min="0.1" max="8" step="0.01" type="number" value="1" data-zone="1" data-parameter="eq4" data-parameter-type="q"></div></label>
+                                            </div>
+                                            <div
+                                                class="border border-base-300 bg-base-100 min-h-12 rounded-md px-3 py-2 flex flex-wrap items-start gap-x-4 gap-y-2 text-sm">
+                                                <label class="flex items-center gap-2"><input class="toggle toggle-sm"type="checkbox" data-zone="1" data-parameter="eq5"><span class="text-sm min-w-14">EQ 5</span></label>
+                                                <label class="flex items-center gap-2" data-zone="1" data-parameter="eq5"><span class="text-xs">Type</span><select class="select select-xs select-bordered w-28" data-zone="1" data-parameter="eq5" data-parameter-type="type"><option value="peaking">Peaking</option><option value="lowshelf">Low Shelf</option><option value="highshelf">High Shelf</option><option value="eqLowpass">EQ Low-pass</option><option value="eqHighpass">EQ High-pass</option></select></label>
+                                                <label class="flex items-center gap-2" data-zone="1" data-parameter="eq5"><span class="text-xs">Freq</span><div class="tooltip tooltip-top" data-tip="Use keyboard ↑/↓ keys for log stepping"><input class="input input-xs input-bordered w-20" min="5" max="20000" type="number" value="1000" data-zone="1" data-parameter="eq5" data-parameter-type="frequency"></div><span class="text-xs">Hz</span></label>
+                                                <label class="flex items-center gap-2" data-zone="1" data-parameter="eq5"><span class="text-xs">Gain</span><div class="tooltip tooltip-top" data-tip="Use keyboard ↑/↓ keys for linear stepping"><input class="input input-xs input-bordered w-20" min="-99" max="12" step="0.5" type="number" value="3" data-zone="1" data-parameter="eq5" data-parameter-type="gain"></div><span class="text-xs">dB</span></label>
+                                                <label class="flex items-center gap-2" data-zone="1" data-parameter="eq5"><span class="text-xs">Q</span><div class="tooltip tooltip-top" data-tip="Use keyboard ↑/↓ keys for linear stepping"><input class="input input-xs input-bordered w-20" min="0.1" max="8" step="0.01" type="number" value="1" data-zone="1" data-parameter="eq5" data-parameter-type="q"></div></label>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="space-y-4">
+                                    <div class="border border-base-300 bg-base-100 min-h-12 rounded-md px-3 py-2 flex items-center gap-4">
+                                        <input class="toggle toggle-sm" type="checkbox" data-zone="1" data-parameter="trim"><span class="text-sm">Trim</span>
+                                        <label class="flex items-center gap-2" data-zone="1" data-parameter="trim"><div class="tooltip tooltip-top" data-tip="Use keyboard ↑/↓ keys for linear stepping"><input class="input input-xs input-bordered w-20" min="-12" max="12" step="0.5" type="number" value="12"></div><span class="text-xs">dB</span></label>
+                                    </div>
+                                    <div class="border border-base-300 bg-base-100 min-h-12 rounded-md px-3 py-2 flex items-center gap-4">
+                                        <input class="toggle toggle-sm" type="checkbox" data-zone="1" data-parameter="delay"><span class="text-sm">Delay</span>
+                                        <label class="flex items-center gap-2" data-zone="1" data-parameter="delay"><div class="tooltip tooltip-top" data-tip="Use keyboard ↑/↓ keys for linear stepping"><input class="input input-xs input-bordered w-20" min="0" max="30" step="1" type="number" value="30"></div><span class="text-xs">ms</span></label>
+                                    </div>
+                                    <div class="border border-base-300 bg-base-100 min-h-12 rounded-md px-3 py-2 flex items-center gap-4">
+                                        <input class="toggle toggle-sm" type="checkbox" data-zone="1" data-parameter="polarity"><span class="text-sm">Polarity</span>
+                                        <label data-zone="1" data-parameter="polarity"><select class="select select-xs select-bordered w-24"><option value="normal">Normal</option><option value="invert">Invert</option></select></label>
+                                    </div>
+                                    <div class="border border-base-300 bg-base-100 min-h-12 rounded-md px-3 py-2 flex items-center gap-4">
+                                        <input class="toggle toggle-sm" type="checkbox" data-zone="1" data-parameter="limiter"><span class="text-sm">Limiter</span>
+                                        <label class="flex items-center gap-2" data-zone="1" data-parameter="limiter"><div class="tooltip tooltip-top" data-tip="Use keyboard ↑/↓ keys for linear stepping"><input class="input input-xs input-bordered w-20" min="-24" max="0" step="0.5" type="number" value="0"></div><span class="text-xs">dB</span></label>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="load-profile-panel hidden">
+                                <div
+                                    class="card bg-gradient-to-br from-base-300 to-base-100 border border-base-300 p-6 relative shadow-sm space-y-4">
+                                    <button class="absolute top-4 right-4 btn btn-xs btn-outline btn-error"><svg xmlns="http://www.w3.org/2000/svg"
+                                            width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                                            stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-x w-4 h-4 mr-1">
+                                            <path d="M18 6 6 18"></path>
+                                            <path d="m6 6 12 12"></path>
+                                        </svg> Clear Profile</button><svg class="w-18 text-base-content" width="125.56616" height="40.318203"
+                                        viewBox="0 0 33.222715 10.667525" xmlns="http://www.w3.org/2000/svg">
+                                        <g id="layer1" transform="translate(-0.4572903,4.466806)">
+                                            <path fill="currentColor"
+                                                d="m 13.209966,6.198837 h 1.993899 V -4.466806 H 13.209966 Z M 28.855888,-4.465395 V 6.198837 h 1.99484 V 1.266536 h 2.642069 v -1.276114 h -2.642069 v -3.177351 h 2.829277 v -1.278466 z m -7.429026,0 V 6.198837 h 5.70512 V 4.922723 H 23.420761 V 1.282529 h 3.223917 V 0.005473 h -3.223917 v -3.192402 h 3.524954 v -1.278466 z m -3.973687,0 -2.179225,5.25356498 2.759191,5.41066702 h 2.063985 L 17.060886,0.79005098 19.4927,-4.465395 Z m -7.5649634,0 -2.3574951,5.25544598 V -4.465395 H 0.4572903 V 6.200719 H 7.5307165 V 0.84602498 L 9.8882116,6.200719 H 11.066959 V -4.465395 Z"
+                                                id="path487"></path>
+                                        </g>
+                                    </svg>
+                                    <div class="model-description">
+                                        <div class="font-bold text-lg leading-tight">Ci200QR</div>
+                                        <p class="text-sm text-base-content/70">8" round in-ceiling speaker</p>
+                                    </div>
+                                    <p class="text-sm text-base-content/70">Filtering and dynamic processing are managed automatically to ensure
+                                        optimal performance.</p>
+                                    <details class="bg-base-100 border border-base-200 rounded-md mt-4">
+                                        <summary class="text-sm font-normal text-base-content/60 px-2 py-1 hover:text-base-content cursor-pointer">
+                                            Advanced settings</summary>
+                                        <div class="pt-2 px-2">
+                                            <div class="space-y-4">
+                                                <div class="border border-base-300 min-h-12 rounded-md px-3 py-2 flex flex-wrap items-center gap-2 sm:gap-4" data-models="Ci160RR-THX,Ci200QR,Ci200QR-THX,Ci3160RLM-THX,Ci5160RLM-THX,Ci5160REFM-THX,CiSL160Q">
+                                                    <input class="toggle toggle-sm" type="checkbox" data-zone="1" data-parameter="load-profile-highpass"><span class="text-sm">Highpass</span>
+                                                    <label class="flex items-center gap-2 " data-zone="1" data-parameter="load-profile-highpass"><div class="tooltip tooltip-top" data-tip="Use keyboard ↑/↓ keys for linear stepping"><input class="input input-xs input-bordered w-20" min="20" max="500" step="1" type="number" value="80"></div><span class="text-xs">Hz</span></label>
+                                                </div>
+                                                <div class="border border-base-300 min-h-12 rounded-md px-3 py-2 flex flex-wrap items-center gap-2 sm:gap-4" data-models="Ci250RRb-THX,Ci3120RLb-THX">
+                                                    <input class="toggle toggle-sm" type="checkbox" data-zone="1" data-parameter="load-profile-lowpass"><span class="text-sm">Lowpass</span>
+                                                    <label class="flex items-center gap-2 " data-zone="1" data-parameter="load-profile-lowpass"><div class="tooltip tooltip-top" data-tip="Use keyboard ↑/↓ keys for linear stepping"><input class="input input-xs input-bordered w-20" min="1" max="20000" step="1" type="number" value="120"></div><span class="text-xs">Hz</span></label>
+                                                </div>
+                                                <div class="border border-base-300 min-h-12 rounded-md px-3 py-2 flex flex-wrap items-center gap-2 sm:gap-4" data-models="Ci250RRb-THX,Ci3120RLb-THX">
+                                                    <input class="toggle toggle-sm" type="checkbox" data-zone="1" data-parameter="load-profile-delay"><span class="text-sm">Delay</span>
+                                                    <label class="flex items-center gap-2 " data-zone="1" data-parameter="load-profile-delay"><div class="tooltip tooltip-top" data-tip="Use keyboard ↑/↓ keys for linear stepping"><input class="input input-xs input-bordered w-20" min="0" max="30" step="1" type="number" value="0"></div><span class="text-xs">ms</span></label>
+                                                </div>
+                                                <div class="border border-base-300 min-h-12 rounded-md px-3 py-2 flex flex-wrap items-center gap-2 sm:gap-4" data-models="Ci250RRb-THX,Ci3120RLb-THX">
+                                                    <input class="toggle toggle-sm" type="checkbox" data-zone="1" data-parameter="load-profile-polarity"><span class="text-sm">Polarity</span><select class="select select-xs select-bordered w-24" data-zone="1" data-parameter="load-profile-polarity"><option value="normal">Normal</option><option value="invert">Invert</option></select>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </details>
+                                </div>
+                            </div>
+                        </div>
+                        <!-- Output 3 & 4 Card -->
+                        <div class="card bg-base-100 max-w-4xl mx-auto w-full shadow-md p-6 space-y-4" style="display: none;">
+                            <div>
+                                <div class="flex mb-2"><span class="text-xs uppercase mr-2 text-base-content/60">Output
+                                        3 &amp; 4</span><span class="badge badge-ghost badge-xs">Stereo</span></div>
+                                <h2
+                                    class="group text-xl font-semibold cursor-pointer hover:opacity-70 flex items-center gap-1 m-0">
+                                    Output 3 &amp; 4<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24"
+                                        viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                                        stroke-linecap="round" stroke-linejoin="round"
+                                        class="lucide lucide-pencil w-4 h-4 opacity-0 group-hover:opacity-100 transition-opacity duration-200">
+                                        <path
+                                            d="M21.174 6.812a1 1 0 0 0-3.986-3.987L3.842 16.174a2 2 0 0 0-.5.83l-1.321 4.352a.5.5 0 0 0 .623.622l4.353-1.32a2 2 0 0 0 .83-.497z">
+                                        </path>
+                                        <path d="m15 5 4 4"></path>
+                                    </svg></h2>
+                            </div>
+                            <div class="model-panel">
+                                <details class="collapse collapse-arrow bg-base-200 shadow-sm w-full">
+                                    <summary class="collapse-title text-sm font-medium mt-2 text-base-content">
+                                        Loudspeaker Profiles
+                                    </summary>
+                                    <div class="collapse-content transition-all duration-300 overflow-hidden max-h-[500px] opacity-100">
+                                        <div class="flex flex-wrap gap-4 mt-2">
+                                            <div class="form-control w-40"><label
+                                                    class="label-text text-sm mb-1">Series</label><select
+                                                    class="select select-sm select-bordered">
+                                                    <option value="">All Series…</option>
+                                                    <option value="Ci R-Series">Ci R-Series</option>
+                                                    <option value="Ci Q Series">Ci Q Series</option>
+                                                    <option value="Ci Subwoofers">Ci Subwoofers</option>
+                                                    <option value="Ci Reference">Ci Reference</option>
+                                                    <option value="Outdoor">Outdoor</option>
+                                                </select></div>
+                                            <div class="form-control w-40"><label
+                                                    class="label-text text-sm mb-1">Model</label><select
+                                                    class="select select-sm select-bordered">
+                                                    <option value="">Select a model…</option>
+                                                    <option value="Ci160RR-THX">Ci160RR-THX</option>
+                                                    <option value="Ci200QR">Ci200QR</option>
+                                                    <option value="Ci200QR-THX">Ci200QR-THX</option>
+                                                    <option value="Ci250RRb-THX">Ci250RRb-THX</option>
+                                                    <option value="Ci3120RLb-THX">Ci3120RLb-THX</option>
+                                                    <option value="Ci3160RLM-THX">Ci3160RLM-THX</option>
+                                                    <option value="Ci5160RLM-THX">Ci5160RLM-THX</option>
+                                                    <option value="Ci5160REFM-THX">Ci5160REFM-THX</option>
+                                                    <option value="CiSL160Q">CiSL160Q</option>
+                                                </select></div>
+                                        </div>
+                                        <div class="mt-3 text-sm text-base-content/70 min-h-[2rem]"><span
+                                                class="opacity-50">Select a model to view details</span></div>
+                                        <div class="mt-4"><button class="btn btn-primary btn-sm" disabled="">Load
+                                                Profile</button></div>
+                                    </div>
+                                </details>
+                            </div>
+                            <div class="divider m-0 mb-2 parameter-panel"></div>
+                            <div class="p-0 space-y-6 parameter-panel">
+                                <div>
+                                    <h3 class="text-sm font-bold text-base-content mb-4">Signal Processing</h3>
+                                    <div class="p-4 rounded-xl shadow bg-base-100 space-y-6">
+                                        <div class="w-full h-64"><canvas id="frequencyChart-2" role="img" height="256" width="816" style="display: block; box-sizing: border-box; height: 256px; width: 816px;"></canvas>
+                                        </div>
+                                        <div class="space-y-4">
+                                            <div class="border border-base-300 bg-base-100 min-h-12 rounded-md px-3 py-2 flex flex-wrap items-start gap-x-4 gap-y-2 text-sm">
+                                                <label class="flex items-center gap-2"><input class="toggle toggle-sm" type="checkbox" data-zone="2" data-parameter="highpass"><span class="text-sm min-w-14">Highpass</span></label>
+                                                <label class="flex items-center gap-2" data-zone="2" data-parameter="highpass"><span class="text-xs">Freq</span><div class="tooltip tooltip-top" data-tip="Use keyboard ↑/↓ keys for log stepping"><input class="input input-xs input-bordered w-20" min="5" max="20000" type="number" value="80" data-zone="2" data-parameter="highpass" data-parameter-type="frequency"></div><span class="text-xs">Hz</span></label>
+                                                <label class="flex items-center gap-2" data-zone="2" data-parameter="highpass"><span class="text-xs">Order</span><select class="select select-xs select-bordered w-20" data-zone="2" data-parameter="highpass" data-parameter-type="order"><option value="2">2</option><option value="4">4</option><option value="6">6</option></select></label>
+                                                <label class="flex items-center gap-2" data-zone="2" data-parameter="highpass"><span class="text-xs">Shape</span><select class="select select-xs select-bordered w-28" data-zone="2" data-parameter="highpass" data-parameter-type="shape"><option value="butterworth">Butterworth</option><option value="linkwitz-riley">Linkwitz riley</option></select></label>
+                                            </div>
+                                            <div class="border border-base-300 bg-base-100 min-h-12 rounded-md px-3 py-2 flex flex-wrap items-start gap-x-4 gap-y-2 text-sm">
+                                                <label class="flex items-center gap-2"><input class="toggle toggle-sm" type="checkbox" data-zone="2" data-parameter="lowpass"><span class="text-sm min-w-14">Lowpass</span></label>
+                                                <label class="flex items-center gap-2" data-zone="2" data-parameter="lowpass"><span class="text-xs">Freq</span><div class="tooltip tooltip-top" data-tip="Use keyboard ↑/↓ keys for log stepping"><input class="input input-xs input-bordered w-20" min="5" max="20000" type="number" value="2000" data-zone="2" data-parameter="lowpass" data-parameter-type="frequency"></div><span class="text-xs">Hz</span></label>
+                                                <label class="flex items-center gap-2" data-zone="2" data-parameter="lowpass"><span class="text-xs">Order</span><select class="select select-xs select-bordered w-20" data-zone="2" data-parameter="lowpass" data-parameter-type="order"><option value="2">2</option><option value="4">4</option><option value="6">6</option></select></label>
+                                                <label class="flex items-center gap-2" data-zone="2" data-parameter="lowpass"><span class="text-xs">Shape</span><select class="select select-xs select-bordered w-28" data-zone="2" data-parameter="lowpass" data-parameter-type="shape"><option value="butterworth">Butterworth</option><option value="linkwitz-riley">Linkwitz riley</option></select></label>
+                                            </div>
+                                            <div class="border border-base-300 bg-base-100 min-h-12 rounded-md px-3 py-2 flex flex-wrap items-start gap-x-4 gap-y-2 text-sm">
+                                                <label class="flex items-center gap-2"><input class="toggle toggle-sm" type="checkbox" data-zone="2" data-parameter="eq1"><span class="text-sm min-w-14">EQ 1</span></label>
+                                                <label class="flex items-center gap-2" data-zone="2" data-parameter="eq1"><span class="text-xs">Type</span><select class="select select-xs select-bordered w-28" data-zone="2" data-parameter="eq1" data-parameter-type="type"><option value="peaking">Peaking</option><option value="lowshelf">Low Shelf</option><option value="highshelf">High Shelf</option><option value="eqLowpass">EQ Low-pass</option><option value="eqHighpass">EQ High-pass</option></select></label>
+                                                <label class="flex items-center gap-2" data-zone="2" data-parameter="eq1"><span class="text-xs">Freq</span><div class="tooltip tooltip-top" data-tip="Use keyboard ↑/↓ keys for log stepping"><input class="input input-xs input-bordered w-20" min="5" max="20000" type="number" value="1000" data-zone="2" data-parameter="eq1" data-parameter-type="frequency"></div><span class="text-xs">Hz</span></label>
+                                                <label class="flex items-center gap-2" data-zone="2" data-parameter="eq1"><span class="text-xs">Gain</span><div class="tooltip tooltip-top" data-tip="Use keyboard ↑/↓ keys for linear stepping"><input class="input input-xs input-bordered w-20" min="-99" max="12" step="0.5" type="number" value="3" data-zone="2" data-parameter="eq1" data-parameter-type="gain"></div><span class="text-xs">dB</span></label>
+                                                <label class="flex items-center gap-2" data-zone="2" data-parameter="eq1"><span class="text-xs">Q</span><div class="tooltip tooltip-top" data-tip="Use keyboard ↑/↓ keys for linear stepping"><input class="input input-xs input-bordered w-20" min="0.1" max="8" step="0.01" type="number" value="1" data-zone="2" data-parameter="eq1" data-parameter-type="q"></div></label>
+                                            </div>
+                                            <div class="border border-base-300 bg-base-100 min-h-12 rounded-md px-3 py-2 flex flex-wrap items-start gap-x-4 gap-y-2 text-sm">
+                                                <label class="flex items-center gap-2"><input class="toggle toggle-sm" type="checkbox" data-zone="2" data-parameter="eq2"><span class="text-sm min-w-14">EQ 2</span></label>
+                                                <label class="flex items-center gap-2" data-zone="2" data-parameter="eq2"><span class="text-xs">Type</span><select class="select select-xs select-bordered w-28" data-zone="2" data-parameter="eq2" data-parameter-type="type"><option value="peaking">Peaking</option><option value="lowshelf">Low Shelf</option><option value="highshelf">High Shelf</option><option value="eqLowpass">EQ Low-pass</option><option value="eqHighpass">EQ High-pass</option></select></label>
+                                                <label class="flex items-center gap-2" data-zone="2" data-parameter="eq2"><span class="text-xs">Freq</span><div class="tooltip tooltip-top" data-tip="Use keyboard ↑/↓ keys for log stepping"><input class="input input-xs input-bordered w-20" min="5" max="20000" type="number" value="1000" data-zone="2" data-parameter="eq2" data-parameter-type="frequency"></div><span class="text-xs">Hz</span></label>
+                                                <label class="flex items-center gap-2" data-zone="2" data-parameter="eq2"><span class="text-xs">Gain</span><div class="tooltip tooltip-top" data-tip="Use keyboard ↑/↓ keys for linear stepping"><input class="input input-xs input-bordered w-20" min="-99" max="12" step="0.5" type="number" value="3" data-zone="2" data-parameter="eq2" data-parameter-type="gain"></div><span class="text-xs">dB</span></label>
+                                                <label class="flex items-center gap-2" data-zone="2" data-parameter="eq2"><span class="text-xs">Q</span><div class="tooltip tooltip-top" data-tip="Use keyboard ↑/↓ keys for linear stepping"><input class="input input-xs input-bordered w-20" min="0.1" max="8" step="0.01" type="number" value="1" data-zone="2" data-parameter="eq2" data-parameter-type="q"></div></label>
+                                            </div>
+                                            <div
+                                                class="border border-base-300 bg-base-100 min-h-12 rounded-md px-3 py-2 flex flex-wrap items-start gap-x-4 gap-y-2 text-sm">
+                                                <label class="flex items-center gap-2"><input class="toggle toggle-sm" type="checkbox" data-zone="2" data-parameter="eq3"><span class="text-sm min-w-14">EQ 3</span></label>
+                                                <label class="flex items-center gap-2" data-zone="2" data-parameter="eq3"><span class="text-xs">Type</span><select class="select select-xs select-bordered w-28" data-zone="2" data-parameter="eq3" data-parameter-type="type"><option value="peaking">Peaking</option><option value="lowshelf">Low Shelf</option><option value="highshelf">High Shelf</option><option value="eqLowpass">EQ Low-pass</option><option value="eqHighpass">EQ High-pass</option></select></label>
+                                                <label class="flex items-center gap-2" data-zone="2" data-parameter="eq3"><span class="text-xs">Freq</span><div class="tooltip tooltip-top" data-tip="Use keyboard ↑/↓ keys for log stepping"><input class="input input-xs input-bordered w-20" min="5" max="20000" type="number" value="1000" data-zone="2" data-parameter="eq3" data-parameter-type="frequency"></div><span class="text-xs">Hz</span></label>
+                                                <label class="flex items-center gap-2" data-zone="2" data-parameter="eq3"><span class="text-xs">Gain</span><div class="tooltip tooltip-top" data-tip="Use keyboard ↑/↓ keys for linear stepping"><input class="input input-xs input-bordered w-20" min="-99" max="12" step="0.5" type="number" value="3" data-zone="2" data-parameter="eq3" data-parameter-type="gain"></div><span class="text-xs">dB</span></label>
+                                                <label class="flex items-center gap-2" data-zone="2" data-parameter="eq3"><span class="text-xs">Q</span><div class="tooltip tooltip-top" data-tip="Use keyboard ↑/↓ keys for linear stepping"><input class="input input-xs input-bordered w-20" min="0.1" max="8" step="0.01" type="number" value="1" data-zone="2" data-parameter="eq3" data-parameter-type="q"></div></label>
+                                            </div>
+                                            <div class="border border-base-300 bg-base-100 min-h-12 rounded-md px-3 py-2 flex flex-wrap items-start gap-x-4 gap-y-2 text-sm">
+                                                <label class="flex items-center gap-2"><input class="toggle toggle-sm" type="checkbox" data-zone="2" data-parameter="eq4"><span class="text-sm min-w-14">EQ 4</span></label>
+                                                <label class="flex items-center gap-2" data-zone="2" data-parameter="eq4"><span class="text-xs">Type</span><select class="select select-xs select-bordered w-28" data-zone="2" data-parameter="eq4" data-parameter-type="type"><option value="peaking">Peaking</option><option value="lowshelf">Low Shelf</option><option value="highshelf">High Shelf</option><option value="eqLowpass">EQ Low-pass</option><option value="eqHighpass">EQ High-pass</option></select></label>
+                                                <label class="flex items-center gap-2" data-zone="2" data-parameter="eq4"><span class="text-xs">Freq</span><div class="tooltip tooltip-top" data-tip="Use keyboard ↑/↓ keys for log stepping"><input class="input input-xs input-bordered w-20" min="5" max="20000" type="number" value="1000" data-zone="2" data-parameter="eq4" data-parameter-type="frequency"></div><span class="text-xs">Hz</span></label>
+                                                <label class="flex items-center gap-2" data-zone="2" data-parameter="eq4"><span class="text-xs">Gain</span><div class="tooltip tooltip-top" data-tip="Use keyboard ↑/↓ keys for linear stepping"><input class="input input-xs input-bordered w-20" min="-99" max="12" step="0.5" type="number" value="3" data-zone="2" data-parameter="eq4" data-parameter-type="gain"></div><span class="text-xs">dB</span></label>
+                                                <label class="flex items-center gap-2" data-zone="2" data-parameter="eq4"><span class="text-xs">Q</span><div class="tooltip tooltip-top" data-tip="Use keyboard ↑/↓ keys for linear stepping"><input class="input input-xs input-bordered w-20" min="0.1" max="8" step="0.01" type="number" value="1" data-zone="2" data-parameter="eq4" data-parameter-type="q"></div></label>
+                                            </div>
+                                            <div
+                                                class="border border-base-300 bg-base-100 min-h-12 rounded-md px-3 py-2 flex flex-wrap items-start gap-x-4 gap-y-2 text-sm">
+                                                <label class="flex items-center gap-2"><input class="toggle toggle-sm"type="checkbox" data-zone="2" data-parameter="eq5"><span class="text-sm min-w-14">EQ 5</span></label>
+                                                <label class="flex items-center gap-2" data-zone="2" data-parameter="eq5"><span class="text-xs">Type</span><select class="select select-xs select-bordered w-28" data-zone="2" data-parameter="eq5" data-parameter-type="type"><option value="peaking">Peaking</option><option value="lowshelf">Low Shelf</option><option value="highshelf">High Shelf</option><option value="eqLowpass">EQ Low-pass</option><option value="eqHighpass">EQ High-pass</option></select></label>
+                                                <label class="flex items-center gap-2" data-zone="2" data-parameter="eq5"><span class="text-xs">Freq</span><div class="tooltip tooltip-top" data-tip="Use keyboard ↑/↓ keys for log stepping"><input class="input input-xs input-bordered w-20" min="5" max="20000" type="number" value="1000" data-zone="2" data-parameter="eq5" data-parameter-type="frequency"></div><span class="text-xs">Hz</span></label>
+                                                <label class="flex items-center gap-2" data-zone="2" data-parameter="eq5"><span class="text-xs">Gain</span><div class="tooltip tooltip-top" data-tip="Use keyboard ↑/↓ keys for linear stepping"><input class="input input-xs input-bordered w-20" min="-99" max="12" step="0.5" type="number" value="3" data-zone="2" data-parameter="eq5" data-parameter-type="gain"></div><span class="text-xs">dB</span></label>
+                                                <label class="flex items-center gap-2" data-zone="2" data-parameter="eq5"><span class="text-xs">Q</span><div class="tooltip tooltip-top" data-tip="Use keyboard ↑/↓ keys for linear stepping"><input class="input input-xs input-bordered w-20" min="0.1" max="8" step="0.01" type="number" value="1" data-zone="2" data-parameter="eq5" data-parameter-type="q"></div></label>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="space-y-4">
+                                    <div class="border border-base-300 bg-base-100 min-h-12 rounded-md px-3 py-2 flex items-center gap-4">
+                                        <input class="toggle toggle-sm" type="checkbox" data-zone="2" data-parameter="trim"><span class="text-sm">Trim</span>
+                                        <label class="flex items-center gap-2" data-zone="2" data-parameter="trim"><div class="tooltip tooltip-top" data-tip="Use keyboard ↑/↓ keys for linear stepping"><input class="input input-xs input-bordered w-20" min="-12" max="12" step="0.5" type="number" value="12"></div><span class="text-xs">dB</span></label>
+                                    </div>
+                                    <div class="border border-base-300 bg-base-100 min-h-12 rounded-md px-3 py-2 flex items-center gap-4">
+                                        <input class="toggle toggle-sm" type="checkbox" data-zone="2" data-parameter="delay"><span class="text-sm">Delay</span>
+                                        <label class="flex items-center gap-2" data-zone="2" data-parameter="delay"><div class="tooltip tooltip-top" data-tip="Use keyboard ↑/↓ keys for linear stepping"><input class="input input-xs input-bordered w-20" min="0" max="30" step="1" type="number" value="30"></div><span class="text-xs">ms</span></label>
+                                    </div>
+                                    <div class="border border-base-300 bg-base-100 min-h-12 rounded-md px-3 py-2 flex items-center gap-4">
+                                        <input class="toggle toggle-sm" type="checkbox" data-zone="2" data-parameter="polarity"><span class="text-sm">Polarity</span>
+                                        <label data-zone="2" data-parameter="polarity"><select class="select select-xs select-bordered w-24"><option value="normal">Normal</option><option value="invert">Invert</option></select></label>
+                                    </div>
+                                    <div class="border border-base-300 bg-base-100 min-h-12 rounded-md px-3 py-2 flex items-center gap-4">
+                                        <input class="toggle toggle-sm" type="checkbox" data-zone="2" data-parameter="limiter"><span class="text-sm">Limiter</span>
+                                        <label class="flex items-center gap-2" data-zone="2" data-parameter="limiter"><div class="tooltip tooltip-top" data-tip="Use keyboard ↑/↓ keys for linear stepping"><input class="input input-xs input-bordered w-20" min="-24" max="0" step="0.5" type="number" value="0"></div><span class="text-xs">dB</span></label>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="load-profile-panel hidden">
+                                <div
+                                    class="card bg-gradient-to-br from-base-300 to-base-100 border border-base-300 p-6 relative shadow-sm space-y-4">
+                                    <button class="absolute top-4 right-4 btn btn-xs btn-outline btn-error"><svg xmlns="http://www.w3.org/2000/svg"
+                                            width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                                            stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-x w-4 h-4 mr-1">
+                                            <path d="M18 6 6 18"></path>
+                                            <path d="m6 6 12 12"></path>
+                                        </svg> Clear Profile</button><svg class="w-18 text-base-content" width="125.56616" height="40.318203"
+                                        viewBox="0 0 33.222715 10.667525" xmlns="http://www.w3.org/2000/svg">
+                                        <g id="layer1" transform="translate(-0.4572903,4.466806)">
+                                            <path fill="currentColor"
+                                                d="m 13.209966,6.198837 h 1.993899 V -4.466806 H 13.209966 Z M 28.855888,-4.465395 V 6.198837 h 1.99484 V 1.266536 h 2.642069 v -1.276114 h -2.642069 v -3.177351 h 2.829277 v -1.278466 z m -7.429026,0 V 6.198837 h 5.70512 V 4.922723 H 23.420761 V 1.282529 h 3.223917 V 0.005473 h -3.223917 v -3.192402 h 3.524954 v -1.278466 z m -3.973687,0 -2.179225,5.25356498 2.759191,5.41066702 h 2.063985 L 17.060886,0.79005098 19.4927,-4.465395 Z m -7.5649634,0 -2.3574951,5.25544598 V -4.465395 H 0.4572903 V 6.200719 H 7.5307165 V 0.84602498 L 9.8882116,6.200719 H 11.066959 V -4.465395 Z"
+                                                id="path487"></path>
+                                        </g>
+                                    </svg>
+                                    <div class="model-description">
+                                        <div class="font-bold text-lg leading-tight">Ci200QR</div>
+                                        <p class="text-sm text-base-content/70">8" round in-ceiling speaker</p>
+                                    </div>
+                                    <p class="text-sm text-base-content/70">Filtering and dynamic processing are managed automatically to ensure
+                                        optimal performance.</p>
+                                    <details class="bg-base-100 border border-base-200 rounded-md mt-4">
+                                        <summary class="text-sm font-normal text-base-content/60 px-2 py-1 hover:text-base-content cursor-pointer">
+                                            Advanced settings</summary>
+                                        <div class="pt-2 px-2">
+                                            <div class="space-y-4">
+                                                <div class="border border-base-300 min-h-12 rounded-md px-3 py-2 flex flex-wrap items-center gap-2 sm:gap-4" data-models="Ci160RR-THX,Ci200QR,Ci200QR-THX,Ci3160RLM-THX,Ci5160RLM-THX,Ci5160REFM-THX,CiSL160Q">
+                                                    <input class="toggle toggle-sm" type="checkbox" data-zone="2" data-parameter="load-profile-highpass"><span class="text-sm">Highpass</span>
+                                                    <label class="flex items-center gap-2 " data-zone="2" data-parameter="load-profile-highpass"><div class="tooltip tooltip-top" data-tip="Use keyboard ↑/↓ keys for linear stepping"><input class="input input-xs input-bordered w-20" min="20" max="500" step="1" type="number" value="80"></div><span class="text-xs">Hz</span></label>
+                                                </div>
+                                                <div class="border border-base-300 min-h-12 rounded-md px-3 py-2 flex flex-wrap items-center gap-2 sm:gap-4" data-models="Ci250RRb-THX,Ci3120RLb-THX">
+                                                    <input class="toggle toggle-sm" type="checkbox" data-zone="2" data-parameter="load-profile-lowpass"><span class="text-sm">Lowpass</span>
+                                                    <label class="flex items-center gap-2 " data-zone="2" data-parameter="load-profile-lowpass"><div class="tooltip tooltip-top" data-tip="Use keyboard ↑/↓ keys for linear stepping"><input class="input input-xs input-bordered w-20" min="1" max="20000" step="1" type="number" value="120"></div><span class="text-xs">Hz</span></label>
+                                                </div>
+                                                <div class="border border-base-300 min-h-12 rounded-md px-3 py-2 flex flex-wrap items-center gap-2 sm:gap-4" data-models="Ci250RRb-THX,Ci3120RLb-THX">
+                                                    <input class="toggle toggle-sm" type="checkbox" data-zone="2" data-parameter="load-profile-delay"><span class="text-sm">Delay</span>
+                                                    <label class="flex items-center gap-2 " data-zone="2" data-parameter="load-profile-delay"><div class="tooltip tooltip-top" data-tip="Use keyboard ↑/↓ keys for linear stepping"><input class="input input-xs input-bordered w-20" min="0" max="30" step="1" type="number" value="0"></div><span class="text-xs">ms</span></label>
+                                                </div>
+                                                <div class="border border-base-300 min-h-12 rounded-md px-3 py-2 flex flex-wrap items-center gap-2 sm:gap-4" data-models="Ci250RRb-THX,Ci3120RLb-THX">
+                                                    <input class="toggle toggle-sm" type="checkbox" data-zone="2" data-parameter="load-profile-polarity"><span class="text-sm">Polarity</span><select class="select select-xs select-bordered w-24" data-zone="2" data-parameter="load-profile-polarity"><option value="normal">Normal</option><option value="invert">Invert</option></select>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </details>
+                                </div>
+                            </div>
+                        </div>
+                        <!-- Output 5 & 6 Card -->
+                        <div class="card bg-base-100 max-w-4xl mx-auto w-full shadow-md p-6 space-y-4" style="display: none;">
+                            <div>
+                                <div class="flex mb-2"><span class="text-xs uppercase mr-2 text-base-content/60">Output
+                                        5 &amp; 6</span><span class="badge badge-ghost badge-xs">Stereo</span></div>
+                                <h2
+                                    class="group text-xl font-semibold cursor-pointer hover:opacity-70 flex items-center gap-1 m-0">
+                                    Output 5 &amp; 6<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24"
+                                        viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                                        stroke-linecap="round" stroke-linejoin="round"
+                                        class="lucide lucide-pencil w-4 h-4 opacity-0 group-hover:opacity-100 transition-opacity duration-200">
+                                        <path
+                                            d="M21.174 6.812a1 1 0 0 0-3.986-3.987L3.842 16.174a2 2 0 0 0-.5.83l-1.321 4.352a.5.5 0 0 0 .623.622l4.353-1.32a2 2 0 0 0 .83-.497z">
+                                        </path>
+                                        <path d="m15 5 4 4"></path>
+                                    </svg></h2>
+                            </div>
+                            <div class="model-panel">
+                                <details class="collapse collapse-arrow bg-base-200 shadow-sm w-full">
+                                    <summary class="collapse-title text-sm font-medium mt-2 text-base-content">
+                                        Loudspeaker Profiles
+                                    </summary>
+                                    <div class="collapse-content transition-all duration-300 overflow-hidden max-h-[500px] opacity-100">
+                                        <div class="flex flex-wrap gap-4 mt-2">
+                                            <div class="form-control w-40"><label
+                                                    class="label-text text-sm mb-1">Series</label><select
+                                                    class="select select-sm select-bordered">
+                                                    <option value="">All Series…</option>
+                                                    <option value="Ci R-Series">Ci R-Series</option>
+                                                    <option value="Ci Q Series">Ci Q Series</option>
+                                                    <option value="Ci Subwoofers">Ci Subwoofers</option>
+                                                    <option value="Ci Reference">Ci Reference</option>
+                                                    <option value="Outdoor">Outdoor</option>
+                                                </select></div>
+                                            <div class="form-control w-40"><label
+                                                    class="label-text text-sm mb-1">Model</label><select
+                                                    class="select select-sm select-bordered">
+                                                    <option value="">Select a model…</option>
+                                                    <option value="Ci160RR-THX">Ci160RR-THX</option>
+                                                    <option value="Ci200QR">Ci200QR</option>
+                                                    <option value="Ci200QR-THX">Ci200QR-THX</option>
+                                                    <option value="Ci250RRb-THX">Ci250RRb-THX</option>
+                                                    <option value="Ci3120RLb-THX">Ci3120RLb-THX</option>
+                                                    <option value="Ci3160RLM-THX">Ci3160RLM-THX</option>
+                                                    <option value="Ci5160RLM-THX">Ci5160RLM-THX</option>
+                                                    <option value="Ci5160REFM-THX">Ci5160REFM-THX</option>
+                                                    <option value="CiSL160Q">CiSL160Q</option>
+                                                </select></div>
+                                        </div>
+                                        <div class="mt-3 text-sm text-base-content/70 min-h-[2rem]"><span
+                                                class="opacity-50">Select a model to view details</span></div>
+                                        <div class="mt-4"><button class="btn btn-primary btn-sm" disabled="">Load
+                                                Profile</button></div>
+                                    </div>
+                                </details>
+                            </div>
+                            <div class="divider m-0 mb-2 parameter-panel"></div>
+                            <div class="p-0 space-y-6 parameter-panel">
+                                <div>
+                                    <h3 class="text-sm font-bold text-base-content mb-4">Signal Processing</h3>
+                                    <div class="p-4 rounded-xl shadow bg-base-100 space-y-6">
+                                        <div class="w-full h-64"><canvas id="frequencyChart-3" role="img" height="256" width="816" style="display: block; box-sizing: border-box; height: 256px; width: 816px;"></canvas>
+                                        </div>
+                                        <div class="space-y-4">
+                                            <div class="border border-base-300 bg-base-100 min-h-12 rounded-md px-3 py-2 flex flex-wrap items-start gap-x-4 gap-y-2 text-sm">
+                                                <label class="flex items-center gap-2"><input class="toggle toggle-sm" type="checkbox" data-zone="3" data-parameter="highpass"><span class="text-sm min-w-14">Highpass</span></label>
+                                                <label class="flex items-center gap-2" data-zone="3" data-parameter="highpass"><span class="text-xs">Freq</span><div class="tooltip tooltip-top" data-tip="Use keyboard ↑/↓ keys for log stepping"><input class="input input-xs input-bordered w-20" min="5" max="20000" type="number" value="80" data-zone="3" data-parameter="highpass" data-parameter-type="frequency"></div><span class="text-xs">Hz</span></label>
+                                                <label class="flex items-center gap-2" data-zone="3" data-parameter="highpass"><span class="text-xs">Order</span><select class="select select-xs select-bordered w-20" data-zone="3" data-parameter="highpass" data-parameter-type="order"><option value="2">2</option><option value="4">4</option><option value="6">6</option></select></label>
+                                                <label class="flex items-center gap-2" data-zone="3" data-parameter="highpass"><span class="text-xs">Shape</span><select class="select select-xs select-bordered w-28" data-zone="3" data-parameter="highpass" data-parameter-type="shape"><option value="butterworth">Butterworth</option><option value="linkwitz-riley">Linkwitz riley</option></select></label>
+                                            </div>
+                                            <div class="border border-base-300 bg-base-100 min-h-12 rounded-md px-3 py-2 flex flex-wrap items-start gap-x-4 gap-y-2 text-sm">
+                                                <label class="flex items-center gap-2"><input class="toggle toggle-sm" type="checkbox" data-zone="3" data-parameter="lowpass"><span class="text-sm min-w-14">Lowpass</span></label>
+                                                <label class="flex items-center gap-2" data-zone="3" data-parameter="lowpass"><span class="text-xs">Freq</span><div class="tooltip tooltip-top" data-tip="Use keyboard ↑/↓ keys for log stepping"><input class="input input-xs input-bordered w-20" min="5" max="20000" type="number" value="2000" data-zone="3" data-parameter="lowpass" data-parameter-type="frequency"></div><span class="text-xs">Hz</span></label>
+                                                <label class="flex items-center gap-2" data-zone="3" data-parameter="lowpass"><span class="text-xs">Order</span><select class="select select-xs select-bordered w-20" data-zone="3" data-parameter="lowpass" data-parameter-type="order"><option value="2">2</option><option value="4">4</option><option value="6">6</option></select></label>
+                                                <label class="flex items-center gap-2" data-zone="3" data-parameter="lowpass"><span class="text-xs">Shape</span><select class="select select-xs select-bordered w-28" data-zone="3" data-parameter="lowpass" data-parameter-type="shape"><option value="butterworth">Butterworth</option><option value="linkwitz-riley">Linkwitz riley</option></select></label>
+                                            </div>
+                                            <div class="border border-base-300 bg-base-100 min-h-12 rounded-md px-3 py-2 flex flex-wrap items-start gap-x-4 gap-y-2 text-sm">
+                                                <label class="flex items-center gap-2"><input class="toggle toggle-sm" type="checkbox" data-zone="3" data-parameter="eq1"><span class="text-sm min-w-14">EQ 1</span></label>
+                                                <label class="flex items-center gap-2" data-zone="3" data-parameter="eq1"><span class="text-xs">Type</span><select class="select select-xs select-bordered w-28" data-zone="3" data-parameter="eq1" data-parameter-type="type"><option value="peaking">Peaking</option><option value="lowshelf">Low Shelf</option><option value="highshelf">High Shelf</option><option value="eqLowpass">EQ Low-pass</option><option value="eqHighpass">EQ High-pass</option></select></label>
+                                                <label class="flex items-center gap-2" data-zone="3" data-parameter="eq1"><span class="text-xs">Freq</span><div class="tooltip tooltip-top" data-tip="Use keyboard ↑/↓ keys for log stepping"><input class="input input-xs input-bordered w-20" min="5" max="20000" type="number" value="1000" data-zone="3" data-parameter="eq1" data-parameter-type="frequency"></div><span class="text-xs">Hz</span></label>
+                                                <label class="flex items-center gap-2" data-zone="3" data-parameter="eq1"><span class="text-xs">Gain</span><div class="tooltip tooltip-top" data-tip="Use keyboard ↑/↓ keys for linear stepping"><input class="input input-xs input-bordered w-20" min="-99" max="12" step="0.5" type="number" value="3" data-zone="3" data-parameter="eq1" data-parameter-type="gain"></div><span class="text-xs">dB</span></label>
+                                                <label class="flex items-center gap-2" data-zone="3" data-parameter="eq1"><span class="text-xs">Q</span><div class="tooltip tooltip-top" data-tip="Use keyboard ↑/↓ keys for linear stepping"><input class="input input-xs input-bordered w-20" min="0.1" max="8" step="0.01" type="number" value="1" data-zone="3" data-parameter="eq1" data-parameter-type="q"></div></label>
+                                            </div>
+                                            <div class="border border-base-300 bg-base-100 min-h-12 rounded-md px-3 py-2 flex flex-wrap items-start gap-x-4 gap-y-2 text-sm">
+                                                <label class="flex items-center gap-2"><input class="toggle toggle-sm" type="checkbox" data-zone="3" data-parameter="eq2"><span class="text-sm min-w-14">EQ 2</span></label>
+                                                <label class="flex items-center gap-2" data-zone="3" data-parameter="eq2"><span class="text-xs">Type</span><select class="select select-xs select-bordered w-28" data-zone="3" data-parameter="eq2" data-parameter-type="type"><option value="peaking">Peaking</option><option value="lowshelf">Low Shelf</option><option value="highshelf">High Shelf</option><option value="eqLowpass">EQ Low-pass</option><option value="eqHighpass">EQ High-pass</option></select></label>
+                                                <label class="flex items-center gap-2" data-zone="3" data-parameter="eq2"><span class="text-xs">Freq</span><div class="tooltip tooltip-top" data-tip="Use keyboard ↑/↓ keys for log stepping"><input class="input input-xs input-bordered w-20" min="5" max="20000" type="number" value="1000" data-zone="3" data-parameter="eq2" data-parameter-type="frequency"></div><span class="text-xs">Hz</span></label>
+                                                <label class="flex items-center gap-2" data-zone="3" data-parameter="eq2"><span class="text-xs">Gain</span><div class="tooltip tooltip-top" data-tip="Use keyboard ↑/↓ keys for linear stepping"><input class="input input-xs input-bordered w-20" min="-99" max="12" step="0.5" type="number" value="3" data-zone="3" data-parameter="eq2" data-parameter-type="gain"></div><span class="text-xs">dB</span></label>
+                                                <label class="flex items-center gap-2" data-zone="3" data-parameter="eq2"><span class="text-xs">Q</span><div class="tooltip tooltip-top" data-tip="Use keyboard ↑/↓ keys for linear stepping"><input class="input input-xs input-bordered w-20" min="0.1" max="8" step="0.01" type="number" value="1" data-zone="3" data-parameter="eq2" data-parameter-type="q"></div></label>
+                                            </div>
+                                            <div
+                                                class="border border-base-300 bg-base-100 min-h-12 rounded-md px-3 py-2 flex flex-wrap items-start gap-x-4 gap-y-2 text-sm">
+                                                <label class="flex items-center gap-2"><input class="toggle toggle-sm" type="checkbox" data-zone="3" data-parameter="eq3"><span class="text-sm min-w-14">EQ 3</span></label>
+                                                <label class="flex items-center gap-2" data-zone="3" data-parameter="eq3"><span class="text-xs">Type</span><select class="select select-xs select-bordered w-28" data-zone="3" data-parameter="eq3" data-parameter-type="type"><option value="peaking">Peaking</option><option value="lowshelf">Low Shelf</option><option value="highshelf">High Shelf</option><option value="eqLowpass">EQ Low-pass</option><option value="eqHighpass">EQ High-pass</option></select></label>
+                                                <label class="flex items-center gap-2" data-zone="3" data-parameter="eq3"><span class="text-xs">Freq</span><div class="tooltip tooltip-top" data-tip="Use keyboard ↑/↓ keys for log stepping"><input class="input input-xs input-bordered w-20" min="5" max="20000" type="number" value="1000" data-zone="3" data-parameter="eq3" data-parameter-type="frequency"></div><span class="text-xs">Hz</span></label>
+                                                <label class="flex items-center gap-2" data-zone="3" data-parameter="eq3"><span class="text-xs">Gain</span><div class="tooltip tooltip-top" data-tip="Use keyboard ↑/↓ keys for linear stepping"><input class="input input-xs input-bordered w-20" min="-99" max="12" step="0.5" type="number" value="3" data-zone="3" data-parameter="eq3" data-parameter-type="gain"></div><span class="text-xs">dB</span></label>
+                                                <label class="flex items-center gap-2" data-zone="3" data-parameter="eq3"><span class="text-xs">Q</span><div class="tooltip tooltip-top" data-tip="Use keyboard ↑/↓ keys for linear stepping"><input class="input input-xs input-bordered w-20" min="0.1" max="8" step="0.01" type="number" value="1" data-zone="3" data-parameter="eq3" data-parameter-type="q"></div></label>
+                                            </div>
+                                            <div class="border border-base-300 bg-base-100 min-h-12 rounded-md px-3 py-2 flex flex-wrap items-start gap-x-4 gap-y-2 text-sm">
+                                                <label class="flex items-center gap-2"><input class="toggle toggle-sm" type="checkbox" data-zone="3" data-parameter="eq4"><span class="text-sm min-w-14">EQ 4</span></label>
+                                                <label class="flex items-center gap-2" data-zone="3" data-parameter="eq4"><span class="text-xs">Type</span><select class="select select-xs select-bordered w-28" data-zone="3" data-parameter="eq4" data-parameter-type="type"><option value="peaking">Peaking</option><option value="lowshelf">Low Shelf</option><option value="highshelf">High Shelf</option><option value="eqLowpass">EQ Low-pass</option><option value="eqHighpass">EQ High-pass</option></select></label>
+                                                <label class="flex items-center gap-2" data-zone="3" data-parameter="eq4"><span class="text-xs">Freq</span><div class="tooltip tooltip-top" data-tip="Use keyboard ↑/↓ keys for log stepping"><input class="input input-xs input-bordered w-20" min="5" max="20000" type="number" value="1000" data-zone="3" data-parameter="eq4" data-parameter-type="frequency"></div><span class="text-xs">Hz</span></label>
+                                                <label class="flex items-center gap-2" data-zone="3" data-parameter="eq4"><span class="text-xs">Gain</span><div class="tooltip tooltip-top" data-tip="Use keyboard ↑/↓ keys for linear stepping"><input class="input input-xs input-bordered w-20" min="-99" max="12" step="0.5" type="number" value="3" data-zone="3" data-parameter="eq4" data-parameter-type="gain"></div><span class="text-xs">dB</span></label>
+                                                <label class="flex items-center gap-2" data-zone="3" data-parameter="eq4"><span class="text-xs">Q</span><div class="tooltip tooltip-top" data-tip="Use keyboard ↑/↓ keys for linear stepping"><input class="input input-xs input-bordered w-20" min="0.1" max="8" step="0.01" type="number" value="1" data-zone="3" data-parameter="eq4" data-parameter-type="q"></div></label>
+                                            </div>
+                                            <div
+                                                class="border border-base-300 bg-base-100 min-h-12 rounded-md px-3 py-2 flex flex-wrap items-start gap-x-4 gap-y-2 text-sm">
+                                                <label class="flex items-center gap-2"><input class="toggle toggle-sm"type="checkbox" data-zone="3" data-parameter="eq5"><span class="text-sm min-w-14">EQ 5</span></label>
+                                                <label class="flex items-center gap-2" data-zone="3" data-parameter="eq5"><span class="text-xs">Type</span><select class="select select-xs select-bordered w-28" data-zone="3" data-parameter="eq5" data-parameter-type="type"><option value="peaking">Peaking</option><option value="lowshelf">Low Shelf</option><option value="highshelf">High Shelf</option><option value="eqLowpass">EQ Low-pass</option><option value="eqHighpass">EQ High-pass</option></select></label>
+                                                <label class="flex items-center gap-2" data-zone="3" data-parameter="eq5"><span class="text-xs">Freq</span><div class="tooltip tooltip-top" data-tip="Use keyboard ↑/↓ keys for log stepping"><input class="input input-xs input-bordered w-20" min="5" max="20000" type="number" value="1000" data-zone="3" data-parameter="eq5" data-parameter-type="frequency"></div><span class="text-xs">Hz</span></label>
+                                                <label class="flex items-center gap-2" data-zone="3" data-parameter="eq5"><span class="text-xs">Gain</span><div class="tooltip tooltip-top" data-tip="Use keyboard ↑/↓ keys for linear stepping"><input class="input input-xs input-bordered w-20" min="-99" max="12" step="0.5" type="number" value="3" data-zone="3" data-parameter="eq5" data-parameter-type="gain"></div><span class="text-xs">dB</span></label>
+                                                <label class="flex items-center gap-2" data-zone="3" data-parameter="eq5"><span class="text-xs">Q</span><div class="tooltip tooltip-top" data-tip="Use keyboard ↑/↓ keys for linear stepping"><input class="input input-xs input-bordered w-20" min="0.1" max="8" step="0.01" type="number" value="1" data-zone="3" data-parameter="eq5" data-parameter-type="q"></div></label>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="space-y-4">
+                                    <div class="border border-base-300 bg-base-100 min-h-12 rounded-md px-3 py-2 flex items-center gap-4">
+                                        <input class="toggle toggle-sm" type="checkbox" data-zone="3" data-parameter="trim"><span class="text-sm">Trim</span>
+                                        <label class="flex items-center gap-2" data-zone="3" data-parameter="trim"><div class="tooltip tooltip-top" data-tip="Use keyboard ↑/↓ keys for linear stepping"><input class="input input-xs input-bordered w-20" min="-12" max="12" step="0.5" type="number" value="12"></div><span class="text-xs">dB</span></label>
+                                    </div>
+                                    <div class="border border-base-300 bg-base-100 min-h-12 rounded-md px-3 py-2 flex items-center gap-4">
+                                        <input class="toggle toggle-sm" type="checkbox" data-zone="3" data-parameter="delay"><span class="text-sm">Delay</span>
+                                        <label class="flex items-center gap-2" data-zone="3" data-parameter="delay"><div class="tooltip tooltip-top" data-tip="Use keyboard ↑/↓ keys for linear stepping"><input class="input input-xs input-bordered w-20" min="0" max="30" step="1" type="number" value="30"></div><span class="text-xs">ms</span></label>
+                                    </div>
+                                    <div class="border border-base-300 bg-base-100 min-h-12 rounded-md px-3 py-2 flex items-center gap-4">
+                                        <input class="toggle toggle-sm" type="checkbox" data-zone="3" data-parameter="polarity"><span class="text-sm">Polarity</span>
+                                        <label data-zone="3" data-parameter="polarity"><select class="select select-xs select-bordered w-24"><option value="normal">Normal</option><option value="invert">Invert</option></select></label>
+                                    </div>
+                                    <div class="border border-base-300 bg-base-100 min-h-12 rounded-md px-3 py-2 flex items-center gap-4">
+                                        <input class="toggle toggle-sm" type="checkbox" data-zone="3" data-parameter="limiter"><span class="text-sm">Limiter</span>
+                                        <label class="flex items-center gap-2" data-zone="3" data-parameter="limiter"><div class="tooltip tooltip-top" data-tip="Use keyboard ↑/↓ keys for linear stepping"><input class="input input-xs input-bordered w-20" min="-24" max="0" step="0.5" type="number" value="0"></div><span class="text-xs">dB</span></label>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="load-profile-panel hidden">
+                                <div
+                                    class="card bg-gradient-to-br from-base-300 to-base-100 border border-base-300 p-6 relative shadow-sm space-y-4">
+                                    <button class="absolute top-4 right-4 btn btn-xs btn-outline btn-error"><svg xmlns="http://www.w3.org/2000/svg"
+                                            width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                                            stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-x w-4 h-4 mr-1">
+                                            <path d="M18 6 6 18"></path>
+                                            <path d="m6 6 12 12"></path>
+                                        </svg> Clear Profile</button><svg class="w-18 text-base-content" width="125.56616" height="40.318203"
+                                        viewBox="0 0 33.222715 10.667525" xmlns="http://www.w3.org/2000/svg">
+                                        <g id="layer1" transform="translate(-0.4572903,4.466806)">
+                                            <path fill="currentColor"
+                                                d="m 13.209966,6.198837 h 1.993899 V -4.466806 H 13.209966 Z M 28.855888,-4.465395 V 6.198837 h 1.99484 V 1.266536 h 2.642069 v -1.276114 h -2.642069 v -3.177351 h 2.829277 v -1.278466 z m -7.429026,0 V 6.198837 h 5.70512 V 4.922723 H 23.420761 V 1.282529 h 3.223917 V 0.005473 h -3.223917 v -3.192402 h 3.524954 v -1.278466 z m -3.973687,0 -2.179225,5.25356498 2.759191,5.41066702 h 2.063985 L 17.060886,0.79005098 19.4927,-4.465395 Z m -7.5649634,0 -2.3574951,5.25544598 V -4.465395 H 0.4572903 V 6.200719 H 7.5307165 V 0.84602498 L 9.8882116,6.200719 H 11.066959 V -4.465395 Z"
+                                                id="path487"></path>
+                                        </g>
+                                    </svg>
+                                    <div class="model-description">
+                                        <div class="font-bold text-lg leading-tight">Ci200QR</div>
+                                        <p class="text-sm text-base-content/70">8" round in-ceiling speaker</p>
+                                    </div>
+                                    <p class="text-sm text-base-content/70">Filtering and dynamic processing are managed automatically to ensure
+                                        optimal performance.</p>
+                                    <details class="bg-base-100 border border-base-200 rounded-md mt-4">
+                                        <summary class="text-sm font-normal text-base-content/60 px-2 py-1 hover:text-base-content cursor-pointer">
+                                            Advanced settings</summary>
+                                        <div class="pt-2 px-2">
+                                            <div class="space-y-4">
+                                                <div class="border border-base-300 min-h-12 rounded-md px-3 py-2 flex flex-wrap items-center gap-2 sm:gap-4" data-models="Ci160RR-THX,Ci200QR,Ci200QR-THX,Ci3160RLM-THX,Ci5160RLM-THX,Ci5160REFM-THX,CiSL160Q">
+                                                    <input class="toggle toggle-sm" type="checkbox" data-zone="3" data-parameter="load-profile-highpass"><span class="text-sm">Highpass</span>
+                                                    <label class="flex items-center gap-2 " data-zone="3" data-parameter="load-profile-highpass"><div class="tooltip tooltip-top" data-tip="Use keyboard ↑/↓ keys for linear stepping"><input class="input input-xs input-bordered w-20" min="20" max="500" step="1" type="number" value="80"></div><span class="text-xs">Hz</span></label>
+                                                </div>
+                                                <div class="border border-base-300 min-h-12 rounded-md px-3 py-2 flex flex-wrap items-center gap-2 sm:gap-4" data-models="Ci250RRb-THX,Ci3120RLb-THX">
+                                                    <input class="toggle toggle-sm" type="checkbox" data-zone="3" data-parameter="load-profile-lowpass"><span class="text-sm">Lowpass</span>
+                                                    <label class="flex items-center gap-2 " data-zone="3" data-parameter="load-profile-lowpass"><div class="tooltip tooltip-top" data-tip="Use keyboard ↑/↓ keys for linear stepping"><input class="input input-xs input-bordered w-20" min="1" max="20000" step="1" type="number" value="120"></div><span class="text-xs">Hz</span></label>
+                                                </div>
+                                                <div class="border border-base-300 min-h-12 rounded-md px-3 py-2 flex flex-wrap items-center gap-2 sm:gap-4" data-models="Ci250RRb-THX,Ci3120RLb-THX">
+                                                    <input class="toggle toggle-sm" type="checkbox" data-zone="3" data-parameter="load-profile-delay"><span class="text-sm">Delay</span>
+                                                    <label class="flex items-center gap-2 " data-zone="3" data-parameter="load-profile-delay"><div class="tooltip tooltip-top" data-tip="Use keyboard ↑/↓ keys for linear stepping"><input class="input input-xs input-bordered w-20" min="0" max="30" step="1" type="number" value="0"></div><span class="text-xs">ms</span></label>
+                                                </div>
+                                                <div class="border border-base-300 min-h-12 rounded-md px-3 py-2 flex flex-wrap items-center gap-2 sm:gap-4" data-models="Ci250RRb-THX,Ci3120RLb-THX">
+                                                    <input class="toggle toggle-sm" type="checkbox" data-zone="3" data-parameter="load-profile-polarity"><span class="text-sm">Polarity</span><select class="select select-xs select-bordered w-24" data-zone="3" data-parameter="load-profile-polarity"><option value="normal">Normal</option><option value="invert">Invert</option></select>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </details>
+                                </div>
+                            </div>
+                        </div>
+                        <!-- Output 7 & 8 Card -->
+                        <div class="card bg-base-100 max-w-4xl mx-auto w-full shadow-md p-6 space-y-4" style="display: none;">
+                            <div>
+                                <div class="flex mb-2"><span class="text-xs uppercase mr-2 text-base-content/60">Output
+                                        7 &amp; 8</span><span class="badge badge-ghost badge-xs">Stereo</span></div>
+                                <h2
+                                    class="group text-xl font-semibold cursor-pointer hover:opacity-70 flex items-center gap-1 m-0">
+                                    Output 7 &amp; 8<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24"
+                                        viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                                        stroke-linecap="round" stroke-linejoin="round"
+                                        class="lucide lucide-pencil w-4 h-4 opacity-0 group-hover:opacity-100 transition-opacity duration-200">
+                                        <path
+                                            d="M21.174 6.812a1 1 0 0 0-3.986-3.987L3.842 16.174a2 2 0 0 0-.5.83l-1.321 4.352a.5.5 0 0 0 .623.622l4.353-1.32a2 2 0 0 0 .83-.497z">
+                                        </path>
+                                        <path d="m15 5 4 4"></path>
+                                    </svg></h2>
+                            </div>
+                            <div class="model-panel">
+                                <details class="collapse collapse-arrow bg-base-200 shadow-sm w-full">
+                                    <summary class="collapse-title text-sm font-medium mt-2 text-base-content">
+                                        Loudspeaker Profiles
+                                    </summary>
+                                    <div class="collapse-content transition-all duration-300 overflow-hidden max-h-[500px] opacity-100">
+                                        <div class="flex flex-wrap gap-4 mt-2">
+                                            <div class="form-control w-40"><label
+                                                    class="label-text text-sm mb-1">Series</label><select
+                                                    class="select select-sm select-bordered">
+                                                    <option value="">All Series…</option>
+                                                    <option value="Ci R-Series">Ci R-Series</option>
+                                                    <option value="Ci Q Series">Ci Q Series</option>
+                                                    <option value="Ci Subwoofers">Ci Subwoofers</option>
+                                                    <option value="Ci Reference">Ci Reference</option>
+                                                    <option value="Outdoor">Outdoor</option>
+                                                </select></div>
+                                            <div class="form-control w-40"><label
+                                                    class="label-text text-sm mb-1">Model</label><select
+                                                    class="select select-sm select-bordered">
+                                                    <option value="">Select a model…</option>
+                                                    <option value="Ci160RR-THX">Ci160RR-THX</option>
+                                                    <option value="Ci200QR">Ci200QR</option>
+                                                    <option value="Ci200QR-THX">Ci200QR-THX</option>
+                                                    <option value="Ci250RRb-THX">Ci250RRb-THX</option>
+                                                    <option value="Ci3120RLb-THX">Ci3120RLb-THX</option>
+                                                    <option value="Ci3160RLM-THX">Ci3160RLM-THX</option>
+                                                    <option value="Ci5160RLM-THX">Ci5160RLM-THX</option>
+                                                    <option value="Ci5160REFM-THX">Ci5160REFM-THX</option>
+                                                    <option value="CiSL160Q">CiSL160Q</option>
+                                                </select></div>
+                                        </div>
+                                        <div class="mt-3 text-sm text-base-content/70 min-h-[2rem]"><span
+                                                class="opacity-50">Select a model to view details</span></div>
+                                        <div class="mt-4"><button class="btn btn-primary btn-sm" disabled="">Load
+                                                Profile</button></div>
+                                    </div>
+                                </details>
+                            </div>
+                            <div class="divider m-0 mb-2 parameter-panel"></div>
+                            <div class="p-0 space-y-6 parameter-panel">
+                                <div>
+                                    <h3 class="text-sm font-bold text-base-content mb-4">Signal Processing</h3>
+                                    <div class="p-4 rounded-xl shadow bg-base-100 space-y-6">
+                                        <div class="w-full h-64"><canvas id="frequencyChart-4" role="img" height="256" width="816" style="display: block; box-sizing: border-box; height: 256px; width: 816px;"></canvas>
+                                        </div>
+                                        <div class="space-y-4">
+                                            <div class="border border-base-300 bg-base-100 min-h-12 rounded-md px-3 py-2 flex flex-wrap items-start gap-x-4 gap-y-2 text-sm">
+                                                <label class="flex items-center gap-2"><input class="toggle toggle-sm" type="checkbox" data-zone="4" data-parameter="highpass"><span class="text-sm min-w-14">Highpass</span></label>
+                                                <label class="flex items-center gap-2" data-zone="4" data-parameter="highpass"><span class="text-xs">Freq</span><div class="tooltip tooltip-top" data-tip="Use keyboard ↑/↓ keys for log stepping"><input class="input input-xs input-bordered w-20" min="5" max="20000" type="number" value="80" data-zone="4" data-parameter="highpass" data-parameter-type="frequency"></div><span class="text-xs">Hz</span></label>
+                                                <label class="flex items-center gap-2" data-zone="4" data-parameter="highpass"><span class="text-xs">Order</span><select class="select select-xs select-bordered w-20" data-zone="4" data-parameter="highpass" data-parameter-type="order"><option value="2">2</option><option value="4">4</option><option value="6">6</option></select></label>
+                                                <label class="flex items-center gap-2" data-zone="4" data-parameter="highpass"><span class="text-xs">Shape</span><select class="select select-xs select-bordered w-28" data-zone="4" data-parameter="highpass" data-parameter-type="shape"><option value="butterworth">Butterworth</option><option value="linkwitz-riley">Linkwitz riley</option></select></label>
+                                            </div>
+                                            <div class="border border-base-300 bg-base-100 min-h-12 rounded-md px-3 py-2 flex flex-wrap items-start gap-x-4 gap-y-2 text-sm">
+                                                <label class="flex items-center gap-2"><input class="toggle toggle-sm" type="checkbox" data-zone="4" data-parameter="lowpass"><span class="text-sm min-w-14">Lowpass</span></label>
+                                                <label class="flex items-center gap-2" data-zone="4" data-parameter="lowpass"><span class="text-xs">Freq</span><div class="tooltip tooltip-top" data-tip="Use keyboard ↑/↓ keys for log stepping"><input class="input input-xs input-bordered w-20" min="5" max="20000" type="number" value="2000" data-zone="4" data-parameter="lowpass" data-parameter-type="frequency"></div><span class="text-xs">Hz</span></label>
+                                                <label class="flex items-center gap-2" data-zone="4" data-parameter="lowpass"><span class="text-xs">Order</span><select class="select select-xs select-bordered w-20" data-zone="4" data-parameter="lowpass" data-parameter-type="order"><option value="2">2</option><option value="4">4</option><option value="6">6</option></select></label>
+                                                <label class="flex items-center gap-2" data-zone="4" data-parameter="lowpass"><span class="text-xs">Shape</span><select class="select select-xs select-bordered w-28" data-zone="4" data-parameter="lowpass" data-parameter-type="shape"><option value="butterworth">Butterworth</option><option value="linkwitz-riley">Linkwitz riley</option></select></label>
+                                            </div>
+                                            <div class="border border-base-300 bg-base-100 min-h-12 rounded-md px-3 py-2 flex flex-wrap items-start gap-x-4 gap-y-2 text-sm">
+                                                <label class="flex items-center gap-2"><input class="toggle toggle-sm" type="checkbox" data-zone="4" data-parameter="eq1"><span class="text-sm min-w-14">EQ 1</span></label>
+                                                <label class="flex items-center gap-2" data-zone="4" data-parameter="eq1"><span class="text-xs">Type</span><select class="select select-xs select-bordered w-28" data-zone="4" data-parameter="eq1" data-parameter-type="type"><option value="peaking">Peaking</option><option value="lowshelf">Low Shelf</option><option value="highshelf">High Shelf</option><option value="eqLowpass">EQ Low-pass</option><option value="eqHighpass">EQ High-pass</option></select></label>
+                                                <label class="flex items-center gap-2" data-zone="4" data-parameter="eq1"><span class="text-xs">Freq</span><div class="tooltip tooltip-top" data-tip="Use keyboard ↑/↓ keys for log stepping"><input class="input input-xs input-bordered w-20" min="5" max="20000" type="number" value="1000" data-zone="4" data-parameter="eq1" data-parameter-type="frequency"></div><span class="text-xs">Hz</span></label>
+                                                <label class="flex items-center gap-2" data-zone="4" data-parameter="eq1"><span class="text-xs">Gain</span><div class="tooltip tooltip-top" data-tip="Use keyboard ↑/↓ keys for linear stepping"><input class="input input-xs input-bordered w-20" min="-99" max="12" step="0.5" type="number" value="3" data-zone="4" data-parameter="eq1" data-parameter-type="gain"></div><span class="text-xs">dB</span></label>
+                                                <label class="flex items-center gap-2" data-zone="4" data-parameter="eq1"><span class="text-xs">Q</span><div class="tooltip tooltip-top" data-tip="Use keyboard ↑/↓ keys for linear stepping"><input class="input input-xs input-bordered w-20" min="0.1" max="8" step="0.01" type="number" value="1" data-zone="4" data-parameter="eq1" data-parameter-type="q"></div></label>
+                                            </div>
+                                            <div class="border border-base-300 bg-base-100 min-h-12 rounded-md px-3 py-2 flex flex-wrap items-start gap-x-4 gap-y-2 text-sm">
+                                                <label class="flex items-center gap-2"><input class="toggle toggle-sm" type="checkbox" data-zone="4" data-parameter="eq2"><span class="text-sm min-w-14">EQ 2</span></label>
+                                                <label class="flex items-center gap-2" data-zone="4" data-parameter="eq2"><span class="text-xs">Type</span><select class="select select-xs select-bordered w-28" data-zone="4" data-parameter="eq2" data-parameter-type="type"><option value="peaking">Peaking</option><option value="lowshelf">Low Shelf</option><option value="highshelf">High Shelf</option><option value="eqLowpass">EQ Low-pass</option><option value="eqHighpass">EQ High-pass</option></select></label>
+                                                <label class="flex items-center gap-2" data-zone="4" data-parameter="eq2"><span class="text-xs">Freq</span><div class="tooltip tooltip-top" data-tip="Use keyboard ↑/↓ keys for log stepping"><input class="input input-xs input-bordered w-20" min="5" max="20000" type="number" value="1000" data-zone="4" data-parameter="eq2" data-parameter-type="frequency"></div><span class="text-xs">Hz</span></label>
+                                                <label class="flex items-center gap-2" data-zone="4" data-parameter="eq2"><span class="text-xs">Gain</span><div class="tooltip tooltip-top" data-tip="Use keyboard ↑/↓ keys for linear stepping"><input class="input input-xs input-bordered w-20" min="-99" max="12" step="0.5" type="number" value="3" data-zone="4" data-parameter="eq2" data-parameter-type="gain"></div><span class="text-xs">dB</span></label>
+                                                <label class="flex items-center gap-2" data-zone="4" data-parameter="eq2"><span class="text-xs">Q</span><div class="tooltip tooltip-top" data-tip="Use keyboard ↑/↓ keys for linear stepping"><input class="input input-xs input-bordered w-20" min="0.1" max="8" step="0.01" type="number" value="1" data-zone="4" data-parameter="eq2" data-parameter-type="q"></div></label>
+                                            </div>
+                                            <div
+                                                class="border border-base-300 bg-base-100 min-h-12 rounded-md px-3 py-2 flex flex-wrap items-start gap-x-4 gap-y-2 text-sm">
+                                                <label class="flex items-center gap-2"><input class="toggle toggle-sm" type="checkbox" data-zone="4" data-parameter="eq3"><span class="text-sm min-w-14">EQ 3</span></label>
+                                                <label class="flex items-center gap-2" data-zone="4" data-parameter="eq3"><span class="text-xs">Type</span><select class="select select-xs select-bordered w-28" data-zone="4" data-parameter="eq3" data-parameter-type="type"><option value="peaking">Peaking</option><option value="lowshelf">Low Shelf</option><option value="highshelf">High Shelf</option><option value="eqLowpass">EQ Low-pass</option><option value="eqHighpass">EQ High-pass</option></select></label>
+                                                <label class="flex items-center gap-2" data-zone="4" data-parameter="eq3"><span class="text-xs">Freq</span><div class="tooltip tooltip-top" data-tip="Use keyboard ↑/↓ keys for log stepping"><input class="input input-xs input-bordered w-20" min="5" max="20000" type="number" value="1000" data-zone="4" data-parameter="eq3" data-parameter-type="frequency"></div><span class="text-xs">Hz</span></label>
+                                                <label class="flex items-center gap-2" data-zone="4" data-parameter="eq3"><span class="text-xs">Gain</span><div class="tooltip tooltip-top" data-tip="Use keyboard ↑/↓ keys for linear stepping"><input class="input input-xs input-bordered w-20" min="-99" max="12" step="0.5" type="number" value="3" data-zone="4" data-parameter="eq3" data-parameter-type="gain"></div><span class="text-xs">dB</span></label>
+                                                <label class="flex items-center gap-2" data-zone="4" data-parameter="eq3"><span class="text-xs">Q</span><div class="tooltip tooltip-top" data-tip="Use keyboard ↑/↓ keys for linear stepping"><input class="input input-xs input-bordered w-20" min="0.1" max="8" step="0.01" type="number" value="1" data-zone="4" data-parameter="eq3" data-parameter-type="q"></div></label>
+                                            </div>
+                                            <div class="border border-base-300 bg-base-100 min-h-12 rounded-md px-3 py-2 flex flex-wrap items-start gap-x-4 gap-y-2 text-sm">
+                                                <label class="flex items-center gap-2"><input class="toggle toggle-sm" type="checkbox" data-zone="4" data-parameter="eq4"><span class="text-sm min-w-14">EQ 4</span></label>
+                                                <label class="flex items-center gap-2" data-zone="4" data-parameter="eq4"><span class="text-xs">Type</span><select class="select select-xs select-bordered w-28" data-zone="4" data-parameter="eq4" data-parameter-type="type"><option value="peaking">Peaking</option><option value="lowshelf">Low Shelf</option><option value="highshelf">High Shelf</option><option value="eqLowpass">EQ Low-pass</option><option value="eqHighpass">EQ High-pass</option></select></label>
+                                                <label class="flex items-center gap-2" data-zone="4" data-parameter="eq4"><span class="text-xs">Freq</span><div class="tooltip tooltip-top" data-tip="Use keyboard ↑/↓ keys for log stepping"><input class="input input-xs input-bordered w-20" min="5" max="20000" type="number" value="1000" data-zone="4" data-parameter="eq4" data-parameter-type="frequency"></div><span class="text-xs">Hz</span></label>
+                                                <label class="flex items-center gap-2" data-zone="4" data-parameter="eq4"><span class="text-xs">Gain</span><div class="tooltip tooltip-top" data-tip="Use keyboard ↑/↓ keys for linear stepping"><input class="input input-xs input-bordered w-20" min="-99" max="12" step="0.5" type="number" value="3" data-zone="4" data-parameter="eq4" data-parameter-type="gain"></div><span class="text-xs">dB</span></label>
+                                                <label class="flex items-center gap-2" data-zone="4" data-parameter="eq4"><span class="text-xs">Q</span><div class="tooltip tooltip-top" data-tip="Use keyboard ↑/↓ keys for linear stepping"><input class="input input-xs input-bordered w-20" min="0.1" max="8" step="0.01" type="number" value="1" data-zone="4" data-parameter="eq4" data-parameter-type="q"></div></label>
+                                            </div>
+                                            <div
+                                                class="border border-base-300 bg-base-100 min-h-12 rounded-md px-3 py-2 flex flex-wrap items-start gap-x-4 gap-y-2 text-sm">
+                                                <label class="flex items-center gap-2"><input class="toggle toggle-sm"type="checkbox" data-zone="4" data-parameter="eq5"><span class="text-sm min-w-14">EQ 5</span></label>
+                                                <label class="flex items-center gap-2" data-zone="4" data-parameter="eq5"><span class="text-xs">Type</span><select class="select select-xs select-bordered w-28" data-zone="4" data-parameter="eq5" data-parameter-type="type"><option value="peaking">Peaking</option><option value="lowshelf">Low Shelf</option><option value="highshelf">High Shelf</option><option value="eqLowpass">EQ Low-pass</option><option value="eqHighpass">EQ High-pass</option></select></label>
+                                                <label class="flex items-center gap-2" data-zone="4" data-parameter="eq5"><span class="text-xs">Freq</span><div class="tooltip tooltip-top" data-tip="Use keyboard ↑/↓ keys for log stepping"><input class="input input-xs input-bordered w-20" min="5" max="20000" type="number" value="1000" data-zone="4" data-parameter="eq5" data-parameter-type="frequency"></div><span class="text-xs">Hz</span></label>
+                                                <label class="flex items-center gap-2" data-zone="4" data-parameter="eq5"><span class="text-xs">Gain</span><div class="tooltip tooltip-top" data-tip="Use keyboard ↑/↓ keys for linear stepping"><input class="input input-xs input-bordered w-20" min="-99" max="12" step="0.5" type="number" value="3" data-zone="4" data-parameter="eq5" data-parameter-type="gain"></div><span class="text-xs">dB</span></label>
+                                                <label class="flex items-center gap-2" data-zone="4" data-parameter="eq5"><span class="text-xs">Q</span><div class="tooltip tooltip-top" data-tip="Use keyboard ↑/↓ keys for linear stepping"><input class="input input-xs input-bordered w-20" min="0.1" max="8" step="0.01" type="number" value="1" data-zone="4" data-parameter="eq5" data-parameter-type="q"></div></label>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="space-y-4">
+                                    <div class="border border-base-300 bg-base-100 min-h-12 rounded-md px-3 py-2 flex items-center gap-4">
+                                        <input class="toggle toggle-sm" type="checkbox" data-zone="4" data-parameter="trim"><span class="text-sm">Trim</span>
+                                        <label class="flex items-center gap-2" data-zone="4" data-parameter="trim"><div class="tooltip tooltip-top" data-tip="Use keyboard ↑/↓ keys for linear stepping"><input class="input input-xs input-bordered w-20" min="-12" max="12" step="0.5" type="number" value="12"></div><span class="text-xs">dB</span></label>
+                                    </div>
+                                    <div class="border border-base-300 bg-base-100 min-h-12 rounded-md px-3 py-2 flex items-center gap-4">
+                                        <input class="toggle toggle-sm" type="checkbox" data-zone="4" data-parameter="delay"><span class="text-sm">Delay</span>
+                                        <label class="flex items-center gap-2" data-zone="4" data-parameter="delay"><div class="tooltip tooltip-top" data-tip="Use keyboard ↑/↓ keys for linear stepping"><input class="input input-xs input-bordered w-20" min="0" max="30" step="1" type="number" value="30"></div><span class="text-xs">ms</span></label>
+                                    </div>
+                                    <div class="border border-base-300 bg-base-100 min-h-12 rounded-md px-3 py-2 flex items-center gap-4">
+                                        <input class="toggle toggle-sm" type="checkbox" data-zone="4" data-parameter="polarity"><span class="text-sm">Polarity</span>
+                                        <label data-zone="4" data-parameter="polarity"><select class="select select-xs select-bordered w-24"><option value="normal">Normal</option><option value="invert">Invert</option></select></label>
+                                    </div>
+                                    <div class="border border-base-300 bg-base-100 min-h-12 rounded-md px-3 py-2 flex items-center gap-4">
+                                        <input class="toggle toggle-sm" type="checkbox" data-zone="4" data-parameter="limiter"><span class="text-sm">Limiter</span>
+                                        <label class="flex items-center gap-2" data-zone="4" data-parameter="limiter"><div class="tooltip tooltip-top" data-tip="Use keyboard ↑/↓ keys for linear stepping"><input class="input input-xs input-bordered w-20" min="-24" max="0" step="0.5" type="number" value="0"></div><span class="text-xs">dB</span></label>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="load-profile-panel hidden">
+                                <div
+                                    class="card bg-gradient-to-br from-base-300 to-base-100 border border-base-300 p-6 relative shadow-sm space-y-4">
+                                    <button class="absolute top-4 right-4 btn btn-xs btn-outline btn-error"><svg xmlns="http://www.w3.org/2000/svg"
+                                            width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                                            stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-x w-4 h-4 mr-1">
+                                            <path d="M18 6 6 18"></path>
+                                            <path d="m6 6 12 12"></path>
+                                        </svg> Clear Profile</button><svg class="w-18 text-base-content" width="125.56616" height="40.318203"
+                                        viewBox="0 0 33.222715 10.667525" xmlns="http://www.w3.org/2000/svg">
+                                        <g id="layer1" transform="translate(-0.4572903,4.466806)">
+                                            <path fill="currentColor"
+                                                d="m 13.209966,6.198837 h 1.993899 V -4.466806 H 13.209966 Z M 28.855888,-4.465395 V 6.198837 h 1.99484 V 1.266536 h 2.642069 v -1.276114 h -2.642069 v -3.177351 h 2.829277 v -1.278466 z m -7.429026,0 V 6.198837 h 5.70512 V 4.922723 H 23.420761 V 1.282529 h 3.223917 V 0.005473 h -3.223917 v -3.192402 h 3.524954 v -1.278466 z m -3.973687,0 -2.179225,5.25356498 2.759191,5.41066702 h 2.063985 L 17.060886,0.79005098 19.4927,-4.465395 Z m -7.5649634,0 -2.3574951,5.25544598 V -4.465395 H 0.4572903 V 6.200719 H 7.5307165 V 0.84602498 L 9.8882116,6.200719 H 11.066959 V -4.465395 Z"
+                                                id="path487"></path>
+                                        </g>
+                                    </svg>
+                                    <div class="model-description">
+                                        <div class="font-bold text-lg leading-tight">Ci200QR</div>
+                                        <p class="text-sm text-base-content/70">8" round in-ceiling speaker</p>
+                                    </div>
+                                    <p class="text-sm text-base-content/70">Filtering and dynamic processing are managed automatically to ensure
+                                        optimal performance.</p>
+                                    <details class="bg-base-100 border border-base-200 rounded-md mt-4">
+                                        <summary class="text-sm font-normal text-base-content/60 px-2 py-1 hover:text-base-content cursor-pointer">
+                                            Advanced settings</summary>
+                                        <div class="pt-2 px-2">
+                                            <div class="space-y-4">
+                                                <div class="border border-base-300 min-h-12 rounded-md px-3 py-2 flex flex-wrap items-center gap-2 sm:gap-4" data-models="Ci160RR-THX,Ci200QR,Ci200QR-THX,Ci3160RLM-THX,Ci5160RLM-THX,Ci5160REFM-THX,CiSL160Q">
+                                                    <input class="toggle toggle-sm" type="checkbox" data-zone="4" data-parameter="load-profile-highpass"><span class="text-sm">Highpass</span>
+                                                    <label class="flex items-center gap-2 " data-zone="4" data-parameter="load-profile-highpass"><div class="tooltip tooltip-top" data-tip="Use keyboard ↑/↓ keys for linear stepping"><input class="input input-xs input-bordered w-20" min="20" max="500" step="1" type="number" value="80"></div><span class="text-xs">Hz</span></label>
+                                                </div>
+                                                <div class="border border-base-300 min-h-12 rounded-md px-3 py-2 flex flex-wrap items-center gap-2 sm:gap-4" data-models="Ci250RRb-THX,Ci3120RLb-THX">
+                                                    <input class="toggle toggle-sm" type="checkbox" data-zone="4" data-parameter="load-profile-lowpass"><span class="text-sm">Lowpass</span>
+                                                    <label class="flex items-center gap-2 " data-zone="4" data-parameter="load-profile-lowpass"><div class="tooltip tooltip-top" data-tip="Use keyboard ↑/↓ keys for linear stepping"><input class="input input-xs input-bordered w-20" min="1" max="20000" step="1" type="number" value="120"></div><span class="text-xs">Hz</span></label>
+                                                </div>
+                                                <div class="border border-base-300 min-h-12 rounded-md px-3 py-2 flex flex-wrap items-center gap-2 sm:gap-4" data-models="Ci250RRb-THX,Ci3120RLb-THX">
+                                                    <input class="toggle toggle-sm" type="checkbox" data-zone="4" data-parameter="load-profile-delay"><span class="text-sm">Delay</span>
+                                                    <label class="flex items-center gap-2 " data-zone="4" data-parameter="load-profile-delay"><div class="tooltip tooltip-top" data-tip="Use keyboard ↑/↓ keys for linear stepping"><input class="input input-xs input-bordered w-20" min="0" max="30" step="1" type="number" value="0"></div><span class="text-xs">ms</span></label>
+                                                </div>
+                                                <div class="border border-base-300 min-h-12 rounded-md px-3 py-2 flex flex-wrap items-center gap-2 sm:gap-4" data-models="Ci250RRb-THX,Ci3120RLb-THX">
+                                                    <input class="toggle toggle-sm" type="checkbox" data-zone="4" data-parameter="load-profile-polarity"><span class="text-sm">Polarity</span><select class="select select-xs select-bordered w-24" data-zone="4" data-parameter="load-profile-polarity"><option value="normal">Normal</option><option value="invert">Invert</option></select>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </details>
+                                </div>
+                            </div>
+                        </div>
+                        <!-- Pre-Out 9 & 10 Card -->
+                        <div class="card bg-base-100 max-w-4xl mx-auto w-full shadow-md p-6 space-y-4" style="display: none;">
+                            <div>
+                                <div class="flex mb-2"><span class="text-xs uppercase mr-2 text-base-content/60">Pre-Out
+                                        9 &amp; 10</span><span class="badge badge-ghost badge-xs">Stereo</span></div>
+                                <h2
+                                    class="group text-xl font-semibold cursor-pointer hover:opacity-70 flex items-center gap-1 m-0">
+                                    Pre-Out 9 &amp; 10<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24"
+                                        viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                                        stroke-linecap="round" stroke-linejoin="round"
+                                        class="lucide lucide-pencil w-4 h-4 opacity-0 group-hover:opacity-100 transition-opacity duration-200">
+                                        <path
+                                            d="M21.174 6.812a1 1 0 0 0-3.986-3.987L3.842 16.174a2 2 0 0 0-.5.83l-1.321 4.352a.5.5 0 0 0 .623.622l4.353-1.32a2 2 0 0 0 .83-.497z">
+                                        </path>
+                                        <path d="m15 5 4 4"></path>
+                                    </svg></h2>
+                            </div>
+                            <div class="divider m-0 mb-2"></div>
+                            <div class="p-0 space-y-6">
+                                <div>
+                                    <h3 class="text-sm font-bold text-base-content mb-4">Signal Processing</h3>
+                                    <div class="p-4 rounded-xl shadow bg-base-100 space-y-6">
+                                        <div class="w-full h-64"><canvas id="frequencyChart-5" role="img" height="256" width="816" style="display: block; box-sizing: border-box; height: 256px; width: 816px;"></canvas>
+                                        </div>
+                                        <div class="space-y-4">
+                                            <div class="border border-base-300 bg-base-100 min-h-12 rounded-md px-3 py-2 flex flex-wrap items-start gap-x-4 gap-y-2 text-sm">
+                                                <label class="flex items-center gap-2"><input class="toggle toggle-sm" type="checkbox" data-zone="5" data-parameter="highpass"><span class="text-sm min-w-14">Highpass</span></label>
+                                                <label class="flex items-center gap-2" data-zone="5" data-parameter="highpass"><span class="text-xs">Freq</span><div class="tooltip tooltip-top" data-tip="Use keyboard ↑/↓ keys for log stepping"><input class="input input-xs input-bordered w-20" min="5" max="20000" type="number" value="80" data-zone="5" data-parameter="highpass" data-parameter-type="frequency"></div><span class="text-xs">Hz</span></label>
+                                                <label class="flex items-center gap-2" data-zone="5" data-parameter="highpass"><span class="text-xs">Order</span><select class="select select-xs select-bordered w-20" data-zone="5" data-parameter="highpass" data-parameter-type="order"><option value="2">2</option><option value="4">4</option><option value="6">6</option></select></label>
+                                                <label class="flex items-center gap-2" data-zone="5" data-parameter="highpass"><span class="text-xs">Shape</span><select class="select select-xs select-bordered w-28" data-zone="5" data-parameter="highpass" data-parameter-type="shape"><option value="butterworth">Butterworth</option><option value="linkwitz-riley">Linkwitz riley</option></select></label>
+                                            </div>
+                                            <div class="border border-base-300 bg-base-100 min-h-12 rounded-md px-3 py-2 flex flex-wrap items-start gap-x-4 gap-y-2 text-sm">
+                                                <label class="flex items-center gap-2"><input class="toggle toggle-sm" type="checkbox" data-zone="5" data-parameter="lowpass"><span class="text-sm min-w-14">Lowpass</span></label>
+                                                <label class="flex items-center gap-2" data-zone="5" data-parameter="lowpass"><span class="text-xs">Freq</span><div class="tooltip tooltip-top" data-tip="Use keyboard ↑/↓ keys for log stepping"><input class="input input-xs input-bordered w-20" min="5" max="20000" type="number" value="2000" data-zone="5" data-parameter="lowpass" data-parameter-type="frequency"></div><span class="text-xs">Hz</span></label>
+                                                <label class="flex items-center gap-2" data-zone="5" data-parameter="lowpass"><span class="text-xs">Order</span><select class="select select-xs select-bordered w-20" data-zone="5" data-parameter="lowpass" data-parameter-type="order"><option value="2">2</option><option value="4">4</option><option value="6">6</option></select></label>
+                                                <label class="flex items-center gap-2" data-zone="5" data-parameter="lowpass"><span class="text-xs">Shape</span><select class="select select-xs select-bordered w-28" data-zone="5" data-parameter="lowpass" data-parameter-type="shape"><option value="butterworth">Butterworth</option><option value="linkwitz-riley">Linkwitz riley</option></select></label>
+                                            </div>
+                                            <div class="border border-base-300 bg-base-100 min-h-12 rounded-md px-3 py-2 flex flex-wrap items-start gap-x-4 gap-y-2 text-sm">
+                                                <label class="flex items-center gap-2"><input class="toggle toggle-sm" type="checkbox" data-zone="5" data-parameter="eq1"><span class="text-sm min-w-14">EQ 1</span></label>
+                                                <label class="flex items-center gap-2" data-zone="5" data-parameter="eq1"><span class="text-xs">Type</span><select class="select select-xs select-bordered w-28" data-zone="5" data-parameter="eq1" data-parameter-type="type"><option value="peaking">Peaking</option><option value="lowshelf">Low Shelf</option><option value="highshelf">High Shelf</option><option value="eqLowpass">EQ Low-pass</option><option value="eqHighpass">EQ High-pass</option></select></label>
+                                                <label class="flex items-center gap-2" data-zone="5" data-parameter="eq1"><span class="text-xs">Freq</span><div class="tooltip tooltip-top" data-tip="Use keyboard ↑/↓ keys for log stepping"><input class="input input-xs input-bordered w-20" min="5" max="20000" type="number" value="1000" data-zone="5" data-parameter="eq1" data-parameter-type="frequency"></div><span class="text-xs">Hz</span></label>
+                                                <label class="flex items-center gap-2" data-zone="5" data-parameter="eq1"><span class="text-xs">Gain</span><div class="tooltip tooltip-top" data-tip="Use keyboard ↑/↓ keys for linear stepping"><input class="input input-xs input-bordered w-20" min="-99" max="12" step="0.5" type="number" value="3" data-zone="5" data-parameter="eq1" data-parameter-type="gain"></div><span class="text-xs">dB</span></label>
+                                                <label class="flex items-center gap-2" data-zone="5" data-parameter="eq1"><span class="text-xs">Q</span><div class="tooltip tooltip-top" data-tip="Use keyboard ↑/↓ keys for linear stepping"><input class="input input-xs input-bordered w-20" min="0.1" max="8" step="0.01" type="number" value="1" data-zone="5" data-parameter="eq1" data-parameter-type="q"></div></label>
+                                            </div>
+                                            <div class="border border-base-300 bg-base-100 min-h-12 rounded-md px-3 py-2 flex flex-wrap items-start gap-x-4 gap-y-2 text-sm">
+                                                <label class="flex items-center gap-2"><input class="toggle toggle-sm" type="checkbox" data-zone="5" data-parameter="eq2"><span class="text-sm min-w-14">EQ 2</span></label>
+                                                <label class="flex items-center gap-2" data-zone="5" data-parameter="eq2"><span class="text-xs">Type</span><select class="select select-xs select-bordered w-28" data-zone="5" data-parameter="eq2" data-parameter-type="type"><option value="peaking">Peaking</option><option value="lowshelf">Low Shelf</option><option value="highshelf">High Shelf</option><option value="eqLowpass">EQ Low-pass</option><option value="eqHighpass">EQ High-pass</option></select></label>
+                                                <label class="flex items-center gap-2" data-zone="5" data-parameter="eq2"><span class="text-xs">Freq</span><div class="tooltip tooltip-top" data-tip="Use keyboard ↑/↓ keys for log stepping"><input class="input input-xs input-bordered w-20" min="5" max="20000" type="number" value="1000" data-zone="5" data-parameter="eq2" data-parameter-type="frequency"></div><span class="text-xs">Hz</span></label>
+                                                <label class="flex items-center gap-2" data-zone="5" data-parameter="eq2"><span class="text-xs">Gain</span><div class="tooltip tooltip-top" data-tip="Use keyboard ↑/↓ keys for linear stepping"><input class="input input-xs input-bordered w-20" min="-99" max="12" step="0.5" type="number" value="3" data-zone="5" data-parameter="eq2" data-parameter-type="gain"></div><span class="text-xs">dB</span></label>
+                                                <label class="flex items-center gap-2" data-zone="5" data-parameter="eq2"><span class="text-xs">Q</span><div class="tooltip tooltip-top" data-tip="Use keyboard ↑/↓ keys for linear stepping"><input class="input input-xs input-bordered w-20" min="0.1" max="8" step="0.01" type="number" value="1" data-zone="5" data-parameter="eq2" data-parameter-type="q"></div></label>
+                                            </div>
+                                            <div
+                                                class="border border-base-300 bg-base-100 min-h-12 rounded-md px-3 py-2 flex flex-wrap items-start gap-x-4 gap-y-2 text-sm">
+                                                <label class="flex items-center gap-2"><input class="toggle toggle-sm" type="checkbox" data-zone="5" data-parameter="eq3"><span class="text-sm min-w-14">EQ 3</span></label>
+                                                <label class="flex items-center gap-2" data-zone="5" data-parameter="eq3"><span class="text-xs">Type</span><select class="select select-xs select-bordered w-28" data-zone="5" data-parameter="eq3" data-parameter-type="type"><option value="peaking">Peaking</option><option value="lowshelf">Low Shelf</option><option value="highshelf">High Shelf</option><option value="eqLowpass">EQ Low-pass</option><option value="eqHighpass">EQ High-pass</option></select></label>
+                                                <label class="flex items-center gap-2" data-zone="5" data-parameter="eq3"><span class="text-xs">Freq</span><div class="tooltip tooltip-top" data-tip="Use keyboard ↑/↓ keys for log stepping"><input class="input input-xs input-bordered w-20" min="5" max="20000" type="number" value="1000" data-zone="5" data-parameter="eq3" data-parameter-type="frequency"></div><span class="text-xs">Hz</span></label>
+                                                <label class="flex items-center gap-2" data-zone="5" data-parameter="eq3"><span class="text-xs">Gain</span><div class="tooltip tooltip-top" data-tip="Use keyboard ↑/↓ keys for linear stepping"><input class="input input-xs input-bordered w-20" min="-99" max="12" step="0.5" type="number" value="3" data-zone="5" data-parameter="eq3" data-parameter-type="gain"></div><span class="text-xs">dB</span></label>
+                                                <label class="flex items-center gap-2" data-zone="5" data-parameter="eq3"><span class="text-xs">Q</span><div class="tooltip tooltip-top" data-tip="Use keyboard ↑/↓ keys for linear stepping"><input class="input input-xs input-bordered w-20" min="0.1" max="8" step="0.01" type="number" value="1" data-zone="5" data-parameter="eq3" data-parameter-type="q"></div></label>
+                                            </div>
+                                            <div class="border border-base-300 bg-base-100 min-h-12 rounded-md px-3 py-2 flex flex-wrap items-start gap-x-4 gap-y-2 text-sm">
+                                                <label class="flex items-center gap-2"><input class="toggle toggle-sm" type="checkbox" data-zone="5" data-parameter="eq4"><span class="text-sm min-w-14">EQ 4</span></label>
+                                                <label class="flex items-center gap-2" data-zone="5" data-parameter="eq4"><span class="text-xs">Type</span><select class="select select-xs select-bordered w-28" data-zone="5" data-parameter="eq4" data-parameter-type="type"><option value="peaking">Peaking</option><option value="lowshelf">Low Shelf</option><option value="highshelf">High Shelf</option><option value="eqLowpass">EQ Low-pass</option><option value="eqHighpass">EQ High-pass</option></select></label>
+                                                <label class="flex items-center gap-2" data-zone="5" data-parameter="eq4"><span class="text-xs">Freq</span><div class="tooltip tooltip-top" data-tip="Use keyboard ↑/↓ keys for log stepping"><input class="input input-xs input-bordered w-20" min="5" max="20000" type="number" value="1000" data-zone="5" data-parameter="eq4" data-parameter-type="frequency"></div><span class="text-xs">Hz</span></label>
+                                                <label class="flex items-center gap-2" data-zone="5" data-parameter="eq4"><span class="text-xs">Gain</span><div class="tooltip tooltip-top" data-tip="Use keyboard ↑/↓ keys for linear stepping"><input class="input input-xs input-bordered w-20" min="-99" max="12" step="0.5" type="number" value="3" data-zone="5" data-parameter="eq4" data-parameter-type="gain"></div><span class="text-xs">dB</span></label>
+                                                <label class="flex items-center gap-2" data-zone="5" data-parameter="eq4"><span class="text-xs">Q</span><div class="tooltip tooltip-top" data-tip="Use keyboard ↑/↓ keys for linear stepping"><input class="input input-xs input-bordered w-20" min="0.1" max="8" step="0.01" type="number" value="1" data-zone="5" data-parameter="eq4" data-parameter-type="q"></div></label>
+                                            </div>
+                                            <div
+                                                class="border border-base-300 bg-base-100 min-h-12 rounded-md px-3 py-2 flex flex-wrap items-start gap-x-4 gap-y-2 text-sm">
+                                                <label class="flex items-center gap-2"><input class="toggle toggle-sm"type="checkbox" data-zone="5" data-parameter="eq5"><span class="text-sm min-w-14">EQ 5</span></label>
+                                                <label class="flex items-center gap-2" data-zone="5" data-parameter="eq5"><span class="text-xs">Type</span><select class="select select-xs select-bordered w-28" data-zone="5" data-parameter="eq5" data-parameter-type="type"><option value="peaking">Peaking</option><option value="lowshelf">Low Shelf</option><option value="highshelf">High Shelf</option><option value="eqLowpass">EQ Low-pass</option><option value="eqHighpass">EQ High-pass</option></select></label>
+                                                <label class="flex items-center gap-2" data-zone="5" data-parameter="eq5"><span class="text-xs">Freq</span><div class="tooltip tooltip-top" data-tip="Use keyboard ↑/↓ keys for log stepping"><input class="input input-xs input-bordered w-20" min="5" max="20000" type="number" value="1000" data-zone="5" data-parameter="eq5" data-parameter-type="frequency"></div><span class="text-xs">Hz</span></label>
+                                                <label class="flex items-center gap-2" data-zone="5" data-parameter="eq5"><span class="text-xs">Gain</span><div class="tooltip tooltip-top" data-tip="Use keyboard ↑/↓ keys for linear stepping"><input class="input input-xs input-bordered w-20" min="-99" max="12" step="0.5" type="number" value="3" data-zone="5" data-parameter="eq5" data-parameter-type="gain"></div><span class="text-xs">dB</span></label>
+                                                <label class="flex items-center gap-2" data-zone="5" data-parameter="eq5"><span class="text-xs">Q</span><div class="tooltip tooltip-top" data-tip="Use keyboard ↑/↓ keys for linear stepping"><input class="input input-xs input-bordered w-20" min="0.1" max="8" step="0.01" type="number" value="1" data-zone="5" data-parameter="eq5" data-parameter-type="q"></div></label>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="space-y-4">
+                                    <div class="border border-base-300 bg-base-100 min-h-12 rounded-md px-3 py-2 flex items-center gap-4">
+                                        <input class="toggle toggle-sm" type="checkbox" data-zone="5" data-parameter="trim"><span class="text-sm">Trim</span>
+                                        <label class="flex items-center gap-2" data-zone="5" data-parameter="trim"><div class="tooltip tooltip-top" data-tip="Use keyboard ↑/↓ keys for linear stepping"><input class="input input-xs input-bordered w-20" min="-12" max="12" step="0.5" type="number" value="12"></div><span class="text-xs">dB</span></label>
+                                    </div>
+                                    <div class="border border-base-300 bg-base-100 min-h-12 rounded-md px-3 py-2 flex items-center gap-4">
+                                        <input class="toggle toggle-sm" type="checkbox" data-zone="5" data-parameter="delay"><span class="text-sm">Delay</span>
+                                        <label class="flex items-center gap-2" data-zone="5" data-parameter="delay"><div class="tooltip tooltip-top" data-tip="Use keyboard ↑/↓ keys for linear stepping"><input class="input input-xs input-bordered w-20" min="0" max="30" step="1" type="number" value="30"></div><span class="text-xs">ms</span></label>
+                                    </div>
+                                    <div class="border border-base-300 bg-base-100 min-h-12 rounded-md px-3 py-2 flex items-center gap-4">
+                                        <input class="toggle toggle-sm" type="checkbox" data-zone="5" data-parameter="polarity"><span class="text-sm">Polarity</span>
+                                        <label data-zone="5" data-parameter="polarity"><select class="select select-xs select-bordered w-24"><option value="normal">Normal</option><option value="invert">Invert</option></select></label>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    </div>
+</body>
+
+<script src="./assets/js/frequency-response.js"></script>
+<script src="./assets/js/app.js"></script>
+<script src="./assets/js/chart.js"></script>
+
+</html>

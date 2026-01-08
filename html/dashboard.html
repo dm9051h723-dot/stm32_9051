@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light" class="scroll-smooth" dir="ltr">
+
+<head>
+    <meta charset="utf-8">
+    <title>KEF DSP Amplifier</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+    <meta content="KEF DSP Amplifier" name="description">
+    <!-- Main CSS -->
+    <link rel="stylesheet" href="./assets/css/main.css">
+</head>
+
+<!-- API calls are handled by app.js -->
+
+<body data-page="dashboard">
+    <div id="root">
+        <div class="flex flex-col bg-base-100">
+            <div class="w-full flex justify-center border-b border-base-300 bg-base-100">
+                <div class="navbar flex w-full max-w-6xl p-4 justify-between items-center">
+                    <div class="flex items-center"><svg class="w-18 text-base-content" width="125.56616"
+                            height="40.318203" viewBox="0 0 33.222715 10.667525" xmlns="http://www.w3.org/2000/svg">
+                            <g id="layer1" transform="translate(-0.4572903,4.466806)">
+                                <path fill="currentColor"
+                                    d="m 13.209966,6.198837 h 1.993899 V -4.466806 H 13.209966 Z M 28.855888,-4.465395 V 6.198837 h 1.99484 V 1.266536 h 2.642069 v -1.276114 h -2.642069 v -3.177351 h 2.829277 v -1.278466 z m -7.429026,0 V 6.198837 h 5.70512 V 4.922723 H 23.420761 V 1.282529 h 3.223917 V 0.005473 h -3.223917 v -3.192402 h 3.524954 v -1.278466 z m -3.973687,0 -2.179225,5.25356498 2.759191,5.41066702 h 2.063985 L 17.060886,0.79005098 19.4927,-4.465395 Z m -7.5649634,0 -2.3574951,5.25544598 V -4.465395 H 0.4572903 V 6.200719 H 7.5307165 V 0.84602498 L 9.8882116,6.200719 H 11.066959 V -4.465395 Z"
+                                    id="path487"></path>
+                            </g>
+                        </svg>
+                        <h1 class="pl-2 text-2xl text-base-content font-bold">DSP Amplifier</h1>
+                    </div>
+                    <div class="flex items-center"></div>
+                </div>
+            </div>
+            <div class="flex tabs tabs-border justify-center bg-base-200 w-full max-w-6xl mt-0 mx-auto border-b-2 border-base-300 text-sm sm:text-base space-x-0.5 sm:space-x-4 px-0.5 sm:px-0 nav-tabs">
+                <label class="tab flex items-center justify-center gap-1"><input class="hidden" type="radio" checked="" name="my_tabs_2"><span class="hidden sm:block"><a href="dashboard.html">Dashboard</a></span></label>
+                <label class="tab flex items-center justify-center gap-1"><input class="hidden" aria-label="Input" type="radio" name="my_tabs_2"><span class="hidden sm:block"><a href="input.html">Input</a></span></label>
+                <label class="tab flex items-center justify-center gap-1"><input class="hidden" aria-label="Zone" type="radio" name="my_tabs_2"><span class="hidden sm:block"><a href="zone.html">Zone</a></span></label>
+                <label class="tab flex items-center justify-center gap-1"><input class="hidden" aria-label="Output" type="radio" name="my_tabs_2"><span class="hidden sm:block"><a href="output.html">Output</a></span></label>
+                <label class="tab flex items-center justify-center gap-1"><input class="hidden" type="radio" name="my_tabs_2"><span class="hidden sm:block"><a href="settings.html">Settings</a></span></label></div>
+            <div class="flex-grow">
+                <div class="justify-center">
+                    <div class="min-h-screen max-w-6xl mx-auto bg-base-200 p-4">
+                        <div class="border border-base-300 max-w-4xl mx-auto bg-base-300 p-4 rounded-xl mb-4">
+                            <div class="flex justify-between items-center mb-4">
+                                <div class="text-lg font-semibold">System Status</div>
+                            </div>
+                            <div class="flex items-center gap-4"><span class="text-sm font-bold w-12">Power</span>
+                                <div class="flex items-center gap-2">
+                                    <input class="toggle toggle-success" type="checkbox" checked=""><span
+                                        class="text-sm">On</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div            
+                            class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4 max-w-4xl mx-auto">
+                            <div class="card bg-base-100 shadow-md w-full min-w-[2px]">
+                                <div class="card-body space-y-0">
+                                    <div class="flex mb-2"><span
+                                            class="text-xs uppercase mr-2 text-base-content/60">Zone 1</span><span
+                                            class="badge badge-xs badge-ghost">Stereo</span></div>
+                                    <h2 class="card-title">Zone 1</h2><label class="form-control">
+                                        <div class="text mb-1">Input</div><select
+                                            class="select select-bordered select-sm mb-2">
+                                            <option value="">None</option>
+                                            <option value="0">Analog In 1 &amp; 2</option>
+                                            <option value="2">Analog In 3 &amp; 4</option>
+                                            <option value="4">Analog In 5 &amp; 6</option>
+                                            <option value="6">Analog In 7 &amp; 8</option>
+                                            <option value="8">Digital In 9 &amp; 10</option>
+                                            <option value="10">Digital In 11 &amp; 12</option>
+                                            <option value="12">Digital In 13 &amp; 14</option>
+                                            <option value="14">Digital In 15 &amp; 16</option>
+                                        </select>
+                                    </label>
+                                    <div>
+                                        <div class="text-sm  mb-1">Volume</div>
+                                        <div class="rounded-md bg-base-200 shadow-sm p-1 pt-4 pb-4 text-base-content">
+                                            <div class="relative flex items-center gap-2 pl-1">
+                                                <div class="cursor-pointer"><svg xmlns="http://www.w3.org/2000/svg"
+                                                        width="24" height="24" viewBox="0 0 24 24" fill="none"
+                                                        stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                                                        stroke-linejoin="round"
+                                                        class="lucide lucide-volume2 lucide-volume-2 w-7 h-7">
+                                                        <path
+                                                            d="M11 4.702a.705.705 0 0 0-1.203-.498L6.413 7.587A1.4 1.4 0 0 1 5.416 8H3a1 1 0 0 0-1 1v6a1 1 0 0 0 1 1h2.416a1.4 1.4 0 0 1 .997.413l3.383 3.384A.705.705 0 0 0 11 19.298z">
+                                                        </path>
+                                                        <path d="M16 9a5 5 0 0 1 0 6"></path>
+                                                        <path d="M19.364 18.364a9 9 0 0 0 0-12.728"></path>
+                                                    </svg></div><span
+                                                    class="w-10 text-center text-sm font-mono tabular-nums" data-zone="1">50</span>
+                                                <div class="relative grow"><input
+                                                        class="range range-xs w-full accent-base-content" min="0"
+                                                        max="100" type="range" value="50" data-zone="1" ></div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div>
+                                        <div class="text-sm mt-2 mb-1">Outputs</div>
+                                        <ul
+                                            class="text-sm border border-base-300 rounded-md p-2 max-h-16 overflow-y-auto space-y-1 bg-base-100">
+                                            <li class="px-2 py-1 rounded bg-base-100">Output 1 &amp; 2</li>
+                                        </ul>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="card bg-base-100 shadow-md w-full min-w-[2px]">
+                                <div class="card-body space-y-0">
+                                    <div class="flex mb-2"><span
+                                            class="text-xs uppercase mr-2 text-base-content/60">Zone 2</span><span
+                                            class="badge badge-xs badge-ghost">Stereo</span></div>
+                                    <h2 class="card-title">Zone 2</h2><label class="form-control">
+                                        <div class="text mb-1">Input</div><select
+                                            class="select select-bordered select-sm mb-2">
+                                            <option value="">None</option>
+                                            <option value="0">Analog In 1 &amp; 2</option>
+                                            <option value="2">Analog In 3 &amp; 4</option>
+                                            <option value="4">Analog In 5 &amp; 6</option>
+                                            <option value="6">Analog In 7 &amp; 8</option>
+                                            <option value="8">Digital In 9 &amp; 10</option>
+                                            <option value="10">Digital In 11 &amp; 12</option>
+                                            <option value="12">Digital In 13 &amp; 14</option>
+                                            <option value="14">Digital In 15 &amp; 16</option>
+                                        </select>
+                                    </label>
+                                    <div>
+                                        <div class="text-sm  mb-1">Volume</div>
+                                        <div class="rounded-md bg-base-200 shadow-sm p-1 pt-4 pb-4 text-base-content">
+                                            <div class="relative flex items-center gap-2 pl-1">
+                                                <div class="cursor-pointer"><svg xmlns="http://www.w3.org/2000/svg"
+                                                        width="24" height="24" viewBox="0 0 24 24" fill="none"
+                                                        stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                                                        stroke-linejoin="round"
+                                                        class="lucide lucide-volume2 lucide-volume-2 w-7 h-7">
+                                                        <path
+                                                            d="M11 4.702a.705.705 0 0 0-1.203-.498L6.413 7.587A1.4 1.4 0 0 1 5.416 8H3a1 1 0 0 0-1 1v6a1 1 0 0 0 1 1h2.416a1.4 1.4 0 0 1 .997.413l3.383 3.384A.705.705 0 0 0 11 19.298z">
+                                                        </path>
+                                                        <path d="M16 9a5 5 0 0 1 0 6"></path>
+                                                        <path d="M19.364 18.364a9 9 0 0 0 0-12.728"></path>
+                                                    </svg></div><span
+                                                    class="w-10 text-center text-sm font-mono tabular-nums" data-zone="2">50</span>
+                                                <div class="relative grow"><input
+                                                        class="range range-xs w-full accent-base-content" min="0"
+                                                        max="100" type="range" value="50" data-zone="2" ></div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div>
+                                        <div class="text-sm mt-2 mb-1">Outputs</div>
+                                        <ul
+                                            class="text-sm border border-base-300 rounded-md p-2 max-h-16 overflow-y-auto space-y-1 bg-base-100">
+                                            <li class="px-2 py-1 rounded bg-base-100">Output 3 &amp; 4</li>
+                                        </ul>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="card bg-base-100 shadow-md w-full min-w-[2px]">
+                                <div class="card-body space-y-0">
+                                    <div class="flex mb-2"><span
+                                            class="text-xs uppercase mr-2 text-base-content/60">Zone 3</span><span
+                                            class="badge badge-xs badge-ghost">Stereo</span></div>
+                                    <h2 class="card-title">Zone 3</h2><label class="form-control">
+                                        <div class="text mb-1">Input</div><select
+                                            class="select select-bordered select-sm mb-2">
+                                            <option value="">None</option>
+                                            <option value="0">Analog In 1 &amp; 2</option>
+                                            <option value="2">Analog In 3 &amp; 4</option>
+                                            <option value="4">Analog In 5 &amp; 6</option>
+                                            <option value="6">Analog In 7 &amp; 8</option>
+                                            <option value="8">Digital In 9 &amp; 10</option>
+                                            <option value="10">Digital In 11 &amp; 12</option>
+                                            <option value="12">Digital In 13 &amp; 14</option>
+                                            <option value="14">Digital In 15 &amp; 16</option>
+                                        </select>
+                                    </label>
+                                    <div>
+                                        <div class="text-sm  mb-1">Volume</div>
+                                        <div class="rounded-md bg-base-200 shadow-sm p-1 pt-4 pb-4 text-base-content">
+                                            <div class="relative flex items-center gap-2 pl-1">
+                                                <div class="cursor-pointer"><svg xmlns="http://www.w3.org/2000/svg"
+                                                        width="24" height="24" viewBox="0 0 24 24" fill="none"
+                                                        stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                                                        stroke-linejoin="round"
+                                                        class="lucide lucide-volume2 lucide-volume-2 w-7 h-7">
+                                                        <path
+                                                            d="M11 4.702a.705.705 0 0 0-1.203-.498L6.413 7.587A1.4 1.4 0 0 1 5.416 8H3a1 1 0 0 0-1 1v6a1 1 0 0 0 1 1h2.416a1.4 1.4 0 0 1 .997.413l3.383 3.384A.705.705 0 0 0 11 19.298z">
+                                                        </path>
+                                                        <path d="M16 9a5 5 0 0 1 0 6"></path>
+                                                        <path d="M19.364 18.364a9 9 0 0 0 0-12.728"></path>
+                                                    </svg></div><span
+                                                    class="w-10 text-center text-sm font-mono tabular-nums" data-zone="3">50</span>
+                                                <div class="relative grow"><input
+                                                        class="range range-xs w-full accent-base-content" min="0"
+                                                        max="100" type="range" value="50" data-zone="3" ></div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div>
+                                        <div class="text-sm mt-2 mb-1">Outputs</div>
+                                        <ul
+                                            class="text-sm border border-base-300 rounded-md p-2 max-h-16 overflow-y-auto space-y-1 bg-base-100">
+                                            <li class="px-2 py-1 rounded bg-base-100">Output 5 &amp; 6</li>
+                                        </ul>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="card bg-base-100 shadow-md w-full min-w-[2px]">
+                                <div class="card-body space-y-0">
+                                    <div class="flex mb-2"><span
+                                            class="text-xs uppercase mr-2 text-base-content/60">Zone 4</span><span
+                                            class="badge badge-xs badge-ghost">Stereo</span></div>
+                                    <h2 class="card-title">Zone 4</h2><label class="form-control">
+                                        <div class="text mb-1">Input</div><select
+                                            class="select select-bordered select-sm mb-2">
+                                            <option value="">None</option>
+                                            <option value="0">Analog In 1 &amp; 2</option>
+                                            <option value="2">Analog In 3 &amp; 4</option>
+                                            <option value="4">Analog In 5 &amp; 6</option>
+                                            <option value="6">Analog In 7 &amp; 8</option>
+                                            <option value="8">Digital In 9 &amp; 10</option>
+                                            <option value="10">Digital In 11 &amp; 12</option>
+                                            <option value="12">Digital In 13 &amp; 14</option>
+                                            <option value="14">Digital In 15 &amp; 16</option>
+                                        </select>
+                                    </label>
+                                    <div>
+                                        <div class="text-sm  mb-1">Volume</div>
+                                        <div class="rounded-md bg-base-200 shadow-sm p-1 pt-4 pb-4 text-base-content">
+                                            <div class="relative flex items-center gap-2 pl-1">
+                                                <div class="cursor-pointer"><svg xmlns="http://www.w3.org/2000/svg"
+                                                        width="24" height="24" viewBox="0 0 24 24" fill="none"
+                                                        stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                                                        stroke-linejoin="round"
+                                                        class="lucide lucide-volume2 lucide-volume-2 w-7 h-7">
+                                                        <path
+                                                            d="M11 4.702a.705.705 0 0 0-1.203-.498L6.413 7.587A1.4 1.4 0 0 1 5.416 8H3a1 1 0 0 0-1 1v6a1 1 0 0 0 1 1h2.416a1.4 1.4 0 0 1 .997.413l3.383 3.384A.705.705 0 0 0 11 19.298z">
+                                                        </path>
+                                                        <path d="M16 9a5 5 0 0 1 0 6"></path>
+                                                        <path d="M19.364 18.364a9 9 0 0 0 0-12.728"></path>
+                                                    </svg></div><span
+                                                    class="w-10 text-center text-sm font-mono tabular-nums" data-zone="4">50</span>
+                                                <div class="relative grow"><input
+                                                        class="range range-xs w-full accent-base-content" min="0"
+                                                        max="100" type="range" value="50" data-zone="4" ></div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div>
+                                        <div class="text-sm mt-2 mb-1">Outputs</div>
+                                        <ul
+                                            class="text-sm border border-base-300 rounded-md p-2 max-h-16 overflow-y-auto space-y-1 bg-base-100">
+                                            <li class="px-2 py-1 rounded bg-base-100">Output 7 &amp; 8</li>
+                                        </ul>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="card card-bordered shadow-md max-w-4xl mx-auto bg-base-100 mt-12 p-6 space-y-4">
+                            <h2 class="text-lg font-semibold mb-2">Reset Demo</h2>
+                            <p class="text-sm text-base-content/70">Previous users may have made changes - reset to
+                                restore the default settings.</p>
+                            <div class="flex flex-wrap gap-4"><button class="btn btn-warning btn-sm"><svg
+                                        stroke="currentColor" fill="none" stroke-width="2" viewBox="0 0 24 24"
+                                        stroke-linecap="round" stroke-linejoin="round" class="mr-2" height="1em"
+                                        width="1em" xmlns="http://www.w3.org/2000/svg">
+                                        <polyline points="23 4 23 10 17 10"></polyline>
+                                        <polyline points="1 20 1 14 7 14"></polyline>
+                                        <path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15">
+                                        </path>
+                                    </svg>Reset Demo</button></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+
+<script src="./assets/js/app.js"></script>
+
+</html>
