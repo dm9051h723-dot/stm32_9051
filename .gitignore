@@ -18,11 +18,6 @@ bkp/
 logs/
 *.log
 
-# 圖片與截圖
-*.jpg
-*.png
-*.bmp
-
 # macOS
 .DS_Store
 
