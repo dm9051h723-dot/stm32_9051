@@ -21,6 +21,11 @@
 
 #include "NeonAppInterface.h"
 
+#include "FreeRTOS.h"
+#include "task.h"
+
+#define LOG_Diagnose(fmt, ...) UART_Printf("[tick:%lu][heap:%u] " fmt "\n", (uint32_t)xTaskGetTickCount(), (unsigned int)xPortGetFreeHeapSize(), ##__VA_ARGS__)
+
 #define INIT_THREAD_STACK_SIZE  2048
 #define INIT_THREAD_PRIORITY    1
 
@@ -36,6 +41,7 @@ APP_Topic_CallBack_Item_Inf* app_if_callback_inf_lst = NULL;
 
 int Network_CGI_Root(HTTPd_WebSocked_Client_Connection *connData)
 {
+    LOG_Diagnose("Network_CGI_Root Entry");
     if(connData==NULL) return HTTPD_CGI_DONE;
     
     int status = HTTPD_CGI_DONE;
@@ -683,6 +689,7 @@ static int Process_WebSocket_Get_Message(const char* msg_topic, cJSON* message, 
 
 void Process_Websocket_Incomming_Message(struct HTTPd_WebSocked_Client_Connection *src, const HTTPd_WSFrame* frame_header, uint8_t* msg)
 {
+        LOG_Diagnose("WS Msg Recv: Len=%llu", frame_header->payloadLength);
         if((frame_header->payloadLength)<=0 || msg==NULL)
         {
 		return;

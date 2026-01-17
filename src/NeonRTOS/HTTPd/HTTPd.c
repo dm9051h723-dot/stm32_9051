@@ -7,6 +7,8 @@
 #include "NeonRTOS.h"
 #include "NeonRtFs.h"
 
+#include "UART/UART.h"
+
 #include "lwip/err.h"
 #include "lwip/sockets.h"
 #include "lwip/ip_addr.h"
@@ -41,6 +43,11 @@
 
 #include "sha1.h"
 #include "Base64.h"
+
+#include "FreeRTOS.h"
+#include "task.h"
+
+#define LOG_Diagnose(fmt, ...) UART_Printf("[tick:%lu][heap:%u] " fmt "\n", (uint32_t)xTaskGetTickCount(), (unsigned int)xPortGetFreeHeapSize(), ##__VA_ARGS__)
 
 #ifdef HTTPD_USE_SSL
 #include "SSL_Random/SSL_Random.h"
@@ -1171,6 +1178,7 @@ int HTTPd_Process_DELETE_Request(HTTPd_WebSocked_Client_Connection *connData)
 
 void HTTP_Server_Handle_Client(int8_t clientIndex)
 {
+        LOG_Diagnose("Enter HTTP_Server_Handle_Client idx=%d", clientIndex);
         int current_http_socketID = HTTPd_WebSocketd_Client_List[clientIndex]->socket_id;
 
         int socket_errno;
@@ -1278,6 +1286,7 @@ void HTTP_Server_Handle_Client(int8_t clientIndex)
 
         while(true)
         {
+                LOG_Diagnose("HTTP Loop Start idx=%d", clientIndex);
                 memset(http_cmd_buf, 0, HTTPD_CMD_BUF_SIZE);
                 
                 uint16_t recv_len = 0;
@@ -1359,6 +1368,8 @@ void HTTP_Server_Handle_Client(int8_t clientIndex)
                         
                         HTTPd_Parse_InMsg_Headers(header_ptr, data_ptr - header_ptr, HTTPd_WebSocketd_Client_List[clientIndex]);
                         
+                        LOG_Diagnose("Parsed Headers. DataLen=%d", HTTPd_WebSocketd_Client_List[clientIndex]->data_len);
+
                         if(HTTPd_WebSocketd_Client_List[clientIndex]->data_len>0)
                         {
                                 if(HTTPd_WebSocketd_Client_List[clientIndex]->data_len>4096)
@@ -1369,6 +1380,7 @@ void HTTP_Server_Handle_Client(int8_t clientIndex)
                                 else
                                 {
                                         /* +1 給 null terminator */
+                                        LOG_Diagnose("Allocating data_buff size=%d", HTTPd_WebSocketd_Client_List[clientIndex]->data_len + 1);
                                         HTTPd_WebSocketd_Client_List[clientIndex]->data_buff = mem_Malloc(sizeof(uint8_t)*(HTTPd_WebSocketd_Client_List[clientIndex]->data_len + 1));
 
                                         if(HTTPd_WebSocketd_Client_List[clientIndex]->data_buff==NULL)
@@ -1460,6 +1472,7 @@ void HTTP_Server_Handle_Client(int8_t clientIndex)
                         }
                         
                         UART_Printf("[%d] Request URL = %s\n", clientIndex, HTTPd_WebSocketd_Client_List[clientIndex]->url);
+                        LOG_Diagnose("Processing Request %s", HTTPd_WebSocketd_Client_List[clientIndex]->url);
                         
                         int r = HTTPD_CGI_DONE;
                         
@@ -1489,7 +1502,9 @@ void HTTP_Server_Handle_Client(int8_t clientIndex)
                         {
                                 if(HTTPd_WebSocketd_Client_List[clientIndex]->cgi != NULL)
                                 {
+                                        LOG_Diagnose("Calling CGI");
                                         ret = HTTPd_WebSocketd_Client_List[clientIndex]->cgi(HTTPd_WebSocketd_Client_List[clientIndex]); //Execute cgi fn.
+                                        LOG_Diagnose("CGI Returned %d", ret);
                                         if (ret == HTTPD_CGI_DONE) {
                                                 UART_Printf("[%d] HTTPD_CGI_DONE\n", clientIndex);
                                         }
@@ -1503,6 +1518,7 @@ void HTTP_Server_Handle_Client(int8_t clientIndex)
                         {
                                 UART_Printf("[%d] HTTPd_WebSocketd_Client_List[clientIndex]->data_buff!=NULL\n", clientIndex);
 
+                                LOG_Diagnose("Freeing data_buff");
                                 mem_Free(HTTPd_WebSocketd_Client_List[clientIndex]->data_buff);
                                 
                                 HTTPd_WebSocketd_Client_List[clientIndex]->isLargeData = false;
@@ -1523,6 +1539,7 @@ void HTTP_Server_Handle_Client(int8_t clientIndex)
         mem_Free(http_cmd_buf);
 
         UART_Printf("[%d] Client socketID %d close\n", clientIndex, current_http_socketID);
+        LOG_Diagnose("Client Close. SocketID=%d", current_http_socketID);
                 
         if (HTTPd_WebSocketd_Client_List[clientIndex]->connection_timeout_timer != NULL)
         {
