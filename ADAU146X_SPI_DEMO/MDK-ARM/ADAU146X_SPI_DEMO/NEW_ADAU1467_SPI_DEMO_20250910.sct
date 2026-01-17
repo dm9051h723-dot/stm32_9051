@@ -1,0 +1,27 @@
+; *************************************************************
+; *** Scatter-Loading Description File for STM32H723        ***
+; *************************************************************
+
+; Flash 區域 (1MB)
+LR_IROM1 0x08000000 0x00100000 {
+    ER_IROM1 0x08000000 0x00100000 {
+        *.o (RESET, +First)
+        *(InRoot$$Sections)
+        .ANY (+RO)
+    }
+}
+
+; AXI SRAM 區域 (128KB)
+LR_IRAM2 0x24000000 0x00020000 {
+    ER_IRAM2 0x24000000 0x00020000 {
+        * (.big_data_section)   ; 專門放大陣列
+        .ANY (+RW +ZI)          ; 其他 data，如果塞得下也會放這裡
+    }
+}
+
+; SRAM1 區域 (128KB)
+LR_IRAM1 0x20000000 0x00020000 {
+    ER_IRAM1 0x20000000 0x00020000 {
+        .ANY (+RW +ZI)
+    }
+}

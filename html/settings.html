@@ -1,0 +1,3252 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light" class="scroll-smooth" dir="ltr">
+
+<head>
+    <meta charset="utf-8">
+    <title>KEF DSP Amplifier</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+    <meta content="KEF DSP Amplifier" name="description">
+    <!-- Main CSS -->
+    <link rel="stylesheet" href="./assets/css/main.css">
+</head>
+
+<body data-page="settings">
+    <div id="root">
+        <div class="flex flex-col bg-base-100">
+            <div class="w-full flex justify-center border-b border-base-300 bg-base-100">
+                <div class="navbar flex w-full max-w-6xl p-4 justify-between items-center">
+                    <div class="flex items-center"><svg class="w-18 text-base-content" width="125.56616"
+                            height="40.318203" viewBox="0 0 33.222715 10.667525" xmlns="http://www.w3.org/2000/svg">
+                            <g id="layer1" transform="translate(-0.4572903,4.466806)">
+                                <path fill="currentColor"
+                                    d="m 13.209966,6.198837 h 1.993899 V -4.466806 H 13.209966 Z M 28.855888,-4.465395 V 6.198837 h 1.99484 V 1.266536 h 2.642069 v -1.276114 h -2.642069 v -3.177351 h 2.829277 v -1.278466 z m -7.429026,0 V 6.198837 h 5.70512 V 4.922723 H 23.420761 V 1.282529 h 3.223917 V 0.005473 h -3.223917 v -3.192402 h 3.524954 v -1.278466 z m -3.973687,0 -2.179225,5.25356498 2.759191,5.41066702 h 2.063985 L 17.060886,0.79005098 19.4927,-4.465395 Z m -7.5649634,0 -2.3574951,5.25544598 V -4.465395 H 0.4572903 V 6.200719 H 7.5307165 V 0.84602498 L 9.8882116,6.200719 H 11.066959 V -4.465395 Z"
+                                    id="path487"></path>
+                            </g>
+                        </svg>
+                        <h1 class="pl-2 text-2xl text-base-content font-bold">DSP Amplifier</h1>
+                    </div>
+                    <div class="flex items-center"></div>
+                </div>
+            </div>
+            <div class="flex tabs tabs-border justify-center bg-base-200 w-full max-w-6xl mt-0 mx-auto border-b-2 border-base-300 text-sm sm:text-base space-x-0.5 sm:space-x-4 px-0.5 sm:px-0 nav-tabs">
+                <label class="tab flex items-center justify-center gap-1"><input class="hidden" type="radio" name="my_tabs_2"><span class="hidden sm:block"><a href="dashboard.html">Dashboard</a></span></label>
+                <label class="tab flex items-center justify-center gap-1"><input class="hidden" aria-label="Input" type="radio" name="my_tabs_2"><span class="hidden sm:block"><a href="input.html">Input</a></span></label>
+                <label class="tab flex items-center justify-center gap-1"><input class="hidden" aria-label="Zone" type="radio" name="my_tabs_2"><span class="hidden sm:block"><a href="zone.html">Zone</a></span></label>
+                <label class="tab flex items-center justify-center gap-1"><input class="hidden" aria-label="Output" type="radio" name="my_tabs_2"><span class="hidden sm:block"><a href="output.html">Output</a></span></label>
+                <label class="tab flex items-center justify-center gap-1"><input class="hidden" type="radio" checked="" name="my_tabs_2"><span class="hidden sm:block"><a href="settings.html">Settings</a></span></label></div>
+            </div>
+<div class="flex-grow"><div class="justify-center"><div class="min-h-screen max-w-6xl mx-auto bg-base-200 p-4 space-y-6"><div class="border border-base-300 max-w-4xl mx-auto bg-base-300 p-4 rounded-xl"><div class="text-lg font-semibold">System Settings</div></div><div class="card card-bordered shadow-md max-w-4xl w-full mx-auto bg-base-100 p-6 space-y-6"><h3 class="text-lg font-bold mb-2">Device</h3><label class="form-control w-full max-w-sm"><span class="label-text text-sm">Name</span><input class="input input-sm input-bordered w-full" type="text" value="KEF DSP Amplifier"></label></div><div class="card card-bordered shadow-md max-w-4xl mx-auto bg-base-100 p-6 space-y-4"><h2 class="text-lg font-semibold mb-2">Configuration</h2><p class="text-sm text-base-content/70">Save the current configuration or load one from a file.</p><div class="flex flex-wrap gap-4"><button class="btn btn-primary btn-sm"><svg stroke="currentColor" fill="none" stroke-width="2" viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round" class="mr-2" height="1em" width="1em" xmlns="http://www.w3.org/2000/svg"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg>Save Config</button><button class="btn btn-primary btn-sm"><svg stroke="currentColor" fill="none" stroke-width="2" viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round" class="mr-2" height="1em" width="1em" xmlns="http://www.w3.org/2000/svg"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="17 8 12 3 7 8"></polyline><line x1="12" y1="3" x2="12" y2="15"></line></svg>Load Config</button><input accept="application/json" class="hidden" type="file"></div></div><div class="flex items-center gap-4"><div class="card card-bordered shadow-md max-w-4xl w-full mx-auto bg-base-100 p-6 space-y-6"><h3 class="text-lg font-bold mb-4">Network</h3><div class="form-control"><label class="label cursor-pointer justify-start space-x-4"><input class="toggle toggle-sm mr-2" type="checkbox" checked=""><span class="label-text text-sm">Use DHCP</span></label></div><div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-sm items-start"><label class="form-control w-52"><span class="label-text text-sm">IP Address</span><input class="input input-sm input-bordered" disabled="" type="text" value="192.168.1.100"></label><label class="form-control w-52"><span class="label-text text-sm">Subnet Mask</span><input class="input input-sm input-bordered" disabled="" type="text" value="255.255.255.0"></label><label class="form-control w-52"><span class="label-text text-sm">Gateway</span><input class="input input-sm input-bordered" disabled="" type="text" value="192.168.1.1"></label><label class="form-control w-52"><span class="label-text text-sm">DNS Server</span><input class="input input-sm input-bordered" disabled="" type="text" value="8.8.8.8"></label><label class="form-control w-52"><span class="label-text text-sm">MAC Address</span><input class="input input-sm input-bordered" disabled="" type="text" value="00:1A:2B:3C:4D:5E"></label></div></div></div><div class="card bg-base-100 shadow-md max-w-4xl mx-auto mt-10 p-6 space-y-6"><h2 class="text-lg font-semibold">Authentication</h2><div class="text-sm text-base-content"><span>No password is currently set. Full access is available without login.</span></div><form class="space-y-4"><div class="form-control"><span class="block text-sm text-base-content mb-1">New password</span><input class="input input-bordered input-sm" placeholder="Enter new password" type="password" value=""></div><div class="form-control"><span class="block text-sm text-base-content mb-1">Confirm password</span><input class="input input-bordered input-sm" placeholder="Repeat password" type="password" value=""></div><button class="btn btn-primary btn-sm mt-2" type="submit">Save Password</button></form><div class="form-control"><label class="cursor-pointer label justify-start gap-2 mt-2"><input class="toggle toggle-sm" type="checkbox"><span class="label-text text-base-content text-sm">Allow Dashboard access without login</span></label></div><div class="divider text-xs">or</div><div class="form-control"><button class="btn btn-outline btn-error btn-sm" disabled="">Remove Password Protection</button></div></div><div class="card card-bordered shadow-md max-w-4xl mx-auto bg-base-100 p-6 space-y-6"><h3 class="text-lg font-bold mb-2">Firmware Update</h3><div class="text-sm mb-2"><div>Current version: v1.0.0</div><div class="text-warning">Available: v1.2.0</div><div class="text-xs mt-1">New version v1.2.0 available</div></div><div class="mt-2"><button class="btn btn-sm btn-primary">Update Now</button></div></div><div class="card card-bordered shadow-md max-w-4xl mx-auto bg-base-100 p-6 space-y-6"><h2 class="text-lg font-semibold mb-4">Display &amp; Indicators</h2><span class="text-sm text-base-content mb-4">Front panel indicators</span><div class="flex items-center gap-4"><input class="toggle toggle-sm" type="checkbox" checked=""><span class="text-sm w-64">Disable channel indicators</span></div><div class="flex items-center gap-4"><input class="toggle toggle-sm" type="checkbox" checked=""><span class="text-sm w-64">Disable status indicator</span></div><span class="text-sm font-medium text-base-content mb-4">Theme</span><div class="flex items-center gap-4"><div class="flex justify-center"><label class="flex cursor-pointer gap-4 items-center"><input class="toggle toggle-sm theme-controller" type="checkbox"><span class="text-sm w-48">Dark Mode</span></label></div></div></div><div class="card card-bordered shadow-md max-w-4xl mx-auto bg-base-100 p-6 space-y-4"><h2 class="text-lg font-semibold mb-2">Factory Reset</h2><p class="text-sm text-base-content/70">Restore the system to its original factory state.</p><div class="w-auto inline-flex"><button class="btn btn-warning btn-sm"><svg stroke="currentColor" fill="none" stroke-width="2" viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round" class="mr-2" height="1em" width="1em" xmlns="http://www.w3.org/2000/svg"><polyline points="23 4 23 10 17 10"></polyline><polyline points="1 20 1 14 7 14"></polyline><path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"></path></svg>Factory Reset</button></div></div><div class="border border-base-300 max-w-4xl mx-auto bg-base-300 p-4 rounded-xl"><div class="text-lg font-semibold">Developer Settings</div></div><div class="card card-bordered shadow-md max-w-4xl mx-auto bg-base-100 p-6 space-y-4"><h2 class="text-lg font-semibold mb-2">Simulate Bridged Output Mode</h2><p class="text-sm text-base-content/70">Sumulate toggling the bridge mode switches on the amplifier rear panel.</p><label class="flex gap-4 text-sm"><input class="toggle toggle-sm" type="checkbox"><span>Output 1 &amp; 2</span></label><label class="flex gap-4 text-sm"><input class="toggle toggle-sm" type="checkbox"><span>Output 3 &amp; 4</span></label><label class="flex gap-4 text-sm"><input class="toggle toggle-sm" type="checkbox"><span>Output 5 &amp; 6</span></label><label class="flex gap-4 text-sm"><input class="toggle toggle-sm" type="checkbox"><span>Output 7 &amp; 8</span></label><label class="flex gap-4 text-sm"><input class="toggle toggle-sm" type="checkbox"><span>Output 9 &amp; 10</span></label></div><div class="card card-bordered shadow-md bg-base-100 p-4 max-w-4xl mx-auto"><h2 class="text-lg font-semibold mb-2">Internal UI state</h2><pre id="internal-ui-state-pre" class="overflow-auto text-xs max-h-[400px] bg-base-200 p-3 rounded">{
+  "deviceInfo": {
+    "manufacturer": "KEF",
+    "seriesName": "DSP amplifier",
+    "modelName": "Model 1"
+  },
+  "system": {
+    "standby": false,
+    "password": "",
+    "noPasswordDashboard": true,
+    "firmwareVersion": "v1.0.0",
+    "channelLedsEnabled": true,
+    "statusLedEnabled": true,
+    "networkDhcp": true,
+    "ipAddress": "192.168.1.100",
+    "subnetMask": "255.255.255.0",
+    "gateway": "192.168.1.1",
+    "dnsServer": "8.8.8.8",
+    "macAddress": "00:1A:2B:3C:4D:5E",
+    "userDeviceName": "KEF DSP Amplifier"
+  },
+  "inputs": [
+    {
+      "index": 0,
+      "isStereo": false,
+      "isEnabled": true,
+      "type": "analog",
+      "params": {
+        "name": "Analog In 1",
+        "userName": "Analog In 1",
+        "trim": 0
+      },
+      "defaultParams": {
+        "name": "Analog In 1",
+        "userName": "Analog In 1",
+        "trim": 0
+      },
+      "defaultStereoParams": {
+        "name": "Analog In 1 &amp; 2",
+        "userName": "Analog In 1 &amp; 2"
+      }
+    },
+    {
+      "index": 1,
+      "isStereo": false,
+      "isEnabled": true,
+      "type": "analog",
+      "params": {
+        "name": "Analog In 2",
+        "userName": "Analog In 2",
+        "trim": 0
+      },
+      "defaultParams": {
+        "name": "Analog In 2",
+        "userName": "Analog In 2",
+        "trim": 0
+      },
+      "defaultStereoParams": {
+        "name": "Analog In 1 &amp; 2",
+        "userName": "Analog In 1 &amp; 2"
+      }
+    },
+    {
+      "index": 2,
+      "isStereo": true,
+      "isEnabled": true,
+      "type": "analog",
+      "params": {
+        "name": "Analog In 3 &amp; 4",
+        "userName": "Analog In 3 &amp; 4",
+        "trim": 0
+      },
+      "defaultParams": {
+        "name": "Analog In 3",
+        "userName": "Analog In 3",
+        "trim": 0
+      },
+      "defaultStereoParams": {
+        "name": "Analog In 3 &amp; 4",
+        "userName": "Analog In 3 &amp; 4"
+      }
+    },
+    {
+      "index": 3,
+      "isStereo": true,
+      "isEnabled": true,
+      "type": "analog",
+      "params": {
+        "name": "Analog In 3 &amp; 4",
+        "userName": "Analog In 3 &amp; 4",
+        "trim": 0
+      },
+      "defaultParams": {
+        "name": "Analog In 4",
+        "userName": "Analog In 4",
+        "trim": 0
+      },
+      "defaultStereoParams": {
+        "name": "Analog In 3 &amp; 4",
+        "userName": "Analog In 3 &amp; 4"
+      }
+    },
+    {
+      "index": 4,
+      "isStereo": true,
+      "isEnabled": true,
+      "type": "analog",
+      "params": {
+        "name": "Analog In 5 &amp; 6",
+        "userName": "Analog In 5 &amp; 6",
+        "trim": 0
+      },
+      "defaultParams": {
+        "name": "Analog In 5",
+        "userName": "Analog In 5",
+        "trim": 0
+      },
+      "defaultStereoParams": {
+        "name": "Analog In 5 &amp; 6",
+        "userName": "Analog In 5 &amp; 6"
+      }
+    },
+    {
+      "index": 5,
+      "isStereo": true,
+      "isEnabled": true,
+      "type": "analog",
+      "params": {
+        "name": "Analog In 5 &amp; 6",
+        "userName": "Analog In 5 &amp; 6",
+        "trim": 0
+      },
+      "defaultParams": {
+        "name": "Analog In 6",
+        "userName": "Analog In 6",
+        "trim": 0
+      },
+      "defaultStereoParams": {
+        "name": "Analog In 5 &amp; 6",
+        "userName": "Analog In 5 &amp; 6"
+      }
+    },
+    {
+      "index": 6,
+      "isStereo": true,
+      "isEnabled": true,
+      "type": "analog",
+      "params": {
+        "name": "Analog In 7 &amp; 8",
+        "userName": "Analog In 7 &amp; 8",
+        "trim": 0
+      },
+      "defaultParams": {
+        "name": "Analog In 7",
+        "userName": "Analog In 7",
+        "trim": 0
+      },
+      "defaultStereoParams": {
+        "name": "Analog In 7 &amp; 8",
+        "userName": "Analog In 7 &amp; 8"
+      }
+    },
+    {
+      "index": 7,
+      "isStereo": true,
+      "isEnabled": true,
+      "type": "analog",
+      "params": {
+        "name": "Analog In 7 &amp; 8",
+        "userName": "Analog In 7 &amp; 8",
+        "trim": 0
+      },
+      "defaultParams": {
+        "name": "Analog In 8",
+        "userName": "Analog In 8",
+        "trim": 0
+      },
+      "defaultStereoParams": {
+        "name": "Analog In 7 &amp; 8",
+        "userName": "Analog In 7 &amp; 8"
+      }
+    },
+    {
+      "index": 8,
+      "isStereo": true,
+      "isEnabled": true,
+      "type": "digital",
+      "params": {
+        "name": "Digital In 9 &amp; 10",
+        "userName": "Digital In 9 &amp; 10",
+        "trim": 0
+      },
+      "defaultParams": {
+        "name": "Digital In 9",
+        "userName": "Digital In 9",
+        "trim": 0
+      },
+      "defaultStereoParams": {
+        "name": "Digital In 9 &amp; 10",
+        "userName": "Digital In 9 &amp; 10"
+      }
+    },
+    {
+      "index": 9,
+      "isStereo": true,
+      "isEnabled": true,
+      "type": "digital",
+      "params": {
+        "name": "Digital In 9 &amp; 10",
+        "userName": "Digital In 9 &amp; 10",
+        "trim": 0
+      },
+      "defaultParams": {
+        "name": "Digital In 10",
+        "userName": "Digital In 10",
+        "trim": 0
+      },
+      "defaultStereoParams": {
+        "name": "Digital In 9 &amp; 10",
+        "userName": "Digital In 9 &amp; 10"
+      }
+    },
+    {
+      "index": 10,
+      "isStereo": true,
+      "isEnabled": true,
+      "type": "digital",
+      "params": {
+        "name": "Digital In 11 &amp; 12",
+        "userName": "Digital In 11 &amp; 12",
+        "trim": 0
+      },
+      "defaultParams": {
+        "name": "Digital In 11",
+        "userName": "Digital In 11",
+        "trim": 0
+      },
+      "defaultStereoParams": {
+        "name": "Digital In 11 &amp; 12",
+        "userName": "Digital In 11 &amp; 12"
+      }
+    },
+    {
+      "index": 11,
+      "isStereo": true,
+      "isEnabled": true,
+      "type": "digital",
+      "params": {
+        "name": "Digital In 11 &amp; 12",
+        "userName": "Digital In 11 &amp; 12",
+        "trim": 0
+      },
+      "defaultParams": {
+        "name": "Digital In 12",
+        "userName": "Digital In 12",
+        "trim": 0
+      },
+      "defaultStereoParams": {
+        "name": "Digital In 11 &amp; 12",
+        "userName": "Digital In 11 &amp; 12"
+      }
+    },
+    {
+      "index": 12,
+      "isStereo": true,
+      "isEnabled": true,
+      "type": "digital",
+      "params": {
+        "name": "Digital In 13 &amp; 14",
+        "userName": "Digital In 13 &amp; 14",
+        "trim": 0
+      },
+      "defaultParams": {
+        "name": "Digital In 13",
+        "userName": "Digital In 13",
+        "trim": 0
+      },
+      "defaultStereoParams": {
+        "name": "Digital In 13 &amp; 14",
+        "userName": "Digital In 13 &amp; 14"
+      }
+    },
+    {
+      "index": 13,
+      "isStereo": true,
+      "isEnabled": true,
+      "type": "digital",
+      "params": {
+        "name": "Digital In 13 &amp; 14",
+        "userName": "Digital In 13 &amp; 14",
+        "trim": 0
+      },
+      "defaultParams": {
+        "name": "Digital In 14",
+        "userName": "Digital In 14",
+        "trim": 0
+      },
+      "defaultStereoParams": {
+        "name": "Digital In 13 &amp; 14",
+        "userName": "Digital In 13 &amp; 14"
+      }
+    },
+    {
+      "index": 14,
+      "isStereo": true,
+      "isEnabled": true,
+      "type": "digital",
+      "params": {
+        "name": "Digital In 15 &amp; 16",
+        "userName": "Digital In 15 &amp; 16",
+        "trim": 0
+      },
+      "defaultParams": {
+        "name": "Digital In 15",
+        "userName": "Digital In 15",
+        "trim": 0
+      },
+      "defaultStereoParams": {
+        "name": "Digital In 15 &amp; 16",
+        "userName": "Digital In 15 &amp; 16"
+      }
+    },
+    {
+      "index": 15,
+      "isStereo": true,
+      "isEnabled": true,
+      "type": "digital",
+      "params": {
+        "name": "Digital In 15 &amp; 16",
+        "userName": "Digital In 15 &amp; 16",
+        "trim": 0
+      },
+      "defaultParams": {
+        "name": "Digital In 16",
+        "userName": "Digital In 16",
+        "trim": 0
+      },
+      "defaultStereoParams": {
+        "name": "Digital In 15 &amp; 16",
+        "userName": "Digital In 15 &amp; 16"
+      }
+    }
+  ],
+  "zones": [
+    {
+      "index": 0,
+      "isStereo": false,
+      "isEnabled": true,
+      "params": {
+        "name": "Zone 1",
+        "userName": "Zone 1",
+        "input": null,
+        "outputs": [],
+        "mute": false,
+        "volume": 50,
+        "minVolume": 0,
+        "maxVolume": 100,
+        "useTurnOnVolume": false,
+        "turnOnVolume": 30,
+        "fixedVolume": false
+      },
+      "defaultParams": {
+        "name": "Zone 1",
+        "userName": "Zone 1",
+        "input": null,
+        "outputs": [],
+        "mute": false,
+        "volume": 50,
+        "minVolume": 0,
+        "maxVolume": 100,
+        "useTurnOnVolume": false,
+        "turnOnVolume": 30,
+        "fixedVolume": false
+      },
+      "defaultStereoParams": {
+        "name": "Zone 1",
+        "userName": "Zone 1"
+      }
+    },
+    {
+      "index": 1,
+      "isStereo": false,
+      "isEnabled": true,
+      "params": {
+        "name": "Zone 5",
+        "userName": "Zone 5",
+        "input": null,
+        "outputs": [],
+        "mute": false,
+        "volume": 50,
+        "minVolume": 0,
+        "maxVolume": 100,
+        "useTurnOnVolume": false,
+        "turnOnVolume": 30,
+        "fixedVolume": false
+      },
+      "defaultParams": {
+        "name": "Zone 5",
+        "userName": "Zone 5",
+        "input": null,
+        "outputs": [],
+        "mute": false,
+        "volume": 50,
+        "minVolume": 0,
+        "maxVolume": 100,
+        "useTurnOnVolume": false,
+        "turnOnVolume": 30,
+        "fixedVolume": false
+      },
+      "defaultStereoParams": {
+        "name": "Zone 1",
+        "userName": "Zone 1"
+      }
+    },
+    {
+      "index": 2,
+      "isStereo": true,
+      "isEnabled": true,
+      "params": {
+        "name": "Zone 2",
+        "userName": "Zone 2",
+        "input": null,
+        "outputs": [],
+        "mute": false,
+        "volume": 50,
+        "minVolume": 0,
+        "maxVolume": 100,
+        "useTurnOnVolume": false,
+        "turnOnVolume": 30,
+        "fixedVolume": false
+      },
+      "defaultParams": {
+        "name": "Zone 2",
+        "userName": "Zone 2",
+        "input": null,
+        "outputs": [],
+        "mute": false,
+        "volume": 50,
+        "minVolume": 0,
+        "maxVolume": 100,
+        "useTurnOnVolume": false,
+        "turnOnVolume": 30,
+        "fixedVolume": false
+      },
+      "defaultStereoParams": {
+        "name": "Zone 2",
+        "userName": "Zone 2"
+      }
+    },
+    {
+      "index": 3,
+      "isStereo": true,
+      "isEnabled": true,
+      "params": {},
+      "defaultParams": {
+        "name": "Zone 6",
+        "userName": "Zone 6",
+        "input": null,
+        "outputs": [],
+        "mute": false,
+        "volume": 50,
+        "minVolume": 0,
+        "maxVolume": 100,
+        "useTurnOnVolume": false,
+        "turnOnVolume": 30,
+        "fixedVolume": false
+      },
+      "defaultStereoParams": {
+        "name": "Zone 2",
+        "userName": "Zone 2"
+      }
+    },
+    {
+      "index": 4,
+      "isStereo": true,
+      "isEnabled": true,
+      "params": {
+        "name": "Zone 3",
+        "userName": "Zone 3",
+        "input": null,
+        "outputs": [],
+        "mute": false,
+        "volume": 50,
+        "minVolume": 0,
+        "maxVolume": 100,
+        "useTurnOnVolume": false,
+        "turnOnVolume": 30,
+        "fixedVolume": false
+      },
+      "defaultParams": {
+        "name": "Zone 3",
+        "userName": "Zone 3",
+        "input": null,
+        "outputs": [],
+        "mute": false,
+        "volume": 50,
+        "minVolume": 0,
+        "maxVolume": 100,
+        "useTurnOnVolume": false,
+        "turnOnVolume": 30,
+        "fixedVolume": false
+      },
+      "defaultStereoParams": {
+        "name": "Zone 3",
+        "userName": "Zone 3"
+      }
+    },
+    {
+      "index": 5,
+      "isStereo": true,
+      "isEnabled": true,
+      "params": {},
+      "defaultParams": {
+        "name": "Zone 7",
+        "userName": "Zone 7",
+        "input": null,
+        "outputs": [],
+        "mute": false,
+        "volume": 50,
+        "minVolume": 0,
+        "maxVolume": 100,
+        "useTurnOnVolume": false,
+        "turnOnVolume": 30,
+        "fixedVolume": false
+      },
+      "defaultStereoParams": {
+        "name": "Zone 3",
+        "userName": "Zone 3"
+      }
+    },
+    {
+      "index": 6,
+      "isStereo": true,
+      "isEnabled": true,
+      "params": {
+        "name": "Zone 4",
+        "userName": "Zone 4",
+        "input": null,
+        "outputs": [],
+        "mute": false,
+        "volume": 50,
+        "minVolume": 0,
+        "maxVolume": 100,
+        "useTurnOnVolume": false,
+        "turnOnVolume": 30,
+        "fixedVolume": false
+      },
+      "defaultParams": {
+        "name": "Zone 4",
+        "userName": "Zone 4",
+        "input": null,
+        "outputs": [],
+        "mute": false,
+        "volume": 50,
+        "minVolume": 0,
+        "maxVolume": 100,
+        "useTurnOnVolume": false,
+        "turnOnVolume": 30,
+        "fixedVolume": false
+      },
+      "defaultStereoParams": {
+        "name": "Zone 4",
+        "userName": "Zone 4"
+      }
+    },
+    {
+      "index": 7,
+      "isStereo": true,
+      "isEnabled": true,
+      "params": {},
+      "defaultParams": {
+        "name": "Zone 8",
+        "userName": "Zone 8",
+        "input": null,
+        "outputs": [],
+        "mute": false,
+        "volume": 50,
+        "minVolume": 0,
+        "maxVolume": 100,
+        "useTurnOnVolume": false,
+        "turnOnVolume": 30,
+        "fixedVolume": false
+      },
+      "defaultStereoParams": {
+        "name": "Zone 4",
+        "userName": "Zone 4"
+      }
+    }
+  ],
+  "outputs": [
+    {
+      "index": 0,
+      "type": "power",
+      "isStereo": true,
+      "isBridged": false,
+      "isEnabled": true,
+      "presetLoaded": null,
+      "adjustablePresetParams": [],
+      "params": {
+        "name": "Output 1 &amp; 2",
+        "userName": "Output 1 &amp; 2",
+        "filters": {
+          "lowpass": {
+            "isEnabled": false,
+            "type": "lowpass",
+            "filterParams": {
+              "frequency": 2000,
+              "order": 2,
+              "slopeShape": "butterworth"
+            }
+          },
+          "highpass": {
+            "isEnabled": false,
+            "type": "highpass",
+            "filterParams": {
+              "frequency": 80,
+              "order": 2,
+              "slopeShape": "butterworth"
+            }
+          },
+          "generalEQ": [
+            {
+              "index": 0,
+              "isEnabled": false,
+              "type": "peaking",
+              "filterParams": {
+                "frequency": 1000,
+                "gain": 3,
+                "q": 1
+              }
+            },
+            {
+              "index": 1,
+              "isEnabled": false,
+              "type": "peaking",
+              "filterParams": {
+                "frequency": 1000,
+                "gain": 3,
+                "q": 1
+              }
+            },
+            {
+              "index": 2,
+              "isEnabled": false,
+              "type": "peaking",
+              "filterParams": {
+                "frequency": 1000,
+                "gain": 3,
+                "q": 1
+              }
+            },
+            {
+              "index": 3,
+              "isEnabled": false,
+              "type": "peaking",
+              "filterParams": {
+                "frequency": 1000,
+                "gain": 3,
+                "q": 1
+              }
+            },
+            {
+              "index": 4,
+              "isEnabled": false,
+              "type": "peaking",
+              "filterParams": {
+                "frequency": 1000,
+                "gain": 3,
+                "q": 1
+              }
+            }
+          ]
+        },
+        "trim": {
+          "enabled": false,
+          "trimDb": 0
+        },
+        "delay": {
+          "enabled": false,
+          "delayMs": 0
+        },
+        "polarity": {
+          "enabled": false,
+          "invertPolarity": false
+        },
+        "limiter": {
+          "enabled": false,
+          "thresholdDb": 0
+        }
+      },
+      "defaultParams": {
+        "name": "Output 1",
+        "userName": "Output 1",
+        "filters": {
+          "lowpass": {
+            "isEnabled": false,
+            "type": "lowpass",
+            "filterParams": {
+              "frequency": 2000,
+              "order": 2,
+              "slopeShape": "butterworth"
+            }
+          },
+          "highpass": {
+            "isEnabled": false,
+            "type": "highpass",
+            "filterParams": {
+              "frequency": 80,
+              "order": 2,
+              "slopeShape": "butterworth"
+            }
+          },
+          "generalEQ": [
+            {
+              "index": 0,
+              "isEnabled": false,
+              "type": "peaking",
+              "filterParams": {
+                "frequency": 1000,
+                "gain": 3,
+                "q": 1
+              }
+            },
+            {
+              "index": 1,
+              "isEnabled": false,
+              "type": "peaking",
+              "filterParams": {
+                "frequency": 1000,
+                "gain": 3,
+                "q": 1
+              }
+            },
+            {
+              "index": 2,
+              "isEnabled": false,
+              "type": "peaking",
+              "filterParams": {
+                "frequency": 1000,
+                "gain": 3,
+                "q": 1
+              }
+            },
+            {
+              "index": 3,
+              "isEnabled": false,
+              "type": "peaking",
+              "filterParams": {
+                "frequency": 1000,
+                "gain": 3,
+                "q": 1
+              }
+            },
+            {
+              "index": 4,
+              "isEnabled": false,
+              "type": "peaking",
+              "filterParams": {
+                "frequency": 1000,
+                "gain": 3,
+                "q": 1
+              }
+            }
+          ]
+        },
+        "trim": {
+          "enabled": false,
+          "trimDb": 0
+        },
+        "delay": {
+          "enabled": false,
+          "delayMs": 0
+        },
+        "polarity": {
+          "enabled": false,
+          "invertPolarity": false
+        },
+        "limiter": {
+          "enabled": false,
+          "thresholdDb": 0
+        }
+      },
+      "defaultStereoParams": {
+        "name": "Output 1 &amp; 2",
+        "userName": "Output 1 &amp; 2"
+      }
+    },
+    {
+      "index": 1,
+      "type": "power",
+      "isStereo": true,
+      "isBridged": false,
+      "isEnabled": true,
+      "presetLoaded": null,
+      "adjustablePresetParams": [],
+      "params": {},
+      "defaultParams": {
+        "name": "Output 2",
+        "userName": "Output 2",
+        "filters": {
+          "lowpass": {
+            "isEnabled": false,
+            "type": "lowpass",
+            "filterParams": {
+              "frequency": 2000,
+              "order": 2,
+              "slopeShape": "butterworth"
+            }
+          },
+          "highpass": {
+            "isEnabled": false,
+            "type": "highpass",
+            "filterParams": {
+              "frequency": 80,
+              "order": 2,
+              "slopeShape": "butterworth"
+            }
+          },
+          "generalEQ": [
+            {
+              "index": 0,
+              "isEnabled": false,
+              "type": "peaking",
+              "filterParams": {
+                "frequency": 1000,
+                "gain": 3,
+                "q": 1
+              }
+            },
+            {
+              "index": 1,
+              "isEnabled": false,
+              "type": "peaking",
+              "filterParams": {
+                "frequency": 1000,
+                "gain": 3,
+                "q": 1
+              }
+            },
+            {
+              "index": 2,
+              "isEnabled": false,
+              "type": "peaking",
+              "filterParams": {
+                "frequency": 1000,
+                "gain": 3,
+                "q": 1
+              }
+            },
+            {
+              "index": 3,
+              "isEnabled": false,
+              "type": "peaking",
+              "filterParams": {
+                "frequency": 1000,
+                "gain": 3,
+                "q": 1
+              }
+            },
+            {
+              "index": 4,
+              "isEnabled": false,
+              "type": "peaking",
+              "filterParams": {
+                "frequency": 1000,
+                "gain": 3,
+                "q": 1
+              }
+            }
+          ]
+        },
+        "trim": {
+          "enabled": false,
+          "trimDb": 0
+        },
+        "delay": {
+          "enabled": false,
+          "delayMs": 0
+        },
+        "polarity": {
+          "enabled": false,
+          "invertPolarity": false
+        },
+        "limiter": {
+          "enabled": false,
+          "thresholdDb": 0
+        }
+      },
+      "defaultStereoParams": {
+        "name": "Output 1 &amp; 2",
+        "userName": "Output 1 &amp; 2"
+      }
+    },
+    {
+      "index": 2,
+      "type": "power",
+      "isStereo": true,
+      "isBridged": false,
+      "isEnabled": true,
+      "presetLoaded": null,
+      "adjustablePresetParams": [],
+      "params": {
+        "name": "Output 3 &amp; 4",
+        "userName": "Output 3 &amp; 4",
+        "filters": {
+          "lowpass": {
+            "isEnabled": false,
+            "type": "lowpass",
+            "filterParams": {
+              "frequency": 2000,
+              "order": 2,
+              "slopeShape": "butterworth"
+            }
+          },
+          "highpass": {
+            "isEnabled": false,
+            "type": "highpass",
+            "filterParams": {
+              "frequency": 80,
+              "order": 2,
+              "slopeShape": "butterworth"
+            }
+          },
+          "generalEQ": [
+            {
+              "index": 0,
+              "isEnabled": false,
+              "type": "peaking",
+              "filterParams": {
+                "frequency": 1000,
+                "gain": 3,
+                "q": 1
+              }
+            },
+            {
+              "index": 1,
+              "isEnabled": false,
+              "type": "peaking",
+              "filterParams": {
+                "frequency": 1000,
+                "gain": 3,
+                "q": 1
+              }
+            },
+            {
+              "index": 2,
+              "isEnabled": false,
+              "type": "peaking",
+              "filterParams": {
+                "frequency": 1000,
+                "gain": 3,
+                "q": 1
+              }
+            },
+            {
+              "index": 3,
+              "isEnabled": false,
+              "type": "peaking",
+              "filterParams": {
+                "frequency": 1000,
+                "gain": 3,
+                "q": 1
+              }
+            },
+            {
+              "index": 4,
+              "isEnabled": false,
+              "type": "peaking",
+              "filterParams": {
+                "frequency": 1000,
+                "gain": 3,
+                "q": 1
+              }
+            }
+          ]
+        },
+        "trim": {
+          "enabled": false,
+          "trimDb": 0
+        },
+        "delay": {
+          "enabled": false,
+          "delayMs": 0
+        },
+        "polarity": {
+          "enabled": false,
+          "invertPolarity": false
+        },
+        "limiter": {
+          "enabled": false,
+          "thresholdDb": 0
+        }
+      },
+      "defaultParams": {
+        "name": "Output 3",
+        "userName": "Output 3",
+        "filters": {
+          "lowpass": {
+            "isEnabled": false,
+            "type": "lowpass",
+            "filterParams": {
+              "frequency": 2000,
+              "order": 2,
+              "slopeShape": "butterworth"
+            }
+          },
+          "highpass": {
+            "isEnabled": false,
+            "type": "highpass",
+            "filterParams": {
+              "frequency": 80,
+              "order": 2,
+              "slopeShape": "butterworth"
+            }
+          },
+          "generalEQ": [
+            {
+              "index": 0,
+              "isEnabled": false,
+              "type": "peaking",
+              "filterParams": {
+                "frequency": 1000,
+                "gain": 3,
+                "q": 1
+              }
+            },
+            {
+              "index": 1,
+              "isEnabled": false,
+              "type": "peaking",
+              "filterParams": {
+                "frequency": 1000,
+                "gain": 3,
+                "q": 1
+              }
+            },
+            {
+              "index": 2,
+              "isEnabled": false,
+              "type": "peaking",
+              "filterParams": {
+                "frequency": 1000,
+                "gain": 3,
+                "q": 1
+              }
+            },
+            {
+              "index": 3,
+              "isEnabled": false,
+              "type": "peaking",
+              "filterParams": {
+                "frequency": 1000,
+                "gain": 3,
+                "q": 1
+              }
+            },
+            {
+              "index": 4,
+              "isEnabled": false,
+              "type": "peaking",
+              "filterParams": {
+                "frequency": 1000,
+                "gain": 3,
+                "q": 1
+              }
+            }
+          ]
+        },
+        "trim": {
+          "enabled": false,
+          "trimDb": 0
+        },
+        "delay": {
+          "enabled": false,
+          "delayMs": 0
+        },
+        "polarity": {
+          "enabled": false,
+          "invertPolarity": false
+        },
+        "limiter": {
+          "enabled": false,
+          "thresholdDb": 0
+        }
+      },
+      "defaultStereoParams": {
+        "name": "Output 3 &amp; 4",
+        "userName": "Output 3 &amp; 4"
+      }
+    },
+    {
+      "index": 3,
+      "type": "power",
+      "isStereo": true,
+      "isBridged": false,
+      "isEnabled": true,
+      "presetLoaded": null,
+      "adjustablePresetParams": [],
+      "params": {
+        "name": "Output 3 &amp; 4",
+        "userName": "Output 3 &amp; 4",
+        "filters": {
+          "lowpass": {
+            "isEnabled": false,
+            "type": "lowpass",
+            "filterParams": {
+              "frequency": 2000,
+              "order": 2,
+              "slopeShape": "butterworth"
+            }
+          },
+          "highpass": {
+            "isEnabled": false,
+            "type": "highpass",
+            "filterParams": {
+              "frequency": 80,
+              "order": 2,
+              "slopeShape": "butterworth"
+            }
+          },
+          "generalEQ": [
+            {
+              "index": 0,
+              "isEnabled": false,
+              "type": "peaking",
+              "filterParams": {
+                "frequency": 1000,
+                "gain": 3,
+                "q": 1
+              }
+            },
+            {
+              "index": 1,
+              "isEnabled": false,
+              "type": "peaking",
+              "filterParams": {
+                "frequency": 1000,
+                "gain": 3,
+                "q": 1
+              }
+            },
+            {
+              "index": 2,
+              "isEnabled": false,
+              "type": "peaking",
+              "filterParams": {
+                "frequency": 1000,
+                "gain": 3,
+                "q": 1
+              }
+            },
+            {
+              "index": 3,
+              "isEnabled": false,
+              "type": "peaking",
+              "filterParams": {
+                "frequency": 1000,
+                "gain": 3,
+                "q": 1
+              }
+            },
+            {
+              "index": 4,
+              "isEnabled": false,
+              "type": "peaking",
+              "filterParams": {
+                "frequency": 1000,
+                "gain": 3,
+                "q": 1
+              }
+            }
+          ]
+        },
+        "trim": {
+          "enabled": false,
+          "trimDb": 0
+        },
+        "delay": {
+          "enabled": false,
+          "delayMs": 0
+        },
+        "polarity": {
+          "enabled": false,
+          "invertPolarity": false
+        },
+        "limiter": {
+          "enabled": false,
+          "thresholdDb": 0
+        }
+      },
+      "defaultParams": {
+        "name": "Output 4",
+        "userName": "Output 4",
+        "filters": {
+          "lowpass": {
+            "isEnabled": false,
+            "type": "lowpass",
+            "filterParams": {
+              "frequency": 2000,
+              "order": 2,
+              "slopeShape": "butterworth"
+            }
+          },
+          "highpass": {
+            "isEnabled": false,
+            "type": "highpass",
+            "filterParams": {
+              "frequency": 80,
+              "order": 2,
+              "slopeShape": "butterworth"
+            }
+          },
+          "generalEQ": [
+            {
+              "index": 0,
+              "isEnabled": false,
+              "type": "peaking",
+              "filterParams": {
+                "frequency": 1000,
+                "gain": 3,
+                "q": 1
+              }
+            },
+            {
+              "index": 1,
+              "isEnabled": false,
+              "type": "peaking",
+              "filterParams": {
+                "frequency": 1000,
+                "gain": 3,
+                "q": 1
+              }
+            },
+            {
+              "index": 2,
+              "isEnabled": false,
+              "type": "peaking",
+              "filterParams": {
+                "frequency": 1000,
+                "gain": 3,
+                "q": 1
+              }
+            },
+            {
+              "index": 3,
+              "isEnabled": false,
+              "type": "peaking",
+              "filterParams": {
+                "frequency": 1000,
+                "gain": 3,
+                "q": 1
+              }
+            },
+            {
+              "index": 4,
+              "isEnabled": false,
+              "type": "peaking",
+              "filterParams": {
+                "frequency": 1000,
+                "gain": 3,
+                "q": 1
+              }
+            }
+          ]
+        },
+        "trim": {
+          "enabled": false,
+          "trimDb": 0
+        },
+        "delay": {
+          "enabled": false,
+          "delayMs": 0
+        },
+        "polarity": {
+          "enabled": false,
+          "invertPolarity": false
+        },
+        "limiter": {
+          "enabled": false,
+          "thresholdDb": 0
+        }
+      },
+      "defaultStereoParams": {
+        "name": "Output 3 &amp; 4",
+        "userName": "Output 3 &amp; 4"
+      }
+    },
+    {
+      "index": 4,
+      "type": "power",
+      "isStereo": true,
+      "isBridged": false,
+      "isEnabled": true,
+      "presetLoaded": null,
+      "adjustablePresetParams": [],
+      "params": {
+        "name": "Output 5 &amp; 6",
+        "userName": "Output 5 &amp; 6",
+        "filters": {
+          "lowpass": {
+            "isEnabled": false,
+            "type": "lowpass",
+            "filterParams": {
+              "frequency": 2000,
+              "order": 2,
+              "slopeShape": "butterworth"
+            }
+          },
+          "highpass": {
+            "isEnabled": false,
+            "type": "highpass",
+            "filterParams": {
+              "frequency": 80,
+              "order": 2,
+              "slopeShape": "butterworth"
+            }
+          },
+          "generalEQ": [
+            {
+              "index": 0,
+              "isEnabled": false,
+              "type": "peaking",
+              "filterParams": {
+                "frequency": 1000,
+                "gain": 3,
+                "q": 1
+              }
+            },
+            {
+              "index": 1,
+              "isEnabled": false,
+              "type": "peaking",
+              "filterParams": {
+                "frequency": 1000,
+                "gain": 3,
+                "q": 1
+              }
+            },
+            {
+              "index": 2,
+              "isEnabled": false,
+              "type": "peaking",
+              "filterParams": {
+                "frequency": 1000,
+                "gain": 3,
+                "q": 1
+              }
+            },
+            {
+              "index": 3,
+              "isEnabled": false,
+              "type": "peaking",
+              "filterParams": {
+                "frequency": 1000,
+                "gain": 3,
+                "q": 1
+              }
+            },
+            {
+              "index": 4,
+              "isEnabled": false,
+              "type": "peaking",
+              "filterParams": {
+                "frequency": 1000,
+                "gain": 3,
+                "q": 1
+              }
+            }
+          ]
+        },
+        "trim": {
+          "enabled": false,
+          "trimDb": 0
+        },
+        "delay": {
+          "enabled": false,
+          "delayMs": 0
+        },
+        "polarity": {
+          "enabled": false,
+          "invertPolarity": false
+        },
+        "limiter": {
+          "enabled": false,
+          "thresholdDb": 0
+        }
+      },
+      "defaultParams": {
+        "name": "Output 5",
+        "userName": "Output 5",
+        "filters": {
+          "lowpass": {
+            "isEnabled": false,
+            "type": "lowpass",
+            "filterParams": {
+              "frequency": 2000,
+              "order": 2,
+              "slopeShape": "butterworth"
+            }
+          },
+          "highpass": {
+            "isEnabled": false,
+            "type": "highpass",
+            "filterParams": {
+              "frequency": 80,
+              "order": 2,
+              "slopeShape": "butterworth"
+            }
+          },
+          "generalEQ": [
+            {
+              "index": 0,
+              "isEnabled": false,
+              "type": "peaking",
+              "filterParams": {
+                "frequency": 1000,
+                "gain": 3,
+                "q": 1
+              }
+            },
+            {
+              "index": 1,
+              "isEnabled": false,
+              "type": "peaking",
+              "filterParams": {
+                "frequency": 1000,
+                "gain": 3,
+                "q": 1
+              }
+            },
+            {
+              "index": 2,
+              "isEnabled": false,
+              "type": "peaking",
+              "filterParams": {
+                "frequency": 1000,
+                "gain": 3,
+                "q": 1
+              }
+            },
+            {
+              "index": 3,
+              "isEnabled": false,
+              "type": "peaking",
+              "filterParams": {
+                "frequency": 1000,
+                "gain": 3,
+                "q": 1
+              }
+            },
+            {
+              "index": 4,
+              "isEnabled": false,
+              "type": "peaking",
+              "filterParams": {
+                "frequency": 1000,
+                "gain": 3,
+                "q": 1
+              }
+            }
+          ]
+        },
+        "trim": {
+          "enabled": false,
+          "trimDb": 0
+        },
+        "delay": {
+          "enabled": false,
+          "delayMs": 0
+        },
+        "polarity": {
+          "enabled": false,
+          "invertPolarity": false
+        },
+        "limiter": {
+          "enabled": false,
+          "thresholdDb": 0
+        }
+      },
+      "defaultStereoParams": {
+        "name": "Output 5 &amp; 6",
+        "userName": "Output 5 &amp; 6"
+      }
+    },
+    {
+      "index": 5,
+      "type": "power",
+      "isStereo": true,
+      "isBridged": false,
+      "isEnabled": true,
+      "presetLoaded": null,
+      "adjustablePresetParams": [],
+      "params": {
+        "name": "Output 5 &amp; 6",
+        "userName": "Output 5 &amp; 6",
+        "filters": {
+          "lowpass": {
+            "isEnabled": false,
+            "type": "lowpass",
+            "filterParams": {
+              "frequency": 2000,
+              "order": 2,
+              "slopeShape": "butterworth"
+            }
+          },
+          "highpass": {
+            "isEnabled": false,
+            "type": "highpass",
+            "filterParams": {
+              "frequency": 80,
+              "order": 2,
+              "slopeShape": "butterworth"
+            }
+          },
+          "generalEQ": [
+            {
+              "index": 0,
+              "isEnabled": false,
+              "type": "peaking",
+              "filterParams": {
+                "frequency": 1000,
+                "gain": 3,
+                "q": 1
+              }
+            },
+            {
+              "index": 1,
+              "isEnabled": false,
+              "type": "peaking",
+              "filterParams": {
+                "frequency": 1000,
+                "gain": 3,
+                "q": 1
+              }
+            },
+            {
+              "index": 2,
+              "isEnabled": false,
+              "type": "peaking",
+              "filterParams": {
+                "frequency": 1000,
+                "gain": 3,
+                "q": 1
+              }
+            },
+            {
+              "index": 3,
+              "isEnabled": false,
+              "type": "peaking",
+              "filterParams": {
+                "frequency": 1000,
+                "gain": 3,
+                "q": 1
+              }
+            },
+            {
+              "index": 4,
+              "isEnabled": false,
+              "type": "peaking",
+              "filterParams": {
+                "frequency": 1000,
+                "gain": 3,
+                "q": 1
+              }
+            }
+          ]
+        },
+        "trim": {
+          "enabled": false,
+          "trimDb": 0
+        },
+        "delay": {
+          "enabled": false,
+          "delayMs": 0
+        },
+        "polarity": {
+          "enabled": false,
+          "invertPolarity": false
+        },
+        "limiter": {
+          "enabled": false,
+          "thresholdDb": 0
+        }
+      },
+      "defaultParams": {
+        "name": "Output 6",
+        "userName": "Output 6",
+        "filters": {
+          "lowpass": {
+            "isEnabled": false,
+            "type": "lowpass",
+            "filterParams": {
+              "frequency": 2000,
+              "order": 2,
+              "slopeShape": "butterworth"
+            }
+          },
+          "highpass": {
+            "isEnabled": false,
+            "type": "highpass",
+            "filterParams": {
+              "frequency": 80,
+              "order": 2,
+              "slopeShape": "butterworth"
+            }
+          },
+          "generalEQ": [
+            {
+              "index": 0,
+              "isEnabled": false,
+              "type": "peaking",
+              "filterParams": {
+                "frequency": 1000,
+                "gain": 3,
+                "q": 1
+              }
+            },
+            {
+              "index": 1,
+              "isEnabled": false,
+              "type": "peaking",
+              "filterParams": {
+                "frequency": 1000,
+                "gain": 3,
+                "q": 1
+              }
+            },
+            {
+              "index": 2,
+              "isEnabled": false,
+              "type": "peaking",
+              "filterParams": {
+                "frequency": 1000,
+                "gain": 3,
+                "q": 1
+              }
+            },
+            {
+              "index": 3,
+              "isEnabled": false,
+              "type": "peaking",
+              "filterParams": {
+                "frequency": 1000,
+                "gain": 3,
+                "q": 1
+              }
+            },
+            {
+              "index": 4,
+              "isEnabled": false,
+              "type": "peaking",
+              "filterParams": {
+                "frequency": 1000,
+                "gain": 3,
+                "q": 1
+              }
+            }
+          ]
+        },
+        "trim": {
+          "enabled": false,
+          "trimDb": 0
+        },
+        "delay": {
+          "enabled": false,
+          "delayMs": 0
+        },
+        "polarity": {
+          "enabled": false,
+          "invertPolarity": false
+        },
+        "limiter": {
+          "enabled": false,
+          "thresholdDb": 0
+        }
+      },
+      "defaultStereoParams": {
+        "name": "Output 5 &amp; 6",
+        "userName": "Output 5 &amp; 6"
+      }
+    },
+    {
+      "index": 6,
+      "type": "power",
+      "isStereo": true,
+      "isBridged": false,
+      "isEnabled": true,
+      "presetLoaded": null,
+      "adjustablePresetParams": [],
+      "params": {
+        "name": "Output 7 &amp; 8",
+        "userName": "Output 7 &amp; 8",
+        "filters": {
+          "lowpass": {
+            "isEnabled": false,
+            "type": "lowpass",
+            "filterParams": {
+              "frequency": 2000,
+              "order": 2,
+              "slopeShape": "butterworth"
+            }
+          },
+          "highpass": {
+            "isEnabled": false,
+            "type": "highpass",
+            "filterParams": {
+              "frequency": 80,
+              "order": 2,
+              "slopeShape": "butterworth"
+            }
+          },
+          "generalEQ": [
+            {
+              "index": 0,
+              "isEnabled": false,
+              "type": "peaking",
+              "filterParams": {
+                "frequency": 1000,
+                "gain": 3,
+                "q": 1
+              }
+            },
+            {
+              "index": 1,
+              "isEnabled": false,
+              "type": "peaking",
+              "filterParams": {
+                "frequency": 1000,
+                "gain": 3,
+                "q": 1
+              }
+            },
+            {
+              "index": 2,
+              "isEnabled": false,
+              "type": "peaking",
+              "filterParams": {
+                "frequency": 1000,
+                "gain": 3,
+                "q": 1
+              }
+            },
+            {
+              "index": 3,
+              "isEnabled": false,
+              "type": "peaking",
+              "filterParams": {
+                "frequency": 1000,
+                "gain": 3,
+                "q": 1
+              }
+            },
+            {
+              "index": 4,
+              "isEnabled": false,
+              "type": "peaking",
+              "filterParams": {
+                "frequency": 1000,
+                "gain": 3,
+                "q": 1
+              }
+            }
+          ]
+        },
+        "trim": {
+          "enabled": false,
+          "trimDb": 0
+        },
+        "delay": {
+          "enabled": false,
+          "delayMs": 0
+        },
+        "polarity": {
+          "enabled": false,
+          "invertPolarity": false
+        },
+        "limiter": {
+          "enabled": false,
+          "thresholdDb": 0
+        }
+      },
+      "defaultParams": {
+        "name": "Output 7",
+        "userName": "Output 7",
+        "filters": {
+          "lowpass": {
+            "isEnabled": false,
+            "type": "lowpass",
+            "filterParams": {
+              "frequency": 2000,
+              "order": 2,
+              "slopeShape": "butterworth"
+            }
+          },
+          "highpass": {
+            "isEnabled": false,
+            "type": "highpass",
+            "filterParams": {
+              "frequency": 80,
+              "order": 2,
+              "slopeShape": "butterworth"
+            }
+          },
+          "generalEQ": [
+            {
+              "index": 0,
+              "isEnabled": false,
+              "type": "peaking",
+              "filterParams": {
+                "frequency": 1000,
+                "gain": 3,
+                "q": 1
+              }
+            },
+            {
+              "index": 1,
+              "isEnabled": false,
+              "type": "peaking",
+              "filterParams": {
+                "frequency": 1000,
+                "gain": 3,
+                "q": 1
+              }
+            },
+            {
+              "index": 2,
+              "isEnabled": false,
+              "type": "peaking",
+              "filterParams": {
+                "frequency": 1000,
+                "gain": 3,
+                "q": 1
+              }
+            },
+            {
+              "index": 3,
+              "isEnabled": false,
+              "type": "peaking",
+              "filterParams": {
+                "frequency": 1000,
+                "gain": 3,
+                "q": 1
+              }
+            },
+            {
+              "index": 4,
+              "isEnabled": false,
+              "type": "peaking",
+              "filterParams": {
+                "frequency": 1000,
+                "gain": 3,
+                "q": 1
+              }
+            }
+          ]
+        },
+        "trim": {
+          "enabled": false,
+          "trimDb": 0
+        },
+        "delay": {
+          "enabled": false,
+          "delayMs": 0
+        },
+        "polarity": {
+          "enabled": false,
+          "invertPolarity": false
+        },
+        "limiter": {
+          "enabled": false,
+          "thresholdDb": 0
+        }
+      },
+      "defaultStereoParams": {
+        "name": "Output 7 &amp; 8",
+        "userName": "Output 7 &amp; 8"
+      }
+    },
+    {
+      "index": 7,
+      "type": "power",
+      "isStereo": true,
+      "isBridged": false,
+      "isEnabled": true,
+      "presetLoaded": null,
+      "adjustablePresetParams": [],
+      "params": {
+        "name": "Output 7 &amp; 8",
+        "userName": "Output 7 &amp; 8",
+        "filters": {
+          "lowpass": {
+            "isEnabled": false,
+            "type": "lowpass",
+            "filterParams": {
+              "frequency": 2000,
+              "order": 2,
+              "slopeShape": "butterworth"
+            }
+          },
+          "highpass": {
+            "isEnabled": false,
+            "type": "highpass",
+            "filterParams": {
+              "frequency": 80,
+              "order": 2,
+              "slopeShape": "butterworth"
+            }
+          },
+          "generalEQ": [
+            {
+              "index": 0,
+              "isEnabled": false,
+              "type": "peaking",
+              "filterParams": {
+                "frequency": 1000,
+                "gain": 3,
+                "q": 1
+              }
+            },
+            {
+              "index": 1,
+              "isEnabled": false,
+              "type": "peaking",
+              "filterParams": {
+                "frequency": 1000,
+                "gain": 3,
+                "q": 1
+              }
+            },
+            {
+              "index": 2,
+              "isEnabled": false,
+              "type": "peaking",
+              "filterParams": {
+                "frequency": 1000,
+                "gain": 3,
+                "q": 1
+              }
+            },
+            {
+              "index": 3,
+              "isEnabled": false,
+              "type": "peaking",
+              "filterParams": {
+                "frequency": 1000,
+                "gain": 3,
+                "q": 1
+              }
+            },
+            {
+              "index": 4,
+              "isEnabled": false,
+              "type": "peaking",
+              "filterParams": {
+                "frequency": 1000,
+                "gain": 3,
+                "q": 1
+              }
+            }
+          ]
+        },
+        "trim": {
+          "enabled": false,
+          "trimDb": 0
+        },
+        "delay": {
+          "enabled": false,
+          "delayMs": 0
+        },
+        "polarity": {
+          "enabled": false,
+          "invertPolarity": false
+        },
+        "limiter": {
+          "enabled": false,
+          "thresholdDb": 0
+        }
+      },
+      "defaultParams": {
+        "name": "Output 8",
+        "userName": "Output 8",
+        "filters": {
+          "lowpass": {
+            "isEnabled": false,
+            "type": "lowpass",
+            "filterParams": {
+              "frequency": 2000,
+              "order": 2,
+              "slopeShape": "butterworth"
+            }
+          },
+          "highpass": {
+            "isEnabled": false,
+            "type": "highpass",
+            "filterParams": {
+              "frequency": 80,
+              "order": 2,
+              "slopeShape": "butterworth"
+            }
+          },
+          "generalEQ": [
+            {
+              "index": 0,
+              "isEnabled": false,
+              "type": "peaking",
+              "filterParams": {
+                "frequency": 1000,
+                "gain": 3,
+                "q": 1
+              }
+            },
+            {
+              "index": 1,
+              "isEnabled": false,
+              "type": "peaking",
+              "filterParams": {
+                "frequency": 1000,
+                "gain": 3,
+                "q": 1
+              }
+            },
+            {
+              "index": 2,
+              "isEnabled": false,
+              "type": "peaking",
+              "filterParams": {
+                "frequency": 1000,
+                "gain": 3,
+                "q": 1
+              }
+            },
+            {
+              "index": 3,
+              "isEnabled": false,
+              "type": "peaking",
+              "filterParams": {
+                "frequency": 1000,
+                "gain": 3,
+                "q": 1
+              }
+            },
+            {
+              "index": 4,
+              "isEnabled": false,
+              "type": "peaking",
+              "filterParams": {
+                "frequency": 1000,
+                "gain": 3,
+                "q": 1
+              }
+            }
+          ]
+        },
+        "trim": {
+          "enabled": false,
+          "trimDb": 0
+        },
+        "delay": {
+          "enabled": false,
+          "delayMs": 0
+        },
+        "polarity": {
+          "enabled": false,
+          "invertPolarity": false
+        },
+        "limiter": {
+          "enabled": false,
+          "thresholdDb": 0
+        }
+      },
+      "defaultStereoParams": {
+        "name": "Output 7 &amp; 8",
+        "userName": "Output 7 &amp; 8"
+      }
+    },
+    {
+      "index": 8,
+      "type": "pre",
+      "isStereo": true,
+      "isBridged": false,
+      "isEnabled": true,
+      "presetLoaded": null,
+      "adjustablePresetParams": [],
+      "params": {
+        "name": "Pre-Out 9 &amp; 10",
+        "userName": "Pre-Out 9 &amp; 10",
+        "filters": {
+          "lowpass": {
+            "isEnabled": false,
+            "type": "lowpass",
+            "filterParams": {
+              "frequency": 2000,
+              "order": 2,
+              "slopeShape": "butterworth"
+            }
+          },
+          "highpass": {
+            "isEnabled": false,
+            "type": "highpass",
+            "filterParams": {
+              "frequency": 80,
+              "order": 2,
+              "slopeShape": "butterworth"
+            }
+          },
+          "generalEQ": [
+            {
+              "index": 0,
+              "isEnabled": false,
+              "type": "peaking",
+              "filterParams": {
+                "frequency": 1000,
+                "gain": 3,
+                "q": 1
+              }
+            },
+            {
+              "index": 1,
+              "isEnabled": false,
+              "type": "peaking",
+              "filterParams": {
+                "frequency": 1000,
+                "gain": 3,
+                "q": 1
+              }
+            },
+            {
+              "index": 2,
+              "isEnabled": false,
+              "type": "peaking",
+              "filterParams": {
+                "frequency": 1000,
+                "gain": 3,
+                "q": 1
+              }
+            },
+            {
+              "index": 3,
+              "isEnabled": false,
+              "type": "peaking",
+              "filterParams": {
+                "frequency": 1000,
+                "gain": 3,
+                "q": 1
+              }
+            },
+            {
+              "index": 4,
+              "isEnabled": false,
+              "type": "peaking",
+              "filterParams": {
+                "frequency": 1000,
+                "gain": 3,
+                "q": 1
+              }
+            }
+          ]
+        },
+        "trim": {
+          "enabled": false,
+          "trimDb": 0
+        },
+        "delay": {
+          "enabled": false,
+          "delayMs": 0
+        },
+        "polarity": {
+          "enabled": false,
+          "invertPolarity": false
+        }
+      },
+      "defaultParams": {
+        "name": "Pre-Out 9",
+        "userName": "Pre-Out 9",
+        "filters": {
+          "lowpass": {
+            "isEnabled": false,
+            "type": "lowpass",
+            "filterParams": {
+              "frequency": 2000,
+              "order": 2,
+              "slopeShape": "butterworth"
+            }
+          },
+          "highpass": {
+            "isEnabled": false,
+            "type": "highpass",
+            "filterParams": {
+              "frequency": 80,
+              "order": 2,
+              "slopeShape": "butterworth"
+            }
+          },
+          "generalEQ": [
+            {
+              "index": 0,
+              "isEnabled": false,
+              "type": "peaking",
+              "filterParams": {
+                "frequency": 1000,
+                "gain": 3,
+                "q": 1
+              }
+            },
+            {
+              "index": 1,
+              "isEnabled": false,
+              "type": "peaking",
+              "filterParams": {
+                "frequency": 1000,
+                "gain": 3,
+                "q": 1
+              }
+            },
+            {
+              "index": 2,
+              "isEnabled": false,
+              "type": "peaking",
+              "filterParams": {
+                "frequency": 1000,
+                "gain": 3,
+                "q": 1
+              }
+            },
+            {
+              "index": 3,
+              "isEnabled": false,
+              "type": "peaking",
+              "filterParams": {
+                "frequency": 1000,
+                "gain": 3,
+                "q": 1
+              }
+            },
+            {
+              "index": 4,
+              "isEnabled": false,
+              "type": "peaking",
+              "filterParams": {
+                "frequency": 1000,
+                "gain": 3,
+                "q": 1
+              }
+            }
+          ]
+        },
+        "trim": {
+          "enabled": false,
+          "trimDb": 0
+        },
+        "delay": {
+          "enabled": false,
+          "delayMs": 0
+        },
+        "polarity": {
+          "enabled": false,
+          "invertPolarity": false
+        }
+      },
+      "defaultStereoParams": {
+        "name": "Pre-Out 9 &amp; 10",
+        "userName": "Pre-Out 9 &amp; 10"
+      }
+    },
+    {
+      "index": 9,
+      "type": "pre",
+      "isStereo": true,
+      "isBridged": false,
+      "isEnabled": true,
+      "presetLoaded": null,
+      "adjustablePresetParams": [],
+      "params": {},
+      "defaultParams": {
+        "name": "Pre-Out 10",
+        "userName": "Pre-Out 10",
+        "filters": {
+          "lowpass": {
+            "isEnabled": false,
+            "type": "lowpass",
+            "filterParams": {
+              "frequency": 2000,
+              "order": 2,
+              "slopeShape": "butterworth"
+            }
+          },
+          "highpass": {
+            "isEnabled": false,
+            "type": "highpass",
+            "filterParams": {
+              "frequency": 80,
+              "order": 2,
+              "slopeShape": "butterworth"
+            }
+          },
+          "generalEQ": [
+            {
+              "index": 0,
+              "isEnabled": false,
+              "type": "peaking",
+              "filterParams": {
+                "frequency": 1000,
+                "gain": 3,
+                "q": 1
+              }
+            },
+            {
+              "index": 1,
+              "isEnabled": false,
+              "type": "peaking",
+              "filterParams": {
+                "frequency": 1000,
+                "gain": 3,
+                "q": 1
+              }
+            },
+            {
+              "index": 2,
+              "isEnabled": false,
+              "type": "peaking",
+              "filterParams": {
+                "frequency": 1000,
+                "gain": 3,
+                "q": 1
+              }
+            },
+            {
+              "index": 3,
+              "isEnabled": false,
+              "type": "peaking",
+              "filterParams": {
+                "frequency": 1000,
+                "gain": 3,
+                "q": 1
+              }
+            },
+            {
+              "index": 4,
+              "isEnabled": false,
+              "type": "peaking",
+              "filterParams": {
+                "frequency": 1000,
+                "gain": 3,
+                "q": 1
+              }
+            }
+          ]
+        },
+        "trim": {
+          "enabled": false,
+          "trimDb": 0
+        },
+        "delay": {
+          "enabled": false,
+          "delayMs": 0
+        },
+        "polarity": {
+          "enabled": false,
+          "invertPolarity": false
+        }
+      },
+      "defaultStereoParams": {
+        "name": "Pre-Out 9 &amp; 10",
+        "userName": "Pre-Out 9 &amp; 10"
+      }
+    }
+  ]
+}</pre></div><div><div class="card card-bordered shadow-md bg-base-100 mb-6 p-4 max-w-4xl mx-auto"><h2 class="text-lg font-semibold mb-2">DSP Register addresses</h2><pre id="dsp-registers-pre" class="overflow-auto text-xs max-h-[400px] bg-base-200 p-3 rounded">{
+  "output7_enabled": 1050,
+  "output7_trim_trim": 1058,
+  "output7_highpass_band0_b2": 522,
+  "output7_highpass_band0_b1": 523,
+  "output7_highpass_band0_b0": 524,
+  "output7_highpass_band0_a2": 525,
+  "output7_highpass_band0_a1": 526,
+  "output7_highpass_band1_b2": 527,
+  "output7_highpass_band1_b1": 528,
+  "output7_highpass_band1_b0": 529,
+  "output7_highpass_band1_a2": 530,
+  "output7_highpass_band1_a1": 531,
+  "output7_lowpass_band0_b2": 602,
+  "output7_lowpass_band0_b1": 603,
+  "output7_lowpass_band0_b0": 604,
+  "output7_lowpass_band0_a2": 605,
+  "output7_lowpass_band0_a1": 606,
+  "output7_lowpass_band1_b2": 607,
+  "output7_lowpass_band1_b1": 608,
+  "output7_lowpass_band1_b0": 609,
+  "output7_lowpass_band1_a2": 610,
+  "output7_lowpass_band1_a1": 611,
+  "output7_eq_band0_b2": 682,
+  "output7_eq_band0_b1": 683,
+  "output7_eq_band0_b0": 684,
+  "output7_eq_band0_a2": 685,
+  "output7_eq_band0_a1": 686,
+  "output7_eq_band1_b2": 687,
+  "output7_eq_band1_b1": 688,
+  "output7_eq_band1_b0": 689,
+  "output7_eq_band1_a2": 690,
+  "output7_eq_band1_a1": 691,
+  "output7_eq_band2_b2": 692,
+  "output7_eq_band2_b1": 693,
+  "output7_eq_band2_b0": 694,
+  "output7_eq_band2_a2": 695,
+  "output7_eq_band2_a1": 696,
+  "output7_eq_band3_b2": 697,
+  "output7_eq_band3_b1": 698,
+  "output7_eq_band3_b0": 699,
+  "output7_eq_band3_a2": 700,
+  "output7_eq_band3_a1": 701,
+  "output7_eq_band4_b2": 702,
+  "output7_eq_band4_b1": 703,
+  "output7_eq_band4_b0": 704,
+  "output7_eq_band4_a2": 705,
+  "output7_eq_band4_a1": 706,
+  "output7_delay_delay": 882,
+  "output6_enabled": 1051,
+  "output6_trim_trim": 1059,
+  "output6_highpass_band0_b2": 532,
+  "output6_highpass_band0_b1": 533,
+  "output6_highpass_band0_b0": 534,
+  "output6_highpass_band0_a2": 535,
+  "output6_highpass_band0_a1": 536,
+  "output6_highpass_band1_b2": 537,
+  "output6_highpass_band1_b1": 538,
+  "output6_highpass_band1_b0": 539,
+  "output6_highpass_band1_a2": 540,
+  "output6_highpass_band1_a1": 541,
+  "output6_lowpass_band0_b2": 612,
+  "output6_lowpass_band0_b1": 613,
+  "output6_lowpass_band0_b0": 614,
+  "output6_lowpass_band0_a2": 615,
+  "output6_lowpass_band0_a1": 616,
+  "output6_lowpass_band1_b2": 617,
+  "output6_lowpass_band1_b1": 618,
+  "output6_lowpass_band1_b0": 619,
+  "output6_lowpass_band1_a2": 620,
+  "output6_lowpass_band1_a1": 621,
+  "output6_eq_band0_b2": 707,
+  "output6_eq_band0_b1": 708,
+  "output6_eq_band0_b0": 709,
+  "output6_eq_band0_a2": 710,
+  "output6_eq_band0_a1": 711,
+  "output6_eq_band1_b2": 712,
+  "output6_eq_band1_b1": 713,
+  "output6_eq_band1_b0": 714,
+  "output6_eq_band1_a2": 715,
+  "output6_eq_band1_a1": 716,
+  "output6_eq_band2_b2": 717,
+  "output6_eq_band2_b1": 718,
+  "output6_eq_band2_b0": 719,
+  "output6_eq_band2_a2": 720,
+  "output6_eq_band2_a1": 721,
+  "output6_eq_band3_b2": 722,
+  "output6_eq_band3_b1": 723,
+  "output6_eq_band3_b0": 724,
+  "output6_eq_band3_a2": 725,
+  "output6_eq_band3_a1": 726,
+  "output6_eq_band4_b2": 727,
+  "output6_eq_band4_b1": 728,
+  "output6_eq_band4_b0": 729,
+  "output6_eq_band4_a2": 730,
+  "output6_eq_band4_a1": 731,
+  "output6_delay_delay": 883,
+  "output5_enabled": 1052,
+  "output5_trim_trim": 1060,
+  "output5_highpass_band0_b2": 542,
+  "output5_highpass_band0_b1": 543,
+  "output5_highpass_band0_b0": 544,
+  "output5_highpass_band0_a2": 545,
+  "output5_highpass_band0_a1": 546,
+  "output5_highpass_band1_b2": 547,
+  "output5_highpass_band1_b1": 548,
+  "output5_highpass_band1_b0": 549,
+  "output5_highpass_band1_a2": 550,
+  "output5_highpass_band1_a1": 551,
+  "output5_lowpass_band0_b2": 622,
+  "output5_lowpass_band0_b1": 623,
+  "output5_lowpass_band0_b0": 624,
+  "output5_lowpass_band0_a2": 625,
+  "output5_lowpass_band0_a1": 626,
+  "output5_lowpass_band1_b2": 627,
+  "output5_lowpass_band1_b1": 628,
+  "output5_lowpass_band1_b0": 629,
+  "output5_lowpass_band1_a2": 630,
+  "output5_lowpass_band1_a1": 631,
+  "output5_eq_band0_b2": 732,
+  "output5_eq_band0_b1": 733,
+  "output5_eq_band0_b0": 734,
+  "output5_eq_band0_a2": 735,
+  "output5_eq_band0_a1": 736,
+  "output5_eq_band1_b2": 737,
+  "output5_eq_band1_b1": 738,
+  "output5_eq_band1_b0": 739,
+  "output5_eq_band1_a2": 740,
+  "output5_eq_band1_a1": 741,
+  "output5_eq_band2_b2": 742,
+  "output5_eq_band2_b1": 743,
+  "output5_eq_band2_b0": 744,
+  "output5_eq_band2_a2": 745,
+  "output5_eq_band2_a1": 746,
+  "output5_eq_band3_b2": 747,
+  "output5_eq_band3_b1": 748,
+  "output5_eq_band3_b0": 749,
+  "output5_eq_band3_a2": 750,
+  "output5_eq_band3_a1": 751,
+  "output5_eq_band4_b2": 752,
+  "output5_eq_band4_b1": 753,
+  "output5_eq_band4_b0": 754,
+  "output5_eq_band4_a2": 755,
+  "output5_eq_band4_a1": 756,
+  "output5_delay_delay": 884,
+  "output4_enabled": 1053,
+  "output4_trim_trim": 1061,
+  "output4_highpass_band0_b2": 552,
+  "output4_highpass_band0_b1": 553,
+  "output4_highpass_band0_b0": 554,
+  "output4_highpass_band0_a2": 555,
+  "output4_highpass_band0_a1": 556,
+  "output4_highpass_band1_b2": 557,
+  "output4_highpass_band1_b1": 558,
+  "output4_highpass_band1_b0": 559,
+  "output4_highpass_band1_a2": 560,
+  "output4_highpass_band1_a1": 561,
+  "output4_lowpass_band0_b2": 632,
+  "output4_lowpass_band0_b1": 633,
+  "output4_lowpass_band0_b0": 634,
+  "output4_lowpass_band0_a2": 635,
+  "output4_lowpass_band0_a1": 636,
+  "output4_lowpass_band1_b2": 637,
+  "output4_lowpass_band1_b1": 638,
+  "output4_lowpass_band1_b0": 639,
+  "output4_lowpass_band1_a2": 640,
+  "output4_lowpass_band1_a1": 641,
+  "output4_eq_band0_b2": 757,
+  "output4_eq_band0_b1": 758,
+  "output4_eq_band0_b0": 759,
+  "output4_eq_band0_a2": 760,
+  "output4_eq_band0_a1": 761,
+  "output4_eq_band1_b2": 762,
+  "output4_eq_band1_b1": 763,
+  "output4_eq_band1_b0": 764,
+  "output4_eq_band1_a2": 765,
+  "output4_eq_band1_a1": 766,
+  "output4_eq_band2_b2": 767,
+  "output4_eq_band2_b1": 768,
+  "output4_eq_band2_b0": 769,
+  "output4_eq_band2_a2": 770,
+  "output4_eq_band2_a1": 771,
+  "output4_eq_band3_b2": 772,
+  "output4_eq_band3_b1": 773,
+  "output4_eq_band3_b0": 774,
+  "output4_eq_band3_a2": 775,
+  "output4_eq_band3_a1": 776,
+  "output4_eq_band4_b2": 777,
+  "output4_eq_band4_b1": 778,
+  "output4_eq_band4_b0": 779,
+  "output4_eq_band4_a2": 780,
+  "output4_eq_band4_a1": 781,
+  "output4_delay_delay": 885,
+  "output3_enabled": 1054,
+  "output3_trim_trim": 1062,
+  "output3_highpass_band0_b2": 562,
+  "output3_highpass_band0_b1": 563,
+  "output3_highpass_band0_b0": 564,
+  "output3_highpass_band0_a2": 565,
+  "output3_highpass_band0_a1": 566,
+  "output3_highpass_band1_b2": 567,
+  "output3_highpass_band1_b1": 568,
+  "output3_highpass_band1_b0": 569,
+  "output3_highpass_band1_a2": 570,
+  "output3_highpass_band1_a1": 571,
+  "output3_lowpass_band0_b2": 642,
+  "output3_lowpass_band0_b1": 643,
+  "output3_lowpass_band0_b0": 644,
+  "output3_lowpass_band0_a2": 645,
+  "output3_lowpass_band0_a1": 646,
+  "output3_lowpass_band1_b2": 647,
+  "output3_lowpass_band1_b1": 648,
+  "output3_lowpass_band1_b0": 649,
+  "output3_lowpass_band1_a2": 650,
+  "output3_lowpass_band1_a1": 651,
+  "output3_eq_band0_b2": 782,
+  "output3_eq_band0_b1": 783,
+  "output3_eq_band0_b0": 784,
+  "output3_eq_band0_a2": 785,
+  "output3_eq_band0_a1": 786,
+  "output3_eq_band1_b2": 787,
+  "output3_eq_band1_b1": 788,
+  "output3_eq_band1_b0": 789,
+  "output3_eq_band1_a2": 790,
+  "output3_eq_band1_a1": 791,
+  "output3_eq_band2_b2": 792,
+  "output3_eq_band2_b1": 793,
+  "output3_eq_band2_b0": 794,
+  "output3_eq_band2_a2": 795,
+  "output3_eq_band2_a1": 796,
+  "output3_eq_band3_b2": 797,
+  "output3_eq_band3_b1": 798,
+  "output3_eq_band3_b0": 799,
+  "output3_eq_band3_a2": 800,
+  "output3_eq_band3_a1": 801,
+  "output3_eq_band4_b2": 802,
+  "output3_eq_band4_b1": 803,
+  "output3_eq_band4_b0": 804,
+  "output3_eq_band4_a2": 805,
+  "output3_eq_band4_a1": 806,
+  "output3_delay_delay": 886,
+  "output2_enabled": 1055,
+  "output2_trim_trim": 1063,
+  "output2_highpass_band0_b2": 572,
+  "output2_highpass_band0_b1": 573,
+  "output2_highpass_band0_b0": 574,
+  "output2_highpass_band0_a2": 575,
+  "output2_highpass_band0_a1": 576,
+  "output2_highpass_band1_b2": 577,
+  "output2_highpass_band1_b1": 578,
+  "output2_highpass_band1_b0": 579,
+  "output2_highpass_band1_a2": 580,
+  "output2_highpass_band1_a1": 581,
+  "output2_lowpass_band0_b2": 652,
+  "output2_lowpass_band0_b1": 653,
+  "output2_lowpass_band0_b0": 654,
+  "output2_lowpass_band0_a2": 655,
+  "output2_lowpass_band0_a1": 656,
+  "output2_lowpass_band1_b2": 657,
+  "output2_lowpass_band1_b1": 658,
+  "output2_lowpass_band1_b0": 659,
+  "output2_lowpass_band1_a2": 660,
+  "output2_lowpass_band1_a1": 661,
+  "output2_eq_band0_b2": 807,
+  "output2_eq_band0_b1": 808,
+  "output2_eq_band0_b0": 809,
+  "output2_eq_band0_a2": 810,
+  "output2_eq_band0_a1": 811,
+  "output2_eq_band1_b2": 812,
+  "output2_eq_band1_b1": 813,
+  "output2_eq_band1_b0": 814,
+  "output2_eq_band1_a2": 815,
+  "output2_eq_band1_a1": 816,
+  "output2_eq_band2_b2": 817,
+  "output2_eq_band2_b1": 818,
+  "output2_eq_band2_b0": 819,
+  "output2_eq_band2_a2": 820,
+  "output2_eq_band2_a1": 821,
+  "output2_eq_band3_b2": 822,
+  "output2_eq_band3_b1": 823,
+  "output2_eq_band3_b0": 824,
+  "output2_eq_band3_a2": 825,
+  "output2_eq_band3_a1": 826,
+  "output2_eq_band4_b2": 827,
+  "output2_eq_band4_b1": 828,
+  "output2_eq_band4_b0": 829,
+  "output2_eq_band4_a2": 830,
+  "output2_eq_band4_a1": 831,
+  "output2_delay_delay": 887,
+  "output1_enabled": 1056,
+  "output1_trim_trim": 1064,
+  "output1_highpass_band0_b2": 582,
+  "output1_highpass_band0_b1": 583,
+  "output1_highpass_band0_b0": 584,
+  "output1_highpass_band0_a2": 585,
+  "output1_highpass_band0_a1": 586,
+  "output1_highpass_band1_b2": 587,
+  "output1_highpass_band1_b1": 588,
+  "output1_highpass_band1_b0": 589,
+  "output1_highpass_band1_a2": 590,
+  "output1_highpass_band1_a1": 591,
+  "output1_lowpass_band0_b2": 662,
+  "output1_lowpass_band0_b1": 663,
+  "output1_lowpass_band0_b0": 664,
+  "output1_lowpass_band0_a2": 665,
+  "output1_lowpass_band0_a1": 666,
+  "output1_lowpass_band1_b2": 667,
+  "output1_lowpass_band1_b1": 668,
+  "output1_lowpass_band1_b0": 669,
+  "output1_lowpass_band1_a2": 670,
+  "output1_lowpass_band1_a1": 671,
+  "output1_eq_band0_b2": 832,
+  "output1_eq_band0_b1": 833,
+  "output1_eq_band0_b0": 834,
+  "output1_eq_band0_a2": 835,
+  "output1_eq_band0_a1": 836,
+  "output1_eq_band1_b2": 837,
+  "output1_eq_band1_b1": 838,
+  "output1_eq_band1_b0": 839,
+  "output1_eq_band1_a2": 840,
+  "output1_eq_band1_a1": 841,
+  "output1_eq_band2_b2": 842,
+  "output1_eq_band2_b1": 843,
+  "output1_eq_band2_b0": 844,
+  "output1_eq_band2_a2": 845,
+  "output1_eq_band2_a1": 846,
+  "output1_eq_band3_b2": 847,
+  "output1_eq_band3_b1": 848,
+  "output1_eq_band3_b0": 849,
+  "output1_eq_band3_a2": 850,
+  "output1_eq_band3_a1": 851,
+  "output1_eq_band4_b2": 852,
+  "output1_eq_band4_b1": 853,
+  "output1_eq_band4_b0": 854,
+  "output1_eq_band4_a2": 855,
+  "output1_eq_band4_a1": 856,
+  "output1_delay_delay": 888,
+  "input12_enabled": 994,
+  "input12_trim_trim": 1010,
+  "input13_enabled": 995,
+  "input13_trim_trim": 1011,
+  "input14_enabled": 996,
+  "input14_trim_trim": 1012,
+  "input15_enabled": 997,
+  "input15_trim_trim": 1013,
+  "input11_enabled": 998,
+  "input11_trim_trim": 1014,
+  "input10_enabled": 999,
+  "input10_trim_trim": 1015,
+  "input9_enabled": 1000,
+  "input9_trim_trim": 1016,
+  "input8_enabled": 1001,
+  "input8_trim_trim": 1017,
+  "input7_enabled": 1002,
+  "input7_trim_trim": 1018,
+  "input6_enabled": 1003,
+  "input6_trim_trim": 1019,
+  "input5_enabled": 1004,
+  "input5_trim_trim": 1020,
+  "input4_enabled": 1005,
+  "input4_trim_trim": 1021,
+  "input3_enabled": 1006,
+  "input3_trim_trim": 1022,
+  "zone7_enabled": 1026,
+  "zone7_volume_trim": 1034,
+  "zone7_mute": 1042,
+  "zone6_enabled": 1027,
+  "zone6_volume_trim": 1035,
+  "zone6_mute": 1043,
+  "zone5_enabled": 1028,
+  "zone5_volume_trim": 1036,
+  "zone5_mute": 1044,
+  "zone4_enabled": 1029,
+  "zone4_volume_trim": 1037,
+  "zone4_mute": 1045,
+  "zone3_enabled": 1030,
+  "zone3_volume_trim": 1038,
+  "zone3_mute": 1046,
+  "zone2_enabled": 1031,
+  "zone2_volume_trim": 1039,
+  "zone2_mute": 1047,
+  "input2_enabled": 1007,
+  "input2_trim_trim": 1023,
+  "input1_enabled": 1008,
+  "input1_trim_trim": 1024,
+  "zone1_enabled": 1032,
+  "zone1_volume_trim": 1040,
+  "zone1_mute": 1048,
+  "output0_enabled": 1057,
+  "output0_trim_trim": 1065,
+  "output0_highpass_band0_b2": 592,
+  "output0_highpass_band0_b1": 593,
+  "output0_highpass_band0_b0": 594,
+  "output0_highpass_band0_a2": 595,
+  "output0_highpass_band0_a1": 596,
+  "output0_highpass_band1_b2": 597,
+  "output0_highpass_band1_b1": 598,
+  "output0_highpass_band1_b0": 599,
+  "output0_highpass_band1_a2": 600,
+  "output0_highpass_band1_a1": 601,
+  "output0_lowpass_band0_b2": 672,
+  "output0_lowpass_band0_b1": 673,
+  "output0_lowpass_band0_b0": 674,
+  "output0_lowpass_band0_a2": 675,
+  "output0_lowpass_band0_a1": 676,
+  "output0_lowpass_band1_b2": 677,
+  "output0_lowpass_band1_b1": 678,
+  "output0_lowpass_band1_b0": 679,
+  "output0_lowpass_band1_a2": 680,
+  "output0_lowpass_band1_a1": 681,
+  "output0_eq_band0_b2": 857,
+  "output0_eq_band0_b1": 858,
+  "output0_eq_band0_b0": 859,
+  "output0_eq_band0_a2": 860,
+  "output0_eq_band0_a1": 861,
+  "output0_eq_band1_b2": 862,
+  "output0_eq_band1_b1": 863,
+  "output0_eq_band1_b0": 864,
+  "output0_eq_band1_a2": 865,
+  "output0_eq_band1_a1": 866,
+  "output0_eq_band2_b2": 867,
+  "output0_eq_band2_b1": 868,
+  "output0_eq_band2_b0": 869,
+  "output0_eq_band2_a2": 870,
+  "output0_eq_band2_a1": 871,
+  "output0_eq_band3_b2": 872,
+  "output0_eq_band3_b1": 873,
+  "output0_eq_band3_b0": 874,
+  "output0_eq_band3_a2": 875,
+  "output0_eq_band3_a1": 876,
+  "output0_eq_band4_b2": 877,
+  "output0_eq_band4_b1": 878,
+  "output0_eq_band4_b0": 879,
+  "output0_eq_band4_a2": 880,
+  "output0_eq_band4_a1": 881,
+  "output0_limiter_threshold": 911,
+  "output0_limiter_rms": 1088,
+  "output0_limiter_decay": 1089,
+  "output0_delay_delay": 889,
+  "output0_invert_invert": 1073,
+  "zone0_enabled": 1033,
+  "zone0_volume_trim": 1041,
+  "zone0_mute": 1049,
+  "input0_enabled": 1009,
+  "input0_trim_trim": 1025
+}</pre></div><div class="card card-bordered shadow-md bg-base-100 p-4 max-w-4xl mx-auto"><h2 class="text-lg font-semibold mb-2">DSP Parameters</h2><pre id="dsp-parameters-pre" class="overflow-auto text-xs max-h-[400px] bg-base-200 p-3 rounded">{
+  "inputs": [
+    {
+      "index": 0,
+      "trim": 0,
+      "mute": false
+    },
+    {
+      "index": 1,
+      "trim": 0,
+      "mute": false
+    },
+    {
+      "index": 2,
+      "trim": 0,
+      "mute": false
+    },
+    {
+      "index": 3,
+      "trim": 0,
+      "mute": false
+    },
+    {
+      "index": 4,
+      "trim": 0,
+      "mute": false
+    },
+    {
+      "index": 5,
+      "trim": 0,
+      "mute": false
+    },
+    {
+      "index": 6,
+      "trim": 0,
+      "mute": false
+    },
+    {
+      "index": 7,
+      "trim": 0,
+      "mute": false
+    },
+    {
+      "index": 8,
+      "trim": 0,
+      "mute": false
+    },
+    {
+      "index": 9,
+      "trim": 0,
+      "mute": false
+    },
+    {
+      "index": 10,
+      "trim": 0,
+      "mute": false
+    },
+    {
+      "index": 11,
+      "trim": 0,
+      "mute": false
+    },
+    {
+      "index": 12,
+      "trim": 0,
+      "mute": false
+    },
+    {
+      "index": 13,
+      "trim": 0,
+      "mute": false
+    }
+  ],
+  "zones": [
+    {
+      "index": 0,
+      "input": null,
+      "outputs": [],
+      "volume": 50,
+      "mute": false
+    },
+    {
+      "index": 1,
+      "input": null,
+      "outputs": [],
+      "volume": 50,
+      "mute": false
+    },
+    {
+      "index": 2,
+      "input": null,
+      "outputs": [],
+      "volume": 50,
+      "mute": false
+    },
+    {
+      "index": 3,
+      "input": null,
+      "outputs": [],
+      "volume": 50,
+      "mute": false
+    },
+    {
+      "index": 4,
+      "input": null,
+      "outputs": [],
+      "volume": 50,
+      "mute": false
+    },
+    {
+      "index": 5,
+      "input": null,
+      "outputs": [],
+      "volume": 50,
+      "mute": false
+    },
+    {
+      "index": 6,
+      "input": null,
+      "outputs": [],
+      "volume": 50,
+      "mute": false
+    },
+    {
+      "index": 7,
+      "input": null,
+      "outputs": [],
+      "volume": 50,
+      "mute": false
+    }
+  ],
+  "outputs": [
+    {
+      "index": 0,
+      "polarity": false,
+      "mute": false,
+      "gain": 0,
+      "delayMs": 0,
+      "eq1Freq": 1000,
+      "eq1Gain": 0,
+      "eq1Q": 1
+    },
+    {
+      "index": 1,
+      "polarity": false,
+      "mute": false,
+      "gain": 0,
+      "delayMs": 0,
+      "eq1Freq": 1000,
+      "eq1Gain": 0,
+      "eq1Q": 1
+    },
+    {
+      "index": 2,
+      "polarity": false,
+      "mute": false,
+      "gain": 0,
+      "delayMs": 0,
+      "eq1Freq": 1000,
+      "eq1Gain": 0,
+      "eq1Q": 1
+    },
+    {
+      "index": 3,
+      "polarity": false,
+      "mute": false,
+      "gain": 0,
+      "delayMs": 0,
+      "eq1Freq": 1000,
+      "eq1Gain": 0,
+      "eq1Q": 1
+    },
+    {
+      "index": 4,
+      "polarity": false,
+      "mute": false,
+      "gain": 0,
+      "delayMs": 0,
+      "eq1Freq": 1000,
+      "eq1Gain": 0,
+      "eq1Q": 1
+    },
+    {
+      "index": 5,
+      "polarity": false,
+      "mute": false,
+      "gain": 0,
+      "delayMs": 0,
+      "eq1Freq": 1000,
+      "eq1Gain": 0,
+      "eq1Q": 1
+    },
+    {
+      "index": 6,
+      "polarity": false,
+      "mute": false,
+      "gain": 0,
+      "delayMs": 0,
+      "eq1Freq": 1000,
+      "eq1Gain": 0,
+      "eq1Q": 1
+    },
+    {
+      "index": 7,
+      "polarity": false,
+      "mute": false,
+      "gain": 0,
+      "delayMs": 0,
+      "eq1Freq": 1000,
+      "eq1Gain": 0,
+      "eq1Q": 1
+    }
+  ]
+}</pre></div></div><div class="card card-bordered shadow-md bg-base-100 mb-6 p-4 max-w-4xl mx-auto space-y-4"><h2 class="text-lg font-semibold">3rd-Party Control API Examples</h2><div>The Control API offers limited access for third-party devices, allowing them to display key information and support basic interactions. The configuration endpoint (`getControlConfiguration`) provides essential details required to integrate and control the system from external devices.</div><div class="border rounded-md p-3 text-sm bg-base-200"><div><div class="font-bold">Get System Configuration</div><strong>GET</strong> <a href="https://dsp-amp-demo-backend.onrender.com/api/control/configuration" class="link text-primary break-all" target="_blank" rel="noopener noreferrer">https://dsp-amp-demo-backend.onrender.com/api/control/configuration</a></div></div><div class="border rounded-md p-3 text-sm bg-base-200"><div><div class="font-bold">Set Device Standby</div><strong>POST</strong> <code class="break-all">https://dsp-amp-demo-backend.onrender.com/api/control/device/standby</code></div><pre class="bg-base-100 p-2 mt-2 rounded text-xs overflow-x-auto">{
+  "standby": true
+}</pre></div><div class="border rounded-md p-3 text-sm bg-base-200"><div><div class="font-bold">Set Zone Volume</div><strong>POST</strong> <code class="break-all">https://dsp-amp-demo-backend.onrender.com/api/control/zones/0/volume</code></div><pre class="bg-base-100 p-2 mt-2 rounded text-xs overflow-x-auto">{
+  "volume": -20
+}</pre></div><div class="border rounded-md p-3 text-sm bg-base-200"><div><div class="font-bold">Set Zone Mute</div><strong>POST</strong> <code class="break-all">https://dsp-amp-demo-backend.onrender.com/api/control/zones/0/mute</code></div><pre class="bg-base-100 p-2 mt-2 rounded text-xs overflow-x-auto">{
+  "mute": true
+}</pre></div><div class="border rounded-md p-3 text-sm bg-base-200"><div><div class="font-bold">Set Zone Input</div><strong>POST</strong> <code class="break-all">https://dsp-amp-demo-backend.onrender.com/api/control/zones/0/input</code></div><pre class="bg-base-100 p-2 mt-2 rounded text-xs overflow-x-auto">{
+  "input": 1
+}</pre></div></div><div><div class="card card-bordered shadow-md bg-base-100 p-4 max-w-4xl mx-auto mb-6"><h2 class="text-lg font-semibold mb-2">Preset manifest</h2><span class="text-sm">Defines the list of available speaker presets, including metadata like name, model, and version.</span><pre class="overflow-auto text-xs max-h-[400px] bg-base-200 p-3 rounded">{
+  "presets": [
+    {
+      "series": "Ci R-Series",
+      "model": "Ci160RR-THX",
+      "file": "ci160rr-thx.json",
+      "presetVersion": 1,
+      "description": "6.5\" round in-ceiling speaker with THX Ultra2 certification",
+      "category": "in-ceiling",
+      "tags": [
+        "ceiling",
+        "home theater"
+      ],
+      "icon": null
+    },
+    {
+      "series": "Ci Q Series",
+      "model": "Ci200QR",
+      "file": "ci200qr-thx.json",
+      "presetVersion": 1,
+      "description": "8\" round in-ceiling speaker",
+      "category": "in-ceiling",
+      "tags": [
+        "ceiling",
+        "music"
+      ],
+      "icon": null
+    },
+    {
+      "series": "Ci Q Series",
+      "model": "Ci200QR-THX",
+      "file": "ci200qr-thx.json",
+      "presetVersion": 1,
+      "description": "8\" round in-ceiling speaker with THX Select certification",
+      "category": "in-ceiling",
+      "tags": [
+        "ceiling",
+        "home theater"
+      ],
+      "icon": null
+    },
+    {
+      "series": "Ci Subwoofers",
+      "model": "Ci250RRb-THX",
+      "file": "ci250rrb-thx.json",
+      "presetVersion": 1,
+      "description": "10\" round in-ceiling subwoofer with THX Select performance",
+      "category": "subwoofer",
+      "tags": [
+        "subwoofer",
+        "home theater"
+      ],
+      "icon": null
+    },
+    {
+      "series": "Ci Subwoofers",
+      "model": "Ci3120RLb-THX",
+      "file": "ci3120rlb-thx.json",
+      "presetVersion": 1,
+      "description": "12\" rectangular in-wall subwoofer with THX Ultra2 performance",
+      "category": "subwoofer",
+      "tags": [
+        "subwoofer",
+        "home theater"
+      ],
+      "icon": null
+    },
+    {
+      "series": "Ci R-Series",
+      "model": "Ci3160RLM-THX",
+      "file": "ci3160rlm-thx.json",
+      "presetVersion": 1,
+      "description": "Three-way rectangular in-wall speaker with THX Ultra2 certification",
+      "category": "in-wall",
+      "tags": [
+        "wall",
+        "home theater"
+      ],
+      "icon": null
+    },
+    {
+      "series": "Ci R-Series",
+      "model": "Ci5160RLM-THX",
+      "file": "ci5160rlm-thx.json",
+      "presetVersion": 1,
+      "description": "Flagship three-way in-wall speaker with THX Ultra2 certification",
+      "category": "in-wall",
+      "tags": [
+        "wall",
+        "home theater"
+      ],
+      "icon": null
+    },
+    {
+      "series": "Ci Reference",
+      "model": "Ci5160REFM-THX",
+      "file": "ci5160refm-thx.json",
+      "presetVersion": 1,
+      "description": "Flagship three-way in-wall speaker with THX Ultra2 certification",
+      "category": "in-wall",
+      "tags": [
+        "wall",
+        "home theater"
+      ],
+      "icon": null
+    },
+    {
+      "series": "Outdoor",
+      "model": "CiSL160Q",
+      "file": "cisl160q.json",
+      "presetVersion": 1,
+      "description": "Weather-resistant outdoor speaker",
+      "category": "outdoor",
+      "tags": [
+        "outdoor",
+        "music"
+      ],
+      "icon": null
+    }
+  ]
+}</pre></div><div class="card card-bordered shadow-md bg-base-100 mb-6 p-4 max-w-4xl mx-auto"><h2 class="text-lg font-semibold mb-2">Example preset</h2><span class="text-sm">Contains the detailed DSP configuration and parameters for a specific speaker preset.</span><span class="text-sm">Example: ci250rrb-thx.json</span><pre class="overflow-auto text-xs max-h-[400px] bg-base-200 p-3 rounded">{
+  "version": 1,
+  "presetParams": {
+    "filters": {
+      "lowpass": {
+        "isEnabled": true,
+        "type": "lowpass",
+        "filterParams": {
+          "frequency": 120,
+          "order": 2,
+          "slopeShape": "linkwitz-riley"
+        }
+      },
+      "generalEQ": [
+        {
+          "index": 0,
+          "isEnabled": true,
+          "type": "peaking",
+          "filterParams": {
+            "frequency": 50,
+            "gain": 4,
+            "q": 1.2
+          }
+        },
+        {
+          "index": 1,
+          "isEnabled": false,
+          "type": "peaking",
+          "filterParams": {
+            "frequency": 80,
+            "gain": -3,
+            "q": 1
+          }
+        }
+      ]
+    },
+    "delay": {
+      "enabled": false,
+      "delayMs": 0
+    },
+    "polarity": {
+      "enabled": false,
+      "invertPolarity": false
+    },
+    "limiter": {
+      "enabled": true,
+      "thresholdDb": -6
+    }
+  },
+  "adjustablePresetParams": [
+    "lowpass",
+    "delay",
+    "polarity"
+  ]
+}</pre></div></div></div></div></div>
+        </div>
+    </div>
+</body>
+
+<script src="./assets/js/app.js"></script>
+
+</html>

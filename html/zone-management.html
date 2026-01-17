@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light" class="scroll-smooth" dir="ltr">
+
+<head>
+    <meta charset="utf-8">
+    <title>KEF DSP Amplifier</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+    <meta content="KEF DSP Amplifier" name="description">
+    <!-- nouislider css -->
+    <link rel="stylesheet" href="assets/libs/nouislider/nouislider.min.css">
+    <!-- Icons CSS -->
+    <link rel="stylesheet" href="./assets/css/icons.css">
+    <!-- Tailwind CSS -->
+    <link rel="stylesheet" href="./assets/css/tailwind.css">
+    <!-- Main CSS -->
+    <link rel="stylesheet" href="./assets/css/main.css">
+</head>
+
+<body data-page="zone-management">
+    <div id="root">
+        <div class="flex flex-col bg-base-100">
+            <div class="w-full flex justify-center border-b border-base-300 bg-base-100">
+                <div class="navbar flex w-full max-w-6xl p-4 justify-between items-center">
+                    <div class="flex items-center"><svg class="w-18 text-base-content" width="125.56616"
+                            height="40.318203" viewBox="0 0 33.222715 10.667525" xmlns="http://www.w3.org/2000/svg">
+                            <g id="layer1" transform="translate(-0.4572903,4.466806)">
+                                <path fill="currentColor"
+                                    d="m 13.209966,6.198837 h 1.993899 V -4.466806 H 13.209966 Z M 28.855888,-4.465395 V 6.198837 h 1.99484 V 1.266536 h 2.642069 v -1.276114 h -2.642069 v -3.177351 h 2.829277 v -1.278466 z m -7.429026,0 V 6.198837 h 5.70512 V 4.922723 H 23.420761 V 1.282529 h 3.223917 V 0.005473 h -3.223917 v -3.192402 h 3.524954 v -1.278466 z m -3.973687,0 -2.179225,5.25356498 2.759191,5.41066702 h 2.063985 L 17.060886,0.79005098 19.4927,-4.465395 Z m -7.5649634,0 -2.3574951,5.25544598 V -4.465395 H 0.4572903 V 6.200719 H 7.5307165 V 0.84602498 L 9.8882116,6.200719 H 11.066959 V -4.465395 Z"
+                                    id="path487"></path>
+                            </g>
+                        </svg>
+                        <h1 class="pl-2 text-2xl text-base-content font-bold">DSP Amplifier</h1>
+                    </div>
+                    <div class="flex items-center"></div>
+                </div>
+            </div>
+            <div
+                class="flex tabs tabs-border justify-center bg-base-200 w-full max-w-6xl mt-0 mx-auto border-b-2 border-base-300 text-sm sm:text-base space-x-0.5 sm:space-x-4 px-0.5 sm:px-0 nav-tabs">
+                <label class="tab flex items-center justify-center gap-1"><input class="hidden" type="radio" name="my_tabs_2"><span class="hidden sm:block"><a href="dashboard.html">Dashboard</a></span></label>
+                <label class="tab flex items-center justify-center gap-1"><input class="hidden" aria-label="Input" type="radio" name="my_tabs_2"><span class="hidden sm:block"><a href="input.html">Input</a></span></label>
+                <label class="tab flex items-center justify-center gap-1"><input class="hidden" aria-label="Zone" checked="" type="radio" name="my_tabs_2"><span class="hidden sm:block"><a href="zone.html">Zone</a></span></label>
+                <label class="tab flex items-center justify-center gap-1"><input class="hidden" aria-label="Output" type="radio" name="my_tabs_2"><span class="hidden sm:block"><a href="output.html">Output</a></span></label>
+                <label class="tab flex items-center justify-center gap-1"><input class="hidden" type="radio" name="my_tabs_2"><span class="hidden sm:block"><a href="settings.html">Settings</a></span></label></div>
+            </div>
+
+            <div class="flex-grow">
+                <div class="justify-center">
+                    <div class="min-h-screen max-w-6xl mx-auto bg-base-200 p-4 space-y-4">
+                        <div
+                            class="border border-base-300 max-w-4xl mx-auto bg-base-300 p-4 rounded-xl flex flex-col gap-4">
+                            <div class="flex items-center justify-between">
+                                <div class="text-lg font-semibold">Manage Zones</div>
+                                <a href="zone.html"
+                                    class="btn btn-sm flex items-center gap-2 btn-success"><svg
+                                        xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"
+                                        fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                                        stroke-linejoin="round" class="lucide lucide-x w-4 h-4">
+                                        <path d="M18 6 6 18"></path>
+                                        <path d="m6 6 12 12"></path>
+                                    </svg>Close Manager</a>
+                            </div>
+                            <div class="mt-1">
+                                <div class="flex flex-wrap gap-4 justify-center max-w-4xl mx-auto zone-container">
+                                    <div class="w-full card bg-base-100 border border-base-300 shadow-md min-w-[320px] zone-card" data-zone="1">
+                                        <div class="card-body">
+                                            <div class="grid grid-cols-[1fr_auto] items-start gap-0">
+                                                <div class="flex flex-col gap-4 ">
+                                                    <div class="text-xs tracking-wider text-base-content/70 uppercase">Zone 1</div>
+                                                    <div class="flex items-center gap-3"><span
+                                                            class="w-10 text-sm">Name</span><input
+                                                            class="input input-bordered input-xs max-w-48" type="text"
+                                                            value="Zone 1"></div>
+                                                    <div class="flex items-center gap-3"><span
+                                                            class="w-10 text-sm">Mode</span><select
+                                                            class="select select-bordered select-xs w-24 zone-mode-select">
+                                                            <option>Stereo</option>
+                                                            <option>Mono</option>
+                                                        </select></div>
+                                                </div>
+                                                <div class="flex flex-col justify-between items-center h-full">
+                                                    <div class="flex items-center gap-2"><span
+                                                            class="text-xs font-medium">Enabled</span><input
+                                                            class="toggle toggle-success toggle-sm" type="checkbox"
+                                                            checked=""></div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="w-full card bg-base-100 border border-base-300 shadow-md min-w-[320px] zone-card" data-zone="2">
+                                        <div class="card-body">
+                                            <div class="grid grid-cols-[1fr_auto] items-start gap-0">
+                                                <div class="flex flex-col gap-4 ">
+                                                    <div class="text-xs tracking-wider text-base-content/70 uppercase">Zone 2</div>
+                                                    <div class="flex items-center gap-3"><span
+                                                            class="w-10 text-sm">Name</span><input
+                                                            class="input input-bordered input-xs max-w-48" type="text"
+                                                            value="Zone 2"></div>
+                                                    <div class="flex items-center gap-3"><span
+                                                            class="w-10 text-sm">Mode</span><select
+                                                            class="select select-bordered select-xs w-24 zone-mode-select">
+                                                            <option>Stereo</option>
+                                                            <option>Mono</option>
+                                                        </select></div>
+                                                </div>
+                                                <div class="flex flex-col justify-between items-center h-full">
+                                                    <div class="flex items-center gap-2"><span
+                                                            class="text-xs font-medium">Enabled</span><input
+                                                            class="toggle toggle-success toggle-sm" type="checkbox"
+                                                            checked=""></div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="w-full card bg-base-100 border border-base-300 shadow-md min-w-[320px] zone-card" data-zone="3">
+                                        <div class="card-body">
+                                            <div class="grid grid-cols-[1fr_auto] items-start gap-0">
+                                                <div class="flex flex-col gap-4 ">
+                                                    <div class="text-xs tracking-wider text-base-content/70 uppercase">Zone 3</div>
+                                                    <div class="flex items-center gap-3"><span
+                                                            class="w-10 text-sm">Name</span><input
+                                                            class="input input-bordered input-xs max-w-48" type="text"
+                                                            value="Zone 3"></div>
+                                                    <div class="flex items-center gap-3"><span
+                                                            class="w-10 text-sm">Mode</span><select
+                                                            class="select select-bordered select-xs w-24 zone-mode-select">
+                                                            <option>Stereo</option>
+                                                            <option>Mono</option>
+                                                        </select></div>
+                                                </div>
+                                                <div class="flex flex-col justify-between items-center h-full">
+                                                    <div class="flex items-center gap-2"><span
+                                                            class="text-xs font-medium">Enabled</span><input
+                                                            class="toggle toggle-success toggle-sm" type="checkbox"
+                                                            checked=""></div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="w-full card bg-base-100 border border-base-300 shadow-md min-w-[320px] zone-card" data-zone="4">
+                                        <div class="card-body">
+                                            <div class="grid grid-cols-[1fr_auto] items-start gap-0">
+                                                <div class="flex flex-col gap-4 ">
+                                                    <div class="text-xs tracking-wider text-base-content/70 uppercase">Zone 4</div>
+                                                    <div class="flex items-center gap-3"><span
+                                                            class="w-10 text-sm">Name</span><input
+                                                            class="input input-bordered input-xs max-w-48" type="text"
+                                                            value="Zone 4"></div>
+                                                    <div class="flex items-center gap-3"><span
+                                                            class="w-10 text-sm">Mode</span><select
+                                                            class="select select-bordered select-xs w-24 zone-mode-select">
+                                                            <option>Stereo</option>
+                                                            <option>Mono</option>
+                                                        </select></div>
+                                                </div>
+                                                <div class="flex flex-col justify-between items-center h-full">
+                                                    <div class="flex items-center gap-2"><span
+                                                            class="text-xs font-medium">Enabled</span><input
+                                                            class="toggle toggle-success toggle-sm" type="checkbox"
+                                                            checked=""></div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    </div>
+</body>
+
+<script src="./assets/js/app.js"></script>
+
+</html>
