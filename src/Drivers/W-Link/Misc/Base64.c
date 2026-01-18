@@ -2,7 +2,7 @@
 #include <stdint.h>
 #include <stddef.h>
 
-#include "base64.h"
+#include "Base64.h"
 
 static const int base64dec_tab[256] = {
 	255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,
