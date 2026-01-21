@@ -26,12 +26,6 @@
 
 int DSP_Amplifier_Get_All_LED_Status(cJSON *pcjson)
 {
-	cJSON * pSubJson_main = cJSON_CreateObject();
-	if (NULL == pSubJson_main)
-	{
-		return -1;
-	}
-	
 	cJSON * pSubJson_individual_lst = cJSON_CreateArray();
 	if (NULL == pSubJson_individual_lst)
 	{
@@ -1223,6 +1217,11 @@ int DSP_Amplifier_CGI_State(HTTPd_WebSocked_Client_Connection *connData)
 
     /* Inputs 簡化陣列 - 只顯示基本資訊 */
     cJSON* inputs_arr = cJSON_CreateArray();
+    if(inputs_arr == NULL)
+    {
+        cJSON_Delete(rsp_json);
+        return HTTPd_Send_CGI_Response(connData, 500, "txt", NULL, 0);
+    }
     for(uint8_t i = 0; i < MAX_INPUT_CHANNELS; i++)
     {
         const DSP_InputChannelStatus* ch = DSP_Amplifier_Get_Input(i);
@@ -1239,6 +1238,11 @@ int DSP_Amplifier_CGI_State(HTTPd_WebSocked_Client_Connection *connData)
 
     /* Zones 簡化陣列 */
     cJSON* zones_arr = cJSON_CreateArray();
+    if(zones_arr == NULL)
+    {
+        cJSON_Delete(rsp_json);
+        return HTTPd_Send_CGI_Response(connData, 500, "txt", NULL, 0);
+    }
     for(uint8_t i = 0; i < MAX_ZONES; i++)
     {
         const DSP_ZoneStatus* z = DSP_Amplifier_Get_Zone(i);
@@ -1255,6 +1259,11 @@ int DSP_Amplifier_CGI_State(HTTPd_WebSocked_Client_Connection *connData)
 
     /* Outputs 簡化陣列 - 只顯示基本資訊，不含 EQ */
     cJSON* outputs_arr = cJSON_CreateArray();
+    if(outputs_arr == NULL)
+    {
+        cJSON_Delete(rsp_json);
+        return HTTPd_Send_CGI_Response(connData, 500, "txt", NULL, 0);
+    }
     for(uint8_t i = 0; i < MAX_OUTPUT_CHANNELS; i++)
     {
         const DSP_OutputStatus* out = DSP_Amplifier_Get_Output(i);
@@ -1293,38 +1302,51 @@ int DSP_Amplifier_CGI_Registers(HTTPd_WebSocked_Client_Connection *connData)
     if(rsp_json == NULL) return HTTPd_Send_CGI_Response(connData, 500, "txt", NULL, 0);
 
     cJSON* regs_arr = cJSON_CreateArray();
+    if(regs_arr == NULL)
+    {
+        cJSON_Delete(rsp_json);
+        return HTTPd_Send_CGI_Response(connData, 500, "txt", NULL, 0);
+    }
 
     /* SafeLoad 暫存器 */
     cJSON* reg;
     reg = cJSON_CreateObject();
-    cJSON_AddStringToObject(reg, "name", "SafeLoad_Data0");
-    cJSON_AddNumberToObject(reg, "address", 24576);
-    cJSON_AddStringToObject(reg, "type", "data");
-    cJSON_AddItemToArray(regs_arr, reg);
+    if (reg) {
+        cJSON_AddStringToObject(reg, "name", "SafeLoad_Data0");
+        cJSON_AddNumberToObject(reg, "address", 24576);
+        cJSON_AddStringToObject(reg, "type", "data");
+        cJSON_AddItemToArray(regs_arr, reg);
+    }
 
     reg = cJSON_CreateObject();
-    cJSON_AddStringToObject(reg, "name", "SafeLoad_Address");
-    cJSON_AddNumberToObject(reg, "address", 24581);
-    cJSON_AddStringToObject(reg, "type", "control");
-    cJSON_AddItemToArray(regs_arr, reg);
+    if (reg) {
+        cJSON_AddStringToObject(reg, "name", "SafeLoad_Address");
+        cJSON_AddNumberToObject(reg, "address", 24581);
+        cJSON_AddStringToObject(reg, "type", "control");
+        cJSON_AddItemToArray(regs_arr, reg);
+    }
 
     reg = cJSON_CreateObject();
-    cJSON_AddStringToObject(reg, "name", "SafeLoad_NumLower");
-    cJSON_AddNumberToObject(reg, "address", 24582);
-    cJSON_AddStringToObject(reg, "type", "control");
-    cJSON_AddItemToArray(regs_arr, reg);
+    if (reg) {
+        cJSON_AddStringToObject(reg, "name", "SafeLoad_NumLower");
+        cJSON_AddNumberToObject(reg, "address", 24582);
+        cJSON_AddStringToObject(reg, "type", "control");
+        cJSON_AddItemToArray(regs_arr, reg);
+    }
 
     /* Zone Volume 暫存器 */
     const uint16_t zone_vol_addrs[] = {383, 380, 377, 374, 371, 368, 365, 362};
     for(int i = 0; i < 8; i++)
     {
         reg = cJSON_CreateObject();
-        char name[32];
-        snprintf(name, sizeof(name), "Zone%d_Volume", i + 1);
-        cJSON_AddStringToObject(reg, "name", name);
-        cJSON_AddNumberToObject(reg, "address", zone_vol_addrs[i]);
-        cJSON_AddStringToObject(reg, "type", "8.24");
-        cJSON_AddItemToArray(regs_arr, reg);
+        if (reg) {
+            char name[32];
+            snprintf(name, sizeof(name), "Zone%d_Volume", i + 1);
+            cJSON_AddStringToObject(reg, "name", name);
+            cJSON_AddNumberToObject(reg, "address", zone_vol_addrs[i]);
+            cJSON_AddStringToObject(reg, "type", "8.24");
+            cJSON_AddItemToArray(regs_arr, reg);
+        }
     }
 
     /* Output Delay 暫存器 */
@@ -1332,12 +1354,14 @@ int DSP_Amplifier_CGI_Registers(HTTPd_WebSocked_Client_Connection *connData)
     for(int i = 0; i < 10; i++)
     {
         reg = cJSON_CreateObject();
-        char name[32];
-        snprintf(name, sizeof(name), "Output%d_Delay", i + 1);
-        cJSON_AddStringToObject(reg, "name", name);
-        cJSON_AddNumberToObject(reg, "address", out_delay_addrs[i]);
-        cJSON_AddStringToObject(reg, "type", "integer");
-        cJSON_AddItemToArray(regs_arr, reg);
+        if (reg) {
+            char name[32];
+            snprintf(name, sizeof(name), "Output%d_Delay", i + 1);
+            cJSON_AddStringToObject(reg, "name", name);
+            cJSON_AddNumberToObject(reg, "address", out_delay_addrs[i]);
+            cJSON_AddStringToObject(reg, "type", "integer");
+            cJSON_AddItemToArray(regs_arr, reg);
+        }
     }
 
     /* Output Polarity (Invert) 暫存器 */
@@ -1345,12 +1369,14 @@ int DSP_Amplifier_CGI_Registers(HTTPd_WebSocked_Client_Connection *connData)
     for(int i = 0; i < 10; i++)
     {
         reg = cJSON_CreateObject();
-        char name[32];
-        snprintf(name, sizeof(name), "Output%d_Polarity", i + 1);
-        cJSON_AddStringToObject(reg, "name", name);
-        cJSON_AddNumberToObject(reg, "address", out_invert_addrs[i]);
-        cJSON_AddStringToObject(reg, "type", "integer");
-        cJSON_AddItemToArray(regs_arr, reg);
+        if (reg) {
+            char name[32];
+            snprintf(name, sizeof(name), "Output%d_Polarity", i + 1);
+            cJSON_AddStringToObject(reg, "name", name);
+            cJSON_AddNumberToObject(reg, "address", out_invert_addrs[i]);
+            cJSON_AddStringToObject(reg, "type", "integer");
+            cJSON_AddItemToArray(regs_arr, reg);
+        }
     }
 
     cJSON_AddNumberToObject(rsp_json, "count", cJSON_GetArraySize(regs_arr));
@@ -1379,6 +1405,11 @@ int DSP_Amplifier_CGI_Parameters(HTTPd_WebSocked_Client_Connection *connData)
 
     /* Inputs 參數 */
     cJSON* inputs_arr = cJSON_CreateArray();
+    if(inputs_arr == NULL)
+    {
+        cJSON_Delete(rsp_json);
+        return HTTPd_Send_CGI_Response(connData, 500, "txt", NULL, 0);
+    }
     for(uint8_t i = 0; i < MAX_INPUT_CHANNELS; i++)
     {
         const DSP_InputChannelStatus* ch = DSP_Amplifier_Get_Input(i);
@@ -1395,6 +1426,11 @@ int DSP_Amplifier_CGI_Parameters(HTTPd_WebSocked_Client_Connection *connData)
 
     /* Zones 參數 */
     cJSON* zones_arr = cJSON_CreateArray();
+    if(zones_arr == NULL)
+    {
+        cJSON_Delete(rsp_json);
+        return HTTPd_Send_CGI_Response(connData, 500, "txt", NULL, 0);
+    }
     for(uint8_t i = 0; i < MAX_ZONES; i++)
     {
         const DSP_ZoneStatus* z = DSP_Amplifier_Get_Zone(i);
@@ -1413,6 +1449,11 @@ int DSP_Amplifier_CGI_Parameters(HTTPd_WebSocked_Client_Connection *connData)
 
     /* Outputs 參數 */
     cJSON* outputs_arr = cJSON_CreateArray();
+    if(outputs_arr == NULL)
+    {
+        cJSON_Delete(rsp_json);
+        return HTTPd_Send_CGI_Response(connData, 500, "txt", NULL, 0);
+    }
     for(uint8_t i = 0; i < MAX_OUTPUT_CHANNELS; i++)
     {
         const DSP_OutputStatus* out = DSP_Amplifier_Get_Output(i);
