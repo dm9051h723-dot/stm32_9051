@@ -2,17 +2,11 @@
 #ifndef GPIO_PIN_STM32H723_H
 #define GPIO_PIN_STM32H723_H
 
-#include "pinmap.h"
-#include "gpio_api.h"
-#include "gpio_irq_api.h"
-#include "port_api.h"
+#include <stdbool.h>
+#include <stdint.h>
 
-typedef enum hwGPIO_Pin_Alt_t
-{
-  hwGPIO_Pin_Alt_0 = ALT0,
-  hwGPIO_Pin_Alt_1 = ALT1,
-  hwGPIO_Pin_Alt_2 = ALT2,
-}hwGPIO_Pin_Alt;
+#include "stm32h7xx.h"
+#include "stm32h7xx_hal_gpio.h"
 
 typedef enum hwGPIO_Pin_t
 {
@@ -254,7 +248,11 @@ typedef enum hwGPIO_Int_Pin_t
   hwGPIO_Int_Pin_MAX
 } hwGPIO_Int_Pin;
 
-extern PinName GPIO_Map_Soc_Pin(hwGPIO_Pin pin);
-extern PinName GPIO_Int_Map_Soc_Pin(hwGPIO_Int_Pin pin);
+extern GPIO_TypeDef * GPIO_Map_Soc_Base(hwGPIO_Pin pin);
+extern uint16_t GPIO_Map_Soc_Pin(hwGPIO_Pin pin);
+extern GPIO_TypeDef * GPIO_Int_Map_Soc_Base(hwGPIO_Int_Pin pin);
+extern uint16_t GPIO_Int_Map_Soc_Pin(hwGPIO_Int_Pin pin);
+extern uint32_t GPIO_Int_Map_Exti_Port(hwGPIO_Int_Pin pin);
+extern uint32_t GPIO_Int_Map_Exti_Line(hwGPIO_Int_Pin pin);
 
 #endif //GPIO_PIN_STM32H723_H

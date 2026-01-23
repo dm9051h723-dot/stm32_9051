@@ -1,11 +1,51 @@
 # Changelog
 
+## [2026-01-16] - 網頁壓縮支援與前端修正
+
+### 變更摘要
+1. 啟用 Heatshrink 網頁壓縮解壓縮功能
+2. 調整 Heap 大小避免 RAM 用滿導致系統無法啟動
+3. 修正 Zone 頁面 Input/Output 選擇事件未觸發 API 呼叫的問題
+
+### 修改檔案
+
+#### src/NeonRTOS/HTTPd/NeonRtFs.h
+- 啟用 `#define NEONRTFS_HEATSHRINK` 巨集
+- 原本被註解掉導致壓縮網頁無法解壓縮顯示
+
+#### platformio.ini
+- `CONFIG_RTOS_HEAP_SIZE`: 110KB → 90KB
+- `CONFIG_LWIP_HEAP_SIZE`: 105KB → 85KB
+- 釋放約 40KB 空間給 stack，避免 RAM 用到 99.5% 導致系統無法運作
+
+#### html/assets/js/app.js
+- `bindZoneEvents()` 函式新增 Input 選擇和 Output 勾選框的事件綁定
+- 修正問題：Zone 頁面操作 Input/Output 選擇時，之前不會發送 API 請求，導致 `inputSels=0x0000, outputSels=0x0000`
+- 新增 `sendZoneSettings()` helper 函式，計算 inputSels 和 outputSels bitmask 並呼叫 `DSP_API.setZone()`
+
+### 問題修正
+
+| 問題 | 原因 | 修正 |
+|------|------|------|
+| 壓縮網頁無法顯示 | `NEONRTFS_HEATSHRINK` 巨集被註解 | 啟用巨集 |
+| DEBUG PORT 無輸出、網路不通 | RAM 使用 99.5%，stack 空間不足 | 減少 Heap 大小 |
+| Zone inputSels/outputSels 都是 0 | 前端未綁定 Input/Output 事件 | 新增事件綁定 |
+| Zone set failed, result=1 | DSP Library 拒絕無效設定 | 修正前端傳送正確參數 |
+
+### 編譯結果
+```
+RAM:   [=========]  87.0% (used 285132 bytes from 327680 bytes)
+Flash: [====     ]  42.8% (used 449696 bytes from 1048576 bytes)
+```
+
+---
+
 ## [2026-01-09] - 記憶體配置優化
 
 ### 變更摘要
-依照客戶需求重新配置 STM32H723 記憶體，將 DSP 資料放置於 DTCMRAM。
+依照需求重新配置 STM32H723 記憶體，將 DSP 資料放置於 DTCMRAM。
 
-### 客戶需求
+### 需求
 ```
 MEMORY {
   ITCMRAM (xrw) : ORIGIN = 0x00000000, LENGTH = 64K
@@ -61,6 +101,3 @@ DSP 資料初始化程式：
 RAM:   [==========]  99.5% (used 326632 bytes from 327680 bytes)
 Flash: [===       ]  32.9% (used 302196 bytes from 917504 bytes)
 ```
-
-### 放棄的方案
-開發過程中曾嘗試建立自訂 startup 檔案，但因與 CMSIS 框架的 startup 檔案衝突產生多重定義錯誤，改用 C constructor 屬性實現初始化功能，自訂 startup 相關檔案已全部移除。

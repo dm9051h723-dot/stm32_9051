@@ -725,9 +725,16 @@ void Process_Websocket_Incomming_Message(struct HTTPd_WebSocked_Client_Connectio
 
 void Init_Thread(void* p)
 {
+    static uint8_t last_link_state = 0xFF;
+    static uint8_t last_dhcp_state = 0xFF;
+    static uint32_t status_print_counter = 0;
+
+    UART_Printf("[NET] Initializing TCP/IP stack...\n");
     NeonTCPIP_init(NULL, NULL, NULL, NULL);
+    UART_Printf("[NET] TCP/IP stack initialized\n");
 
     HTTPd_Init();
+    UART_Printf("[NET] HTTP server initialized\n");
 
     HTTPd_Register_CGI_URL_Callback("/Network", Network_CGI_Root, NULL);
     HTTPd_Register_CGI_URL_Callback("/Network/IP_Addr", Network_CGI_IpAddr, NULL);
@@ -740,12 +747,56 @@ void Init_Thread(void* p)
     GPIO_Pin_Init(LED_B, hwGPIO_Direction_Output, hwGPIO_Pull_Mode_Up);
     GPIO_Pin_Init(LED_G, hwGPIO_Direction_Output, hwGPIO_Pull_Mode_Up);
 
+    UART_Printf("[NET] Waiting for network link...\n");
+
     while (1)
     {
-        if(NeonTCPIP_IF_isLinkUp())
+        uint8_t link_up = NeonTCPIP_IF_isLinkUp();
+
+        /* 偵測 Link 狀態變化 */
+        if (link_up != last_link_state)
+        {
+            last_link_state = link_up;
+            if (link_up)
+            {
+                UART_Printf("[NET] Link UP - Starting DHCP...\n");
+            }
+            else
+            {
+                UART_Printf("[NET] Link DOWN - Waiting for cable...\n");
+            }
+        }
+
+        if(link_up)
         {
 #if LWIP_DHCP
-            if(NeonTCPIP_Get_DHCP_State()==DHCP_ADDRESS_ASSIGNED)
+            uint8_t dhcp_state = NeonTCPIP_Get_DHCP_State();
+
+            /* 偵測 DHCP 狀態變化 */
+            if (dhcp_state != last_dhcp_state)
+            {
+                last_dhcp_state = dhcp_state;
+                switch (dhcp_state)
+                {
+                    case DHCP_START:
+                        UART_Printf("[NET] DHCP: Starting...\n");
+                        break;
+                    case DHCP_WAIT_ADDRESS:
+                        UART_Printf("[NET] DHCP: Waiting for address...\n");
+                        break;
+                    case DHCP_ADDRESS_ASSIGNED:
+                        /* IP 已在 NeonTCPIP.c 中印出 */
+                        break;
+                    case DHCP_TIMEOUT:
+                        UART_Printf("[NET] DHCP: Timeout!\n");
+                        break;
+                    case DHCP_LINK_DOWN:
+                        UART_Printf("[NET] DHCP: Link down\n");
+                        break;
+                }
+            }
+
+            if(dhcp_state==DHCP_ADDRESS_ASSIGNED)
             {
                 GPIO_Pin_Write(LED_B, 1);
                 NeonRTOS_Sleep(500);
@@ -775,11 +826,25 @@ void Init_Thread(void* p)
             NeonRTOS_Sleep(200);
 
             GPIO_Pin_Write(LED_R, 0);
-            NeonRTOS_Sleep(200);  
+            NeonRTOS_Sleep(200);
         }
 
-        size_t freeHeapSize = NeonRTOS_GetFreeHeapSize();
-        UART_Printf("Remain Heap Size %d bytes\n", freeHeapSize);
+        /* 每 10 秒印出一次狀態 (約 25 個循環) */
+        status_print_counter++;
+        if (status_print_counter >= 25)
+        {
+            status_print_counter = 0;
+            if (!link_up)
+            {
+                UART_Printf("[NET] Status: Link DOWN, waiting for cable...\n");
+            }
+#if LWIP_DHCP
+            else if (NeonTCPIP_Get_DHCP_State() != DHCP_ADDRESS_ASSIGNED)
+            {
+                UART_Printf("[NET] Status: Link UP, DHCP pending (state=%d)...\n", NeonTCPIP_Get_DHCP_State());
+            }
+#endif
+        }
     }
 }
 

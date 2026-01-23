@@ -1302,17 +1302,15 @@ void HTTP_Server_Handle_Client(int8_t clientIndex)
 
                                 if(socket_errno == EAGAIN || socket_errno == EWOULDBLOCK)
                                 {
-                                        // UART_Printf("[%d] socket errno: 0 EAGAIN --> Skip!\n", clientIndex);
+                                        UART_Printf("[%d] socket errno: 0 EAGAIN --> Skip!\n", clientIndex);
                                         client_skip = true;
-                                        NeonRTOS_Sleep(10);  /* 等待 10ms 後重試，避免 busy loop */
                                         break;
                                 }
                                 
                                 if(socket_errno==0)
                                 {
-                                        // UART_Printf("[%d] socket errno: 0 sockfd %d --> Skip!\n", clientIndex, current_http_socketID);
+                                        UART_Printf("[%d] socket errno: 0 sockfd %d --> Skip!\n", clientIndex, current_http_socketID);
                                         client_skip = true;
-                                        NeonRTOS_Sleep(10);  /* 等待 10ms 後重試，避免 busy loop */
                                         break;
                                 }
 
@@ -1334,14 +1332,6 @@ void HTTP_Server_Handle_Client(int8_t clientIndex)
 
                 if(client_skip)
                 {
-                        /* 檢查是否已經超時 */
-                        if (HTTPd_WebSocketd_Client_List[clientIndex]->connection_timeout_flag)
-                        {
-                                mem_Free(http_cmd_buf);
-                                UART_Printf("[%d] skip but timeout sockfd %d!\n", clientIndex, current_http_socketID);
-                                break;  /* 超時則跳出 while(true) 迴圈 */
-                        }
-
                         mem_Free(http_cmd_buf);
 
                         continue;
@@ -1349,10 +1339,10 @@ void HTTP_Server_Handle_Client(int8_t clientIndex)
                 if(client_close)
                 {
                         mem_Free(http_cmd_buf);
-
+                        
                         UART_Printf("[%d] client_close sockfd %d!\n", clientIndex, current_http_socketID);
 
-                        break;  /* 跳出 while(true) 迴圈，進入 cleanup 區段 */
+                        continue;
                 }
                 
                 if (data_ptr != NULL && recv_len>0)
@@ -1371,15 +1361,19 @@ void HTTP_Server_Handle_Client(int8_t clientIndex)
                                 }
                                 else
                                 {
-                                        HTTPd_WebSocketd_Client_List[clientIndex]->data_buff = mem_Malloc(sizeof(uint8_t)*HTTPd_WebSocketd_Client_List[clientIndex]->data_len);
-                                        
+                                        /* +1 給 null terminator */
+                                        HTTPd_WebSocketd_Client_List[clientIndex]->data_buff = mem_Malloc(sizeof(uint8_t)*(HTTPd_WebSocketd_Client_List[clientIndex]->data_len + 1));
+
                                         if(HTTPd_WebSocketd_Client_List[clientIndex]->data_buff==NULL)
                                         {
                                                 mem_Free(http_cmd_buf);
-                                                
+
                                                 UART_Printf("[%d] err request data too large\n", clientIndex);
                                                 continue;
                                         }
+
+                                        /* 初始化為 0 確保字串正確終止 */
+                                        memset(HTTPd_WebSocketd_Client_List[clientIndex]->data_buff, 0, HTTPd_WebSocketd_Client_List[clientIndex]->data_len + 1);
 
                                         uint16_t cgi_recv_len = 0;
                                         bool cgi_client_close = false;
@@ -1410,17 +1404,15 @@ void HTTP_Server_Handle_Client(int8_t clientIndex)
 
                                                         if(socket_errno == EAGAIN || socket_errno == EWOULDBLOCK)
                                                         {
-                                                                // UART_Printf("[%d] cgi socket errno: 0 EAGAIN --> Skip!\n", clientIndex);
+                                                                UART_Printf("[%d] cgi socket errno: 0 EAGAIN --> Skip!\n", clientIndex);
                                                                 cgi_client_skip = true;
-                                                                NeonRTOS_Sleep(10);  /* 等待 10ms 後重試，避免 busy loop */
                                                                 break;
                                                         }
-
+                                                        
                                                         if(socket_errno==0)
                                                         {
-                                                                // UART_Printf("[%d] cgi socket errno: 0 sockfd %d --> Skip!\n", clientIndex, current_http_socketID);
+                                                                UART_Printf("[%d] cgi socket errno: 0 sockfd %d --> Skip!\n", clientIndex, current_http_socketID);
                                                                 cgi_client_skip = true;
-                                                                NeonRTOS_Sleep(10);  /* 等待 10ms 後重試，避免 busy loop */
                                                                 break;
                                                         }
 
@@ -1531,34 +1523,27 @@ void HTTP_Server_Handle_Client(int8_t clientIndex)
                 mem_Free(http_cmd_buf);
         }
         
-        UART_Printf("[%d] cleanup-1\n", clientIndex);
-
+        UART_Printf("[%d] Client socketID %d close\n", clientIndex, current_http_socketID);
+                
         if (HTTPd_WebSocketd_Client_List[clientIndex]->connection_timeout_timer != NULL)
         {
-                UART_Printf("[%d] cleanup-2a\n", clientIndex);
                 NeonRTOS_TimerStop(&HTTPd_WebSocketd_Client_List[clientIndex]->connection_timeout_timer);
-                UART_Printf("[%d] cleanup-2b\n", clientIndex);
                 NeonRTOS_TimerDelete(&HTTPd_WebSocketd_Client_List[clientIndex]->connection_timeout_timer);
-                UART_Printf("[%d] cleanup-2c\n", clientIndex);
                 HTTPd_WebSocketd_Client_List[clientIndex]->connection_timeout_timer = NULL;
         }
-
-        UART_Printf("[%d] cleanup-3\n", clientIndex);
-
+                
         if(HTTPd_WebSocketd_Client_List[clientIndex]->data_buff != NULL)
         {
                 mem_Free(HTTPd_WebSocketd_Client_List[clientIndex]->data_buff);
+
                 HTTPd_WebSocketd_Client_List[clientIndex]->isLargeData = false;
                 HTTPd_WebSocketd_Client_List[clientIndex]->data_buff = NULL;
         }
-
-        UART_Printf("[%d] cleanup-4\n", clientIndex);
+                
         mem_Free(HTTPd_WebSocketd_Client_List[clientIndex]);
         HTTPd_WebSocketd_Client_List[clientIndex] = NULL;
-
-        UART_Printf("[%d] cleanup-5\n", clientIndex);
+        
         close(current_http_socketID);
-        UART_Printf("[%d] cleanup-done\n", clientIndex);
 }
 
 void HTTP_Server_Main_Thread(void *pvParameters)
@@ -1651,10 +1636,8 @@ void HTTP_Server_Main_Thread(void *pvParameters)
         }
         
         while(true){
-
+                
                 handle_HTTP_client = false;
-
-                UART_Printf("[Server] waiting for accept...\n");
 
                 do{
                         socket_errno = 0;

@@ -10,12 +10,10 @@ extern "C" {
 
 #define NEONRTFS_DEBUG  0
 
-//#define NEONRTFS_HEATSHRINK
+// Enable Heatshrink decompression support for compressed NeonRTFS images
+#define NEONRTFS_HEATSHRINK
 
 #define FLASH_SECTOR_SIZE 512
-
-// to be able to use Heatshrink-compressed NeonRtFsfs images.
-//#define NEONRTFS_HEATSHRINK
 
 typedef enum {
 	NEONRTFS_INIT_RESULT_OK,

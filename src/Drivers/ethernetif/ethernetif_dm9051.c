@@ -3,31 +3,20 @@
 #include <stdbool.h>
 #include <string.h>
 
-#include "stm32h723xx.h"
-#include "stm32h7xx_hal.h"
-#include "stm32h7xx_hal_rcc_ex.h"
-#include "stm32h7xx_ll_bus.h"
-#include "stm32h7xx_ll_exti.h"
-#include "stm32h7xx_ll_dma.h"
-#include "stm32h7xx_ll_dmamux.h" 
-#include "stm32h7xx_ll_spi.h"
-#include "stm32h7xx_ll_system.h"
-
 #include "lwip/timeouts.h"
 #include "lwip/etharp.h"
 #include "lwip/netif.h"
 #include "lwip/igmp.h"
 
+#include "GPIO/GPIO.h"
 #include "UART/UART.h"
+#include "SPI/SPI_Master.h"
 
 #include "ethernetif.h"
 
 #include "NeonRTOS.h"
 
 #define DM9051_ID 0x90510A46
-
-#define DM9061_SPI_INDEX hwSpi_Master_Index_4
-#define DM9061_SPI_CLOCK 25000000
 
 #define DM9051_NCR             	(0x00)
 #define DM9051_NSR             	(0x01)
@@ -227,14 +216,6 @@
 
 #define DM9051_ID           (0x90510A46)    /* DM9051A ID */
 
-#define SPIx                 SPI5
-#define DMAx_TX_STREAM       DMA1, LL_DMA_STREAM_1   /* 你可選用任意空閒 stream */
-#define DMAx_RX_STREAM       DMA1, LL_DMA_STREAM_2
-#define DMAMUX_TX_CH         DMAMUX1_Channel1
-#define DMAMUX_RX_CH         DMAMUX1_Channel2
-#define DMAMUX_REQ_SPIx_TX   LL_DMAMUX_REQ_SPI5_TX
-#define DMAMUX_REQ_SPIx_RX   LL_DMAMUX_REQ_SPI5_RX
-
 #ifdef __cplusplus
 extern "C" {
 #endif
@@ -258,18 +239,16 @@ extern "C" {
 //#define DM9051_DUMP_RAW
 
 #ifdef ETH_INPUT_USE_IT
-#define DM9051_IRQn EXTI9_5_IRQn
-#define DM9051_IRQ_Pin GPIO_PIN_6
-#define DM9051_IRQ_Port GPIOE
+#define DM9051_IRQ_Pin hwGPIO_Int_Pin_C4
 #endif //ETH_INPUT_USE_IT
-          
-#define DM9051_RST_Pin GPIO_PIN_1
-#define DM9051_CS_Pin  GPIO_PIN_3
-#define DM9051_RST_Port GPIOG
-#define DM9051_CS_Port  GPIOE
 
-#define DM9051_CS_LOW()     HAL_GPIO_WritePin(DM9051_CS_Port, DM9051_CS_Pin, RESET)
-#define DM9051_CS_HIGH()    HAL_GPIO_WritePin(DM9051_CS_Port, DM9051_CS_Pin, SET)
+#define DM9051_RST_Pin hwGPIO_Pin_A9
+#define DM9051_CS_Pin  hwGPIO_Pin_A4
+
+#define DM9051_SPI_INDEX hwSPI_Index_4
+
+#define DM9051_CS_LOW()     GPIO_Pin_Write(DM9051_CS_Pin, 0)
+#define DM9051_CS_HIGH()    GPIO_Pin_Write(DM9051_CS_Pin, 1)
 
 #ifdef ETH_INPUT_USE_IT
 #define DM9051_TASK_STACK_SIZE 2048
@@ -279,12 +258,15 @@ static NeonRTOS_SyncObj_t dm9051_sync;
 #endif //ETH_INPUT_USE_IT
 
 struct netif* pNetif = NULL;
-static SPI_HandleTypeDef hspi_dm9051;
 
-static DMA_HandleTypeDef hdma_spi5_tx;
-static DMA_HandleTypeDef hdma_spi5_rx;
-static NeonRTOS_SyncObj_t hdma_spi5_tx_sync;
-static NeonRTOS_SyncObj_t hdma_spi5_rx_sync;
+#ifdef ETH_INPUT_USE_IT
+void DM9051_IRQHandler(hwGPIO_Int_Pin pin, hwGPIO_Interrupt_Action action)
+{
+    GPIO_Interrupt_Disable(DM9051_IRQ_Pin);
+
+    NeonRTOS_SyncObjSignalFromISR(&dm9051_sync);
+}
+#endif //ETH_INPUT_USE_IT
 
 void DM9051_HAL_Init()
 {
@@ -315,179 +297,41 @@ void DM9051_HAL_Init()
     }
 #endif //ETH_INPUT_USE_IT
 
-    __HAL_RCC_GPIOE_CLK_ENABLE();
-    __HAL_RCC_GPIOF_CLK_ENABLE();
-    __HAL_RCC_GPIOG_CLK_ENABLE();
-    __HAL_RCC_SYSCFG_CLK_ENABLE();
-
 #ifdef ETH_INPUT_USE_IT
-    GPIO_InitTypeDef g_irq = {0};
-    g_irq.Pin       = DM9051_IRQ_Pin;   // E6
-    g_irq.Mode      = GPIO_MODE_INPUT;
-    g_irq.Speed     = GPIO_SPEED_FREQ_VERY_HIGH;
-    HAL_GPIO_Init(DM9051_IRQ_Port, &g_irq);
-    
-    LL_SYSCFG_SetEXTISource(LL_SYSCFG_EXTI_PORTE, LL_SYSCFG_EXTI_LINE6); // 正確對應 PortE：是 LL_SYSCFG_EXTI_PORTx
-    LL_EXTI_EnableIT_0_31(DM9051_IRQ_Pin);
-    LL_EXTI_EnableRisingTrig_0_31(DM9051_IRQ_Pin);
-
-    HAL_NVIC_SetPriority(DM9051_IRQn, 5, 0);
-    HAL_NVIC_EnableIRQ(DM9051_IRQn);
+    GPIO_Interrupt_Init(DM9051_IRQ_Pin, hwGPIO_Interrupt_Mode_Rising_Edge);
+    GPIO_Register_Interrupt_Handler(DM9051_IRQ_Pin, DM9051_IRQHandler);
 #endif //ETH_INPUT_USE_IT
 
-    GPIO_InitTypeDef g_rst = {0};
-    g_rst.Pin       = DM9051_RST_Pin;   // G1
-    g_rst.Mode      = GPIO_MODE_OUTPUT_PP;
-    g_rst.Pull      = GPIO_PULLUP;            /* 依硬體決定 PullUp/Down */
-    g_rst.Speed     = GPIO_SPEED_FREQ_VERY_HIGH;
-    HAL_GPIO_Init(DM9051_RST_Port, &g_rst);
+    GPIO_Pin_Init(DM9051_RST_Pin, hwGPIO_Direction_Output, hwGPIO_Pull_Mode_Up);
+    GPIO_Pin_Init(DM9051_CS_Pin, hwGPIO_Direction_Output, hwGPIO_Pull_Mode_Up);
 
-    GPIO_InitTypeDef g_cs = {0};
-    g_cs.Pin       = DM9051_CS_Pin;   // E3
-    g_cs.Mode      = GPIO_MODE_OUTPUT_PP;
-    g_cs.Pull      = GPIO_PULLUP;            /* 依硬體決定 PullUp/Down */
-    g_cs.Speed     = GPIO_SPEED_FREQ_VERY_HIGH;
-    HAL_GPIO_Init(DM9051_CS_Port, &g_cs);
-
-    GPIO_InitTypeDef g_spi = {0};
-    g_spi.Pin       = GPIO_PIN_7 | GPIO_PIN_8 | GPIO_PIN_9;   // PF7-SCK, PF8-MISO, PF9-MOSI
-    g_spi.Mode      = GPIO_MODE_AF_PP;
-    g_spi.Pull      = GPIO_NOPULL;            /* 依硬體決定 PullUp/Down */
-    g_spi.Speed     = GPIO_SPEED_FREQ_VERY_HIGH;
-    g_spi.Alternate = GPIO_AF5_SPI5;
-    HAL_GPIO_Init(GPIOF, &g_spi);
-
-    /* (1) 開周邊時鐘 —— 若 CubeMX 已自動開，這段可刪 */
-    __HAL_RCC_SPI5_CLK_ENABLE();               /* 假設用 SPI2 */
-
-    /* (2) 填 SPI 參數 */
-    hspi_dm9051.Instance  = SPI5;
-    hspi_dm9051.Init.Mode = SPI_MODE_MASTER;
-    hspi_dm9051.Init.Direction     = SPI_DIRECTION_2LINES;
-    hspi_dm9051.Init.DataSize      = SPI_DATASIZE_8BIT;
-    hspi_dm9051.Init.CLKPolarity   = SPI_POLARITY_LOW;   /* CPOL=0 */
-    hspi_dm9051.Init.CLKPhase      = SPI_PHASE_1EDGE;     /* CPHA=1 */
-    hspi_dm9051.Init.NSS           = SPI_NSS_SOFT;        /* 用軟 CS */
-    hspi_dm9051.Init.FirstBit      = SPI_FIRSTBIT_MSB;
-    hspi_dm9051.Init.TIMode        = SPI_TIMODE_DISABLE;
-    hspi_dm9051.Init.CRCCalculation= SPI_CRCCALCULATION_DISABLE;
-
-    /* bitrate = fPCLK / Prescaler。以 160 MHz → 20 MHz 為例 */
-    hspi_dm9051.Init.BaudRatePrescaler = SPI_BAUDRATEPRESCALER_8;
-
-    HAL_SPI_Init(&hspi_dm9051);
-    
-    __HAL_SPI_DISABLE(&hspi_dm9051);                    // 先停
-    MODIFY_REG(SPI5->CFG1, SPI_CFG1_FTHLV, 0);          // FTHLV = 0 → 臨界值 1 byte
-    __HAL_SPI_ENABLE(&hspi_dm9051);                     // 再開
+    SPI_Master_Init(DM9051_SPI_INDEX, 20000000, hwSPI_OpMode_Polarity0_Phase0);
 
     /* 只做一次 */
     static uint8_t inited = 0;
     if (inited) return;
     inited = 1;
-
-    /* 1) 開 DMA & DMAMUX 時鐘 --------------------------------------- */
-    LL_AHB1_GRP1_EnableClock(LL_AHB1_GRP1_PERIPH_DMA1);
-    //__HAL_RCC_DMAMUX1_CLK_ENABLE(); 
-    
-    /* ------ TX (Stream1) ------ */
-    hdma_spi5_tx.Instance                 = DMA1_Stream1;
-    hdma_spi5_tx.Init.FIFOMode            = DMA_FIFOMODE_ENABLE;
-    hdma_spi5_tx.Init.FIFOThreshold       = DMA_FIFO_THRESHOLD_FULL;
-    hdma_spi5_tx.Init.MemBurst            = DMA_MBURST_SINGLE;
-    hdma_spi5_tx.Init.PeriphBurst         = DMA_PBURST_SINGLE;
-    hdma_spi5_tx.Init.Request             = DMA_REQUEST_SPI5_TX;
-    hdma_spi5_tx.Init.Direction           = DMA_MEMORY_TO_PERIPH;
-    hdma_spi5_tx.Init.PeriphInc           = DMA_PINC_DISABLE;
-    hdma_spi5_tx.Init.MemInc              = DMA_MINC_ENABLE;
-    hdma_spi5_tx.Init.PeriphDataAlignment = DMA_PDATAALIGN_BYTE;
-    hdma_spi5_tx.Init.MemDataAlignment    = DMA_MDATAALIGN_BYTE;
-    hdma_spi5_tx.Init.Mode                = DMA_NORMAL;
-    hdma_spi5_tx.Init.Priority            = DMA_PRIORITY_HIGH;
-    HAL_DMA_Init(&hdma_spi5_tx);
-
-    /* ------ RX (Stream2) ------ */
-    hdma_spi5_rx.Instance                 = DMA1_Stream2;
-    hdma_spi5_rx.Init.FIFOMode            = DMA_FIFOMODE_ENABLE;
-    hdma_spi5_rx.Init.FIFOThreshold       = DMA_FIFO_THRESHOLD_FULL;
-    hdma_spi5_rx.Init.MemBurst            = DMA_MBURST_SINGLE;
-    hdma_spi5_rx.Init.PeriphBurst         = DMA_PBURST_SINGLE;
-    hdma_spi5_rx.Init.Request             = DMA_REQUEST_SPI5_RX;
-    hdma_spi5_rx.Init.Direction           = DMA_PERIPH_TO_MEMORY;
-    hdma_spi5_rx.Init.PeriphInc           = DMA_PINC_DISABLE;
-    hdma_spi5_rx.Init.MemInc              = DMA_MINC_ENABLE;
-    hdma_spi5_rx.Init.PeriphDataAlignment = DMA_PDATAALIGN_BYTE;
-    hdma_spi5_rx.Init.MemDataAlignment    = DMA_MDATAALIGN_BYTE;
-    hdma_spi5_rx.Init.Mode                = DMA_NORMAL;
-    hdma_spi5_rx.Init.Priority            = DMA_PRIORITY_HIGH;
-    /* 其餘設定同上 */
-    HAL_DMA_Init(&hdma_spi5_rx);
-
-    /* 掛進 SPI handle --------------------------------------------------*/
-    __HAL_LINKDMA(&hspi_dm9051, hdmatx, hdma_spi5_tx);
-    __HAL_LINKDMA(&hspi_dm9051, hdmarx, hdma_spi5_rx);
-
-    /* ---------- 3. 開 NVIC ---------- */
-    HAL_NVIC_SetPriority(SPI5_IRQn, 5, 0);
-    HAL_NVIC_EnableIRQ(SPI5_IRQn);
-
-    HAL_NVIC_SetPriority(DMA1_Stream1_IRQn, 5, 0);
-    HAL_NVIC_EnableIRQ(DMA1_Stream1_IRQn);
-
-    HAL_NVIC_SetPriority(DMA1_Stream2_IRQn, 5, 0);
-    HAL_NVIC_EnableIRQ(DMA1_Stream2_IRQn);
-
-    __HAL_SPI_CLEAR_OVRFLAG(&hspi_dm9051);
 }
 
-/* ---------- 4. IRQHandler (放在 stm32h7xx_it.c) ---------- */
+/* ---------- IRQHandler ---------- */
 #ifdef ETH_INPUT_USE_IT
 void DM9051_Task(void *pValue) {
     while (1) {
         if(NeonRTOS_SyncObjWait(&dm9051_sync, NEONRT_WAIT_FOREVER)==NeonRTOS_OK)
         {
             ethernetif_input(pNetif);
-            HAL_NVIC_EnableIRQ(DM9051_IRQn);
+
+            GPIO_Interrupt_Enable(DM9051_IRQ_Pin);
         }
-    }
-}
-
-void EXTI9_5_IRQHandler(void)
-{
-    // 1. 先檢查是否為此 EXTI 線觸發
-    if (LL_EXTI_IsActiveFlag_0_31(LL_EXTI_LINE_6) != RESET)
-    {
-        // 2. 清除 EXTI 中斷標誌
-        LL_EXTI_ClearFlag_0_31(LL_EXTI_LINE_6);
-
-        HAL_NVIC_DisableIRQ(DM9051_IRQn);
-        // 3. 執行實際處理
-            //low_level_input(pNetif);
-        NeonRTOS_SyncObjSignalFromISR(&dm9051_sync);
     }
 }
 #endif //ETH_INPUT_USE_IT
 
-void DMA1_Stream1_IRQHandler(void)
-{
-    HAL_DMA_IRQHandler(&hdma_spi5_tx);   /* TX 完成 / 錯誤 */
-}
-
-void DMA1_Stream2_IRQHandler(void)
-{
-    HAL_DMA_IRQHandler(&hdma_spi5_rx);   /* RX 完成 / 錯誤 */
-}
-
-void SPI5_IRQHandler(void)
-{
-    HAL_SPI_IRQHandler(&hspi_dm9051);
-}
-
 void DM9051_Hardware_Reset()
 {
-    HAL_GPIO_WritePin(DM9051_RST_Port, DM9051_RST_Pin, RESET);
+    GPIO_Pin_Write(DM9051_RST_Pin, 0);
     NeonRTOS_Sleep(2);
-    HAL_GPIO_WritePin(DM9051_RST_Port, DM9051_RST_Pin, SET);
+    GPIO_Pin_Write(DM9051_RST_Pin, 1);
     NeonRTOS_Sleep(2);
 }
 
@@ -497,8 +341,8 @@ uint8_t DM9051_Read_Reg(uint8_t reg)
     uint8_t dummy = 0xFF;
 
     DM9051_CS_LOW();
-    HAL_SPI_Transmit(&hspi_dm9051, &reg, 1, HAL_MAX_DELAY);
-    HAL_SPI_TransmitReceive(&hspi_dm9051, &dummy, &rx, 1, HAL_MAX_DELAY);
+    SPI_Master_TransferByte(DM9051_SPI_INDEX, reg, &rx);
+    SPI_Master_TransferByte(DM9051_SPI_INDEX, dummy, &rx);
     DM9051_CS_HIGH();
 
     return rx;
@@ -508,8 +352,8 @@ void DM9051_Write_Reg(uint8_t reg, uint8_t val)
 {
     DM9051_CS_LOW();
     reg |= DM_SPI_WR;
-    HAL_SPI_Transmit(&hspi_dm9051, &reg, 1, HAL_MAX_DELAY);
-    HAL_SPI_Transmit(&hspi_dm9051, &val, 1, HAL_MAX_DELAY);
+    SPI_Master_WriteByte(DM9051_SPI_INDEX, reg);
+    SPI_Master_WriteByte(DM9051_SPI_INDEX, val);
     DM9051_CS_HIGH();
 }
 
@@ -520,33 +364,17 @@ void DM9051_Read_Mem(uint8_t *buf, uint16_t len)
 
     DM9051_CS_LOW();
 
-    HAL_SPI_Transmit(&hspi_dm9051, &cmd, 1, HAL_MAX_DELAY);
+    SPI_Master_WriteByte(DM9051_SPI_INDEX, cmd);
 
     if (len <= 4) {
         /* ─────≤ FIFO 深度：改走 blocking───── */
         static uint8_t dummy = 0xFF;
         for (uint16_t i = 0; i < len; i++)          /* clock out len 個 0xFF */
         {
-            HAL_SPI_TransmitReceive(&hspi_dm9051, &dummy, &buf[i], 1, HAL_MAX_DELAY);
+            SPI_Master_TransferByte(DM9051_SPI_INDEX, dummy, &buf[i]);
         }
     } else {
-        uint8_t* dummy_buf = mem_Malloc(len);
-        if(dummy_buf==NULL)
-        {
-            DM9051_CS_HIGH();
-            return;
-        }
-        memset(dummy_buf, 0xff, len);
-        /* Read 之前：Tx 緩衝 Clean；Rx 緩衝 Invalidate */
-        SCB_CleanDCache_by_Addr((uint32_t *)dummy_buf, len);
-        SCB_InvalidateDCache_by_Addr((uint32_t *)buf,     len);
-        /* ─────> 4 byte：才用 DMA───── */
-        HAL_SPI_TransmitReceive_DMA(&hspi_dm9051, dummy_buf, buf, len);
-        while (HAL_SPI_GetState(&hspi_dm9051) != HAL_SPI_STATE_READY) { }
-
-        HAL_SPI_DMAStop(&hspi_dm9051);              /* 關 DMA + 清 HAL 狀態 */
-
-        mem_Free(dummy_buf);
+        SPI_Master_BurstRead(DM9051_SPI_INDEX, buf, len);
     }
 
     DM9051_CS_HIGH();
@@ -558,18 +386,16 @@ void DM9051_Write_Mem(const uint8_t *buf, uint16_t len)
 
     DM9051_CS_LOW();
     
-    HAL_SPI_Transmit(&hspi_dm9051, &cmd, 1, HAL_MAX_DELAY);
+    SPI_Master_WriteByte(DM9051_SPI_INDEX, cmd);
 
     if (len <= 4) {
         /* ─────≤ FIFO 深度：改走 blocking───── */
         for (uint16_t i = 0; i < len; i++)          /* clock out len 個 0xFF */
-            HAL_SPI_Transmit(&hspi_dm9051, &buf[i], 1, HAL_MAX_DELAY);
+        {
+            SPI_Master_WriteByte(DM9051_SPI_INDEX, buf[i]);
+        }
     } else {
-        SCB_CleanDCache_by_Addr((uint32_t *)buf, len);
-        HAL_SPI_Transmit_DMA(&hspi_dm9051, buf, len);
-        while (HAL_SPI_GetState(&hspi_dm9051) != HAL_SPI_STATE_READY) { }
-
-        HAL_SPI_DMAStop(&hspi_dm9051);              /* 關 DMA + 清 HAL 狀態 */
+        SPI_Master_BurstWrite(DM9051_SPI_INDEX, buf, len);
     }
 
     DM9051_CS_HIGH();

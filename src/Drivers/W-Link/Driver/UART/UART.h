@@ -7,6 +7,9 @@
 #include <stdlib.h>
 #include "UART_Index.h"
 
+#include "stm32h7xx.h"
+#include "stm32h7xx_hal_uart.h"
+
 #ifdef	__cplusplus
 extern "C" {
 #endif
@@ -33,6 +36,9 @@ typedef enum {
 
 typedef int(* onSendCompleteEventCallback)(hwUART_Index index);
 typedef int(* onRecvCompleteEventCallback)(hwUART_Index index);
+
+//internal use
+extern UART_HandleTypeDef g_uart[hwUART_Index_MAX];
 
 hwUART_OpResult UART_Open(hwUART_Index index, uint32_t baudrate, bool rts_cts);
 hwUART_OpResult UART_Open_Specific_Format(hwUART_Index index, uint32_t baudrate, bool rts_cts, uint8_t data_bits, UART_Parity parity, uint8_t stop_bits);

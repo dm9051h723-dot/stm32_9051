@@ -31,7 +31,7 @@ extern "C" {
 
 #define WS_SERVER_CMD_BUF_SIZE               1024
 
-#define HTTPD_MAX_CLIENTS	             	 4
+#define HTTPD_MAX_CLIENTS	             	 1
 #define HTTP_WS_SERVER_DAT_BUF_SIZE          1*1024
 
 #define HTTPD_CGI_MORE 0

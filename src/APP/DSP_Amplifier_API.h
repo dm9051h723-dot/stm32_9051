@@ -3,7 +3,6 @@
 #define DSP_Amplifier_API_H
 
 #include "GPIO/GPIO.h"
-#include "PWM/PWM.h"
 
 #ifdef	__cplusplus
 extern "C" {
@@ -99,6 +98,7 @@ typedef struct {
 typedef struct {
     uint8_t channel;          /* Channel index: 0-9 */
     uint8_t mode;             /* 1=MONO, 2=STEREO */
+    uint8_t enabled;          /* 0=Disabled, 1=Enabled */
     double trim_dB;           /* -12 ~ +12 dB */
     uint8_t delay_ms;         /* 0 ~ 30 ms */
     uint8_t polarity;         /* 0=Normal, 1=Inverted */
@@ -143,6 +143,7 @@ extern const DSP_OutputStatus* DSP_Amplifier_Get_Output(uint8_t channel);
 extern int DSP_Amplifier_Get_All_Outputs(DSP_OutputStatus* out_outputs, uint8_t max_count);
 
 /* Output 基礎參數 API */
+extern int DSP_Amplifier_Set_Output_Enable(uint8_t channel, uint8_t mode, uint8_t enabled);
 extern int DSP_Amplifier_Set_Output_Trim(uint8_t channel, uint8_t mode, double trim_dB);
 extern int DSP_Amplifier_Set_Output_Delay(uint8_t channel, uint8_t mode, uint8_t delay_ms);
 extern int DSP_Amplifier_Set_Output_Polarity(uint8_t channel, uint8_t mode, uint8_t polarity);

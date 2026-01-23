@@ -61,6 +61,9 @@ typedef enum hwUART_Index_t
 
 #ifdef STM32H723xx
 #undef DEFAULT_UART_INDEX
+
+#include "stm32h723xx.h"
+
 typedef enum hwUART_Index_t
 {
   hwUART_Index_0 = 0,
@@ -71,13 +74,12 @@ typedef enum hwUART_Index_t
   hwUART_Index_5,
   hwUART_Index_6,
   hwUART_Index_7,
-#if UART9_BASE
+#if defined(UART9_BASE)
   hwUART_Index_8,
 #endif
-#if USART10_BASE
+#if defined(USART10_BASE)
   hwUART_Index_9,
 #endif
-  hwUART_Index_L1,
   hwUART_Index_MAX,
 }hwUART_Index;
 // 定義標準輸出的 UART 索引

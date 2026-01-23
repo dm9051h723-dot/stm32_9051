@@ -16,12 +16,12 @@
 #include "HTTPd/HTTPd.h"
 
 #include "GPIO/GPIO.h"
-#include "PWM/PWM.h"
 
 #include "NeonAppInterface.h"
 
 #include "DSP_Amplifier_API.h"
 #include "DSP_Amplifier_APP.h"
+#include "DSP_UART_Test.h"
 
 int DSP_Amplifier_Get_All_LED_Status(cJSON *pcjson)
 {
@@ -813,6 +813,7 @@ static void Output_ToJSON(cJSON* json, const DSP_OutputStatus* out)
 {
     cJSON_AddNumberToObject(json, "channel", out->channel);
     cJSON_AddNumberToObject(json, "mode", out->mode);
+    cJSON_AddBoolToObject(json, "enabled", out->enabled);
     cJSON_AddNumberToObject(json, "trim", out->trim_dB);
     cJSON_AddNumberToObject(json, "delay", out->delay_ms);
     cJSON_AddNumberToObject(json, "polarity", out->polarity);
@@ -1027,6 +1028,13 @@ int DSP_Amplifier_CGI_Output_Single(HTTPd_WebSocked_Client_Connection *connData)
             result = DSP_Amplifier_Set_Output_PinkNoise(channel, mode,
                 (c_val->type == cJSON_True) ? 1 : (c_val->type == cJSON_Number ? c_val->valueint : 0));
     }
+    else if (strncmp(sub_path, "/Enabled", 8) == 0)
+    {
+        cJSON* c_val = cJSON_GetObjectItem(req_json, "enabled");
+        if(c_val)
+            result = DSP_Amplifier_Set_Output_Enable(channel, mode,
+                (c_val->type == cJSON_True) ? 1 : (c_val->type == cJSON_Number ? c_val->valueint : 0));
+    }
     else if (strncmp(sub_path, "/Limiter", 8) == 0)
     {
         uint8_t en = current->limiter.enabled;
@@ -1120,12 +1128,17 @@ int DSP_Amplifier_CGI_Settings_Save(HTTPd_WebSocked_Client_Connection *connData)
 {
     if(connData == NULL) return HTTPD_CGI_DONE;
 
+    UART_Printf("[DSP_APP] /DSP/Settings/Save request received, method=%d\n", HTTPd_Get_CGI_Request_Type(connData));
+
     if(HTTPd_Get_CGI_Request_Type(connData) != HTTPd_Method_POST)
     {
+        UART_Printf("[DSP_APP] /DSP/Settings/Save rejected: not POST\n");
         return HTTPd_Send_CGI_Response(connData, 405, "txt", (uint8_t*)"Method Not Allowed", 18);
     }
 
+    UART_Printf("[DSP_APP] /DSP/Settings/Save calling DSP_Settings_Save()...\n");
     int result = DSP_Settings_Save();
+    UART_Printf("[DSP_APP] /DSP/Settings/Save result=%d\n", result);
 
     cJSON* rsp_json = cJSON_CreateObject();
     if(rsp_json == NULL) return HTTPd_Send_CGI_Response(connData, 500, "txt", NULL, 0);
@@ -1153,12 +1166,17 @@ int DSP_Amplifier_CGI_Settings_Reset(HTTPd_WebSocked_Client_Connection *connData
 {
     if(connData == NULL) return HTTPD_CGI_DONE;
 
+    UART_Printf("[DSP_APP] /DSP/Settings/Reset request received, method=%d\n", HTTPd_Get_CGI_Request_Type(connData));
+
     if(HTTPd_Get_CGI_Request_Type(connData) != HTTPd_Method_POST)
     {
+        UART_Printf("[DSP_APP] /DSP/Settings/Reset rejected: not POST\n");
         return HTTPd_Send_CGI_Response(connData, 405, "txt", (uint8_t*)"Method Not Allowed", 18);
     }
 
+    UART_Printf("[DSP_APP] /DSP/Settings/Reset calling DSP_Settings_Reset()...\n");
     int result = DSP_Settings_Reset();
+    UART_Printf("[DSP_APP] /DSP/Settings/Reset result=%d\n", result);
 
     cJSON* rsp_json = cJSON_CreateObject();
     if(rsp_json == NULL) return HTTPd_Send_CGI_Response(connData, 500, "txt", NULL, 0);
@@ -1176,6 +1194,261 @@ int DSP_Amplifier_CGI_Settings_Reset(HTTPd_WebSocked_Client_Connection *connData
     cJSON_AddNumberToObject(rsp_json, "result", result);
 
     return HTTPd_Send_CGI_JSON_Response(connData, result == 0 ? 200 : 500, rsp_json, true);
+}
+
+/**
+ * @brief State CGI Handler
+ * GET /DSP/State - 取得完整系統狀態 (Internal UI State)
+ */
+int DSP_Amplifier_CGI_State(HTTPd_WebSocked_Client_Connection *connData)
+{
+    if(connData == NULL) return HTTPD_CGI_DONE;
+
+    if(HTTPd_Get_CGI_Request_Type(connData) != HTTPd_Method_GET)
+    {
+        return HTTPd_Send_CGI_Response(connData, 405, "txt", (uint8_t*)"Method Not Allowed", 18);
+    }
+
+    UART_Printf("[DSP_APP] /DSP/State GET request\n");
+
+    cJSON* rsp_json = cJSON_CreateObject();
+    if(rsp_json == NULL) return HTTPd_Send_CGI_Response(connData, 500, "txt", NULL, 0);
+
+    /* System 狀態 */
+    cJSON* system_json = cJSON_CreateObject();
+    cJSON_AddBoolToObject(system_json, "power", DSP_Amplifier_Get_Power() == DSP_POWER_ON);
+    cJSON_AddStringToObject(system_json, "firmwareVersion", "1.0.0");
+    cJSON_AddItemToObject(rsp_json, "system", system_json);
+
+    /* Inputs 簡化陣列 - 只顯示基本資訊 */
+    cJSON* inputs_arr = cJSON_CreateArray();
+    for(uint8_t i = 0; i < MAX_INPUT_CHANNELS; i++)
+    {
+        const DSP_InputChannelStatus* ch = DSP_Amplifier_Get_Input(i);
+        if(ch != NULL)
+        {
+            cJSON* ch_json = cJSON_CreateObject();
+            cJSON_AddNumberToObject(ch_json, "ch", ch->channel);
+            cJSON_AddNumberToObject(ch_json, "trim", ch->trim_dB);
+            cJSON_AddBoolToObject(ch_json, "en", ch->enabled);
+            cJSON_AddItemToArray(inputs_arr, ch_json);
+        }
+    }
+    cJSON_AddItemToObject(rsp_json, "inputs", inputs_arr);
+
+    /* Zones 簡化陣列 */
+    cJSON* zones_arr = cJSON_CreateArray();
+    for(uint8_t i = 0; i < MAX_ZONES; i++)
+    {
+        const DSP_ZoneStatus* z = DSP_Amplifier_Get_Zone(i);
+        if(z != NULL)
+        {
+            cJSON* z_json = cJSON_CreateObject();
+            cJSON_AddNumberToObject(z_json, "z", z->zone);
+            cJSON_AddNumberToObject(z_json, "vol", z->volume);
+            cJSON_AddBoolToObject(z_json, "en", z->enabled);
+            cJSON_AddItemToArray(zones_arr, z_json);
+        }
+    }
+    cJSON_AddItemToObject(rsp_json, "zones", zones_arr);
+
+    /* Outputs 簡化陣列 - 只顯示基本資訊，不含 EQ */
+    cJSON* outputs_arr = cJSON_CreateArray();
+    for(uint8_t i = 0; i < MAX_OUTPUT_CHANNELS; i++)
+    {
+        const DSP_OutputStatus* out = DSP_Amplifier_Get_Output(i);
+        if(out != NULL)
+        {
+            cJSON* out_json = cJSON_CreateObject();
+            cJSON_AddNumberToObject(out_json, "ch", out->channel);
+            cJSON_AddNumberToObject(out_json, "trim", out->trim_dB);
+            cJSON_AddNumberToObject(out_json, "delay", out->delay_ms);
+            cJSON_AddBoolToObject(out_json, "en", out->enabled);
+            cJSON_AddItemToArray(outputs_arr, out_json);
+        }
+    }
+    cJSON_AddItemToObject(rsp_json, "outputs", outputs_arr);
+
+    UART_Printf("[DSP_APP] /DSP/State sending response\n");
+    return HTTPd_Send_CGI_JSON_Response(connData, 200, rsp_json, true);
+}
+
+/**
+ * @brief Registers CGI Handler
+ * GET /DSP/Registers - 取得 DSP 暫存器地址表 (關鍵暫存器)
+ */
+int DSP_Amplifier_CGI_Registers(HTTPd_WebSocked_Client_Connection *connData)
+{
+    if(connData == NULL) return HTTPD_CGI_DONE;
+
+    if(HTTPd_Get_CGI_Request_Type(connData) != HTTPd_Method_GET)
+    {
+        return HTTPd_Send_CGI_Response(connData, 405, "txt", (uint8_t*)"Method Not Allowed", 18);
+    }
+
+    UART_Printf("[DSP_APP] /DSP/Registers GET request\n");
+
+    cJSON* rsp_json = cJSON_CreateObject();
+    if(rsp_json == NULL) return HTTPd_Send_CGI_Response(connData, 500, "txt", NULL, 0);
+
+    cJSON* regs_arr = cJSON_CreateArray();
+
+    /* SafeLoad 暫存器 */
+    cJSON* reg;
+    reg = cJSON_CreateObject();
+    cJSON_AddStringToObject(reg, "name", "SafeLoad_Data0");
+    cJSON_AddNumberToObject(reg, "address", 24576);
+    cJSON_AddStringToObject(reg, "type", "data");
+    cJSON_AddItemToArray(regs_arr, reg);
+
+    reg = cJSON_CreateObject();
+    cJSON_AddStringToObject(reg, "name", "SafeLoad_Address");
+    cJSON_AddNumberToObject(reg, "address", 24581);
+    cJSON_AddStringToObject(reg, "type", "control");
+    cJSON_AddItemToArray(regs_arr, reg);
+
+    reg = cJSON_CreateObject();
+    cJSON_AddStringToObject(reg, "name", "SafeLoad_NumLower");
+    cJSON_AddNumberToObject(reg, "address", 24582);
+    cJSON_AddStringToObject(reg, "type", "control");
+    cJSON_AddItemToArray(regs_arr, reg);
+
+    /* Zone Volume 暫存器 */
+    const uint16_t zone_vol_addrs[] = {383, 380, 377, 374, 371, 368, 365, 362};
+    for(int i = 0; i < 8; i++)
+    {
+        reg = cJSON_CreateObject();
+        char name[32];
+        snprintf(name, sizeof(name), "Zone%d_Volume", i + 1);
+        cJSON_AddStringToObject(reg, "name", name);
+        cJSON_AddNumberToObject(reg, "address", zone_vol_addrs[i]);
+        cJSON_AddStringToObject(reg, "type", "8.24");
+        cJSON_AddItemToArray(regs_arr, reg);
+    }
+
+    /* Output Delay 暫存器 */
+    const uint16_t out_delay_addrs[] = {1037, 1036, 1035, 1034, 1033, 1032, 1031, 1028, 1030, 1029};
+    for(int i = 0; i < 10; i++)
+    {
+        reg = cJSON_CreateObject();
+        char name[32];
+        snprintf(name, sizeof(name), "Output%d_Delay", i + 1);
+        cJSON_AddStringToObject(reg, "name", name);
+        cJSON_AddNumberToObject(reg, "address", out_delay_addrs[i]);
+        cJSON_AddStringToObject(reg, "type", "integer");
+        cJSON_AddItemToArray(regs_arr, reg);
+    }
+
+    /* Output Polarity (Invert) 暫存器 */
+    const uint16_t out_invert_addrs[] = {1419, 1418, 1417, 1416, 1415, 1414, 1413, 1410, 1412, 1411};
+    for(int i = 0; i < 10; i++)
+    {
+        reg = cJSON_CreateObject();
+        char name[32];
+        snprintf(name, sizeof(name), "Output%d_Polarity", i + 1);
+        cJSON_AddStringToObject(reg, "name", name);
+        cJSON_AddNumberToObject(reg, "address", out_invert_addrs[i]);
+        cJSON_AddStringToObject(reg, "type", "integer");
+        cJSON_AddItemToArray(regs_arr, reg);
+    }
+
+    cJSON_AddNumberToObject(rsp_json, "count", cJSON_GetArraySize(regs_arr));
+    cJSON_AddItemToObject(rsp_json, "registers", regs_arr);
+
+    return HTTPd_Send_CGI_JSON_Response(connData, 200, rsp_json, true);
+}
+
+/**
+ * @brief Parameters CGI Handler
+ * GET /DSP/Parameters - 取得當前 DSP 參數值 (簡化視圖)
+ */
+int DSP_Amplifier_CGI_Parameters(HTTPd_WebSocked_Client_Connection *connData)
+{
+    if(connData == NULL) return HTTPD_CGI_DONE;
+
+    if(HTTPd_Get_CGI_Request_Type(connData) != HTTPd_Method_GET)
+    {
+        return HTTPd_Send_CGI_Response(connData, 405, "txt", (uint8_t*)"Method Not Allowed", 18);
+    }
+
+    UART_Printf("[DSP_APP] /DSP/Parameters GET request\n");
+
+    cJSON* rsp_json = cJSON_CreateObject();
+    if(rsp_json == NULL) return HTTPd_Send_CGI_Response(connData, 500, "txt", NULL, 0);
+
+    /* Inputs 參數 */
+    cJSON* inputs_arr = cJSON_CreateArray();
+    for(uint8_t i = 0; i < MAX_INPUT_CHANNELS; i++)
+    {
+        const DSP_InputChannelStatus* ch = DSP_Amplifier_Get_Input(i);
+        if(ch != NULL)
+        {
+            cJSON* ch_json = cJSON_CreateObject();
+            cJSON_AddNumberToObject(ch_json, "channel", ch->channel);
+            cJSON_AddNumberToObject(ch_json, "trim", ch->trim_dB);
+            cJSON_AddBoolToObject(ch_json, "enabled", ch->enabled);
+            cJSON_AddItemToArray(inputs_arr, ch_json);
+        }
+    }
+    cJSON_AddItemToObject(rsp_json, "inputs", inputs_arr);
+
+    /* Zones 參數 */
+    cJSON* zones_arr = cJSON_CreateArray();
+    for(uint8_t i = 0; i < MAX_ZONES; i++)
+    {
+        const DSP_ZoneStatus* z = DSP_Amplifier_Get_Zone(i);
+        if(z != NULL)
+        {
+            cJSON* z_json = cJSON_CreateObject();
+            cJSON_AddNumberToObject(z_json, "zone", z->zone);
+            cJSON_AddNumberToObject(z_json, "volume", z->volume);
+            cJSON_AddBoolToObject(z_json, "enabled", z->enabled);
+            cJSON_AddNumberToObject(z_json, "inputSels", z->inputSels);
+            cJSON_AddNumberToObject(z_json, "outputSels", z->outputSels);
+            cJSON_AddItemToArray(zones_arr, z_json);
+        }
+    }
+    cJSON_AddItemToObject(rsp_json, "zones", zones_arr);
+
+    /* Outputs 參數 */
+    cJSON* outputs_arr = cJSON_CreateArray();
+    for(uint8_t i = 0; i < MAX_OUTPUT_CHANNELS; i++)
+    {
+        const DSP_OutputStatus* out = DSP_Amplifier_Get_Output(i);
+        if(out != NULL)
+        {
+            cJSON* out_json = cJSON_CreateObject();
+            cJSON_AddNumberToObject(out_json, "channel", out->channel);
+            cJSON_AddNumberToObject(out_json, "trim", out->trim_dB);
+            cJSON_AddNumberToObject(out_json, "delay", out->delay_ms);
+            cJSON_AddNumberToObject(out_json, "polarity", out->polarity);
+            cJSON_AddBoolToObject(out_json, "pinkNoise", out->pinkNoise);
+            cJSON_AddBoolToObject(out_json, "enabled", out->enabled);
+
+            /* Limiter */
+            cJSON* limiter = cJSON_CreateObject();
+            cJSON_AddBoolToObject(limiter, "enabled", out->limiter.enabled);
+            cJSON_AddNumberToObject(limiter, "threshold", out->limiter.threshold_dB);
+            cJSON_AddItemToObject(out_json, "limiter", limiter);
+
+            /* HighPass */
+            cJSON* hp = cJSON_CreateObject();
+            cJSON_AddBoolToObject(hp, "enabled", out->highpass.enabled);
+            cJSON_AddNumberToObject(hp, "freq", out->highpass.freq);
+            cJSON_AddItemToObject(out_json, "highpass", hp);
+
+            /* LowPass */
+            cJSON* lp = cJSON_CreateObject();
+            cJSON_AddBoolToObject(lp, "enabled", out->lowpass.enabled);
+            cJSON_AddNumberToObject(lp, "freq", out->lowpass.freq);
+            cJSON_AddItemToObject(out_json, "lowpass", lp);
+
+            cJSON_AddItemToArray(outputs_arr, out_json);
+        }
+    }
+    cJSON_AddItemToObject(rsp_json, "outputs", outputs_arr);
+
+    return HTTPd_Send_CGI_JSON_Response(connData, 200, rsp_json, true);
 }
 
 int Neon_APP_Device_Init()
@@ -1204,10 +1477,18 @@ int Neon_APP_Device_Init()
         HTTPd_Register_CGI_URL_Callback("/DSP/Settings/Save", DSP_Amplifier_CGI_Settings_Save, NULL);
         HTTPd_Register_CGI_URL_Callback("/DSP/Settings/Reset", DSP_Amplifier_CGI_Settings_Reset, NULL);
 
+        /* 系統狀態/除錯端點 */
+        HTTPd_Register_CGI_URL_Callback("/DSP/State", DSP_Amplifier_CGI_State, NULL);
+        HTTPd_Register_CGI_URL_Callback("/DSP/Registers", DSP_Amplifier_CGI_Registers, NULL);
+        HTTPd_Register_CGI_URL_Callback("/DSP/Parameters", DSP_Amplifier_CGI_Parameters, NULL);
+
         DSP_Amplifier_Init();
 
         UART_Printf("[DSP_APP] Device Init Complete\n");
-        UART_Printf("[DSP_APP] APIs: /DSP/Power, /DSP/Input/{ch}, /DSP/Zone/{z}, /DSP/Output/{ch}, /DSP/Settings/Save, /DSP/Settings/Reset\n");
+        UART_Printf("[DSP_APP] APIs: /DSP/Power, /DSP/Input, /DSP/Zone, /DSP/Output, /DSP/Settings, /DSP/State, /DSP/Registers, /DSP/Parameters\n");
+
+        /* 啟動 UART 測試任務 - 已停用 */
+        // DSP_UART_Test_Start();
 
         return 0;
 }

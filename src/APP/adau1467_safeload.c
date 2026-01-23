@@ -8,12 +8,17 @@
 #include "CiAmplifierPOCv02_20250902_IC_1_PARAM.h"
 
 #include "Delay/Delay.h"
+#include "UART/UART.h"
 
 #include "NeonRTOS.h"
 
 #define DSP_ADDR  0x00
 
 SPI_HandleTypeDef hspi2;
+
+/* DSP Init 進度追蹤 */
+static uint32_t g_dsp_init_step = 0;
+static uint32_t g_dsp_total_bytes = 0;
 
 // Example SPI handle and SS pin
 
@@ -56,9 +61,18 @@ void MX_SPI2_Init(void)
 
 void DSP_Init(void)
 {
+#ifdef DSP_SKIP_INIT
+    UART_Printf("[DSP] Init skipped (DSP_SKIP_INIT defined)\n");
+#else
+    UART_Printf("[DSP] Init starting...\n");
+    UART_Printf("[DSP] Step 1/2: SPI2 Init\n");
     MX_SPI2_Init();
-
+    UART_Printf("[DSP] Step 2/2: Downloading firmware to ADAU1467...\n");
+    g_dsp_init_step = 0;
+    g_dsp_total_bytes = 0;
 	default_download_IC_1();
+    UART_Printf("[DSP] Init complete, total %lu bytes transferred\n", g_dsp_total_bytes);
+#endif
 }
 
 void DSP_Select(void) {
@@ -75,8 +89,15 @@ void DSP_WriteBlockC8(uint8_t devaddr, uint16_t address, uint8_t *data, uint32_t
 	uint32_t len_tmp=0;
 	uint8_t* pdata_tmp;
 	uint16_t cur_i=0;
-	
-	tx[0] = devaddr; 
+
+	/* 追蹤大塊資料傳輸進度 */
+	g_dsp_init_step++;
+	g_dsp_total_bytes += len;
+	if (len > 1000) {
+		UART_Printf("[DSP] Writing %lu bytes to 0x%04X (step %lu)...\n", len, address, g_dsp_init_step);
+	}
+
+	tx[0] = devaddr;
     tx[1] = (address >> 8) & 0xFF;
     tx[2] = address & 0xFF;
     DSP_Select();
@@ -125,15 +146,15 @@ void DSP_WriteBytes(uint8_t devaddr,uint16_t address, uint8_t *data, size_t len)
     DSP_Deselect();
 }
 
-void DSP_WriteDelay(uint8_t devAddress, int unused, int length, uint8_t pData[]) 
+void DSP_WriteDelay(uint8_t devAddress, int unused, int length, uint8_t pData[])
 {
     int delay_length = 0;    // Initialize delay length variable
-    for (int i = length; i > 0; i--) 
+    for (int i = length; i > 0; i--)
 	{
         // Unpack pData to calculate the delay length as an integer
         delay_length = (delay_length << 8) + pData[i];
     }
-    //Delay_Ms(delay_length);    // Delay this processor (not the DSP) by the appropriate time
+    UART_Printf("[DSP] Delay %d ms\n", delay_length);
     NeonRTOS_Sleep(delay_length);
 }
 

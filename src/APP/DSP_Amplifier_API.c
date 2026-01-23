@@ -10,10 +10,6 @@
 #include "SPI/SPI_Master.h"
 #include "adau1467_safeload.h"
 
-#include "pinmap.h"
-#include "gpio_api.h"
-#include "port_api.h"
-
 /* STM32 HAL for Flash operations */
 #include "stm32h7xx_hal.h"
 #include "stm32h7xx_hal_flash.h"
@@ -32,8 +28,13 @@ static void DSP_Settings_CopyToState(const DSP_Settings* settings);
  *   定義此巨集時，不呼叫實際的 DSP Library 函式，只模擬狀態變化。
  *   用於在沒有硬體的情況下測試 HTTP API。
  *   移除此定義後會呼叫實際的 lib 函式。
+ *
+ *   注意: 當 DSP_SKIP_INIT 啟用時 (platformio.ini)，必須同時啟用此模式，
+ *         否則 DSP lib 函數會因 DSP 未初始化而回傳錯誤。
  */
-// #define DSP_LIB_SIMULATION_MODE  /* 已停用模擬模式，連結實際 DSP Library */
+#ifdef DSP_SKIP_INIT
+#define DSP_LIB_SIMULATION_MODE  /* DSP_SKIP_INIT 啟用時自動啟用模擬模式 */
+#endif
 
 #ifndef DSP_LIB_SIMULATION_MODE
 /* 引入 DSP Library 函式 - 實際模式 */
@@ -46,6 +47,11 @@ DSP_Amplifier_Status All_Amplifier_Status[MAX_NUM_OF_DSP_AMP_SW];
 DSP_SystemStatus g_SystemStatus = {
     .power = DSP_POWER_OFF
 };
+
+/* DSP Library 錯誤追蹤 - 用於在無硬體時保持系統穩定 */
+static uint32_t g_DspErrorCount = 0;
+#define DSP_MAX_CONSECUTIVE_ERRORS  5   /* 連續錯誤超過此數後停止呼叫 DSP Library */
+static uint8_t g_DspLibDisabled = 0;    /* 1 = 暫時停用 DSP Library 呼叫 */
 
 /* Input Channel 狀態 - 16 channels, 預設 Stereo, 0dB, Enabled */
 DSP_InputChannelStatus g_InputChannels[MAX_INPUT_CHANNELS];
@@ -89,6 +95,7 @@ void DSP_Amplifier_Init()
     {
         g_Outputs[i].channel = i;
         g_Outputs[i].mode = 2;  /* STEREO */
+        g_Outputs[i].enabled = 1; /* Enabled by default */
         g_Outputs[i].trim_dB = 0.0;
         g_Outputs[i].delay_ms = 0;
         g_Outputs[i].polarity = 0;  /* Normal */
@@ -147,58 +154,90 @@ int DSP_Amplifier_Set_Zone_Volume(uint8_t index, uint8_t volume)
  * @brief 設定 DSP 電源狀態
  * @param state DSP_POWER_ON 或 DSP_POWER_OFF
  * @return 0: 成功, -1: 失敗
+ *
+ * 注意：即使 DSP Library 呼叫失敗，仍會更新內部狀態以保持系統穩定。
+ *       當連續錯誤過多時會暫時停用 DSP Library 呼叫。
  */
 int DSP_Amplifier_Set_Power(DSP_PowerState state)
 {
     int result = 0;
 
+    UART_Printf("[API] >>> Set Power: %s\n", state == DSP_POWER_ON ? "ON" : "OFF");
+
     if (state == DSP_POWER_ON && g_SystemStatus.power == DSP_POWER_OFF)
     {
-        /* 從 OFF 切換到 ON - 呼叫 DSP Library 初始化 */
 #ifdef DSP_LIB_SIMULATION_MODE
-        UART_Printf("[DSP_API] [SIM] Power ON - DspPowerOnInit() simulated\n");
-        result = 0;  /* 模擬成功 */
+        UART_Printf("[API] --> [SIM] DspPowerOnInit()\n");
+        result = 0;
 #else
-        UART_Printf("[DSP_API] Power ON - Calling DspPowerOnInit()\n");
-        result = DspPowerOnInit();
-#endif
-        if (result == 0)
+        if (g_DspLibDisabled)
         {
-            g_SystemStatus.power = DSP_POWER_ON;
-            UART_Printf("[DSP_API] Power ON Success\n");
+            UART_Printf("[API] --> DspPowerOnInit() SKIPPED (DSP lib disabled after errors)\n");
+            result = 1;
         }
         else
         {
-            UART_Printf("[DSP_API] Power ON Failed, result=%d\n", result);
+            UART_Printf("[API] --> DspPowerOnInit()\n");
+            result = DspPowerOnInit();
+            if (result != 0)
+            {
+                g_DspErrorCount++;
+                UART_Printf("[API] !!! DSP error count: %lu\n", g_DspErrorCount);
+                if (g_DspErrorCount >= DSP_MAX_CONSECUTIVE_ERRORS)
+                {
+                    g_DspLibDisabled = 1;
+                    UART_Printf("[API] !!! DSP lib disabled after %lu consecutive errors\n", g_DspErrorCount);
+                }
+            }
+            else
+            {
+                g_DspErrorCount = 0;  /* 成功時重置錯誤計數 */
+            }
         }
+#endif
+        /* 即使 DSP Library 失敗，仍更新內部狀態以保持網頁同步 */
+        g_SystemStatus.power = DSP_POWER_ON;
     }
     else if (state == DSP_POWER_OFF && g_SystemStatus.power == DSP_POWER_ON)
     {
-        /* 從 ON 切換到 OFF - 呼叫 DSP Library 關機處理 */
 #ifdef DSP_LIB_SIMULATION_MODE
-        UART_Printf("[DSP_API] [SIM] Power OFF - DspPowerOffProcess() simulated\n");
-        result = 0;  /* 模擬成功 */
+        UART_Printf("[API] --> [SIM] DspPowerOffProcess()\n");
+        result = 0;
 #else
-        UART_Printf("[DSP_API] Power OFF - Calling DspPowerOffProcess()\n");
-        result = DspPowerOffProcess();
-#endif
-        if (result == 0)
+        if (g_DspLibDisabled)
         {
-            g_SystemStatus.power = DSP_POWER_OFF;
-            UART_Printf("[DSP_API] Power OFF Success\n");
+            UART_Printf("[API] --> DspPowerOffProcess() SKIPPED (DSP lib disabled)\n");
+            result = 1;
         }
         else
         {
-            UART_Printf("[DSP_API] Power OFF Failed, result=%d\n", result);
+            UART_Printf("[API] --> DspPowerOffProcess()\n");
+            result = DspPowerOffProcess();
+            if (result != 0)
+            {
+                g_DspErrorCount++;
+            }
+            else
+            {
+                g_DspErrorCount = 0;
+            }
         }
+#endif
+        /* 即使 DSP Library 失敗，仍更新內部狀態 */
+        g_SystemStatus.power = DSP_POWER_OFF;
+        /* Power OFF 時重置錯誤計數和 disabled 狀態 */
+        g_DspErrorCount = 0;
+        g_DspLibDisabled = 0;
     }
     else
     {
-        /* 狀態沒有變化 */
-        UART_Printf("[DSP_API] Power state unchanged (current=%d, requested=%d)\n",
-                   g_SystemStatus.power, state);
+        UART_Printf("[API]     (no change, current=%s)\n",
+                   g_SystemStatus.power == DSP_POWER_ON ? "ON" : "OFF");
     }
 
+    UART_Printf("[API] <<< Power result=%d, state=%s%s\n", result,
+               g_SystemStatus.power == DSP_POWER_ON ? "ON" : "OFF",
+               g_DspLibDisabled ? " (DSP lib disabled)" : "");
     return result;
 }
 
@@ -233,7 +272,7 @@ int DSP_Amplifier_Set_Input(uint8_t channel, DSP_InputMode mode, double trim_dB,
     /* 參數驗證 */
     if (channel >= MAX_INPUT_CHANNELS)
     {
-        UART_Printf("[DSP_API] Input - invalid channel %d\n", channel);
+        UART_Printf("[API] >>> Set Input Ch%d - INVALID\n", channel);
         return -1;
     }
 
@@ -241,31 +280,46 @@ int DSP_Amplifier_Set_Input(uint8_t channel, DSP_InputMode mode, double trim_dB,
     if (trim_dB < -24.0) trim_dB = -24.0;
     if (trim_dB > 6.0) trim_dB = 6.0;
 
-    UART_Printf("[DSP_API] Input Ch%d: mode=%d, trim=%.1fdB, enabled=%d\n",
+    UART_Printf("[API] >>> Set Input Ch%d: mode=%d, trim=%.1fdB, en=%d\n",
                channel, mode, trim_dB, enabled);
 
 #ifdef DSP_LIB_SIMULATION_MODE
-    UART_Printf("[DSP_API] [SIM] SetInputChannel(%d, %d, %.1f, %d) simulated\n",
+    UART_Printf("[API] --> [SIM] SetInputChannel(%d, %d, %.1f, %d)\n",
                channel, mode, trim_dB, enabled);
     result = 0;
 #else
-    /* 呼叫 lib 函式: SetInputChannel(Channel, Mode, TrimdB, Enabled) */
-    result = SetInputChannel((InputChannel_e)channel, (Mode_e)mode, trim_dB, enabled ? Enabled : Disabled);
-#endif
-
-    if (result == 0)
+    if (g_DspLibDisabled)
     {
-        /* 更新本地狀態 */
-        g_InputChannels[channel].mode = mode;
-        g_InputChannels[channel].trim_dB = trim_dB;
-        g_InputChannels[channel].enabled = enabled;
-        UART_Printf("[DSP_API] Input Ch%d set success\n", channel);
+        UART_Printf("[API] --> SetInputChannel() SKIPPED (DSP lib disabled)\n");
+        result = 1;
     }
     else
     {
-        UART_Printf("[DSP_API] Input Ch%d set failed, result=%d\n", channel, result);
+        UART_Printf("[API] --> SetInputChannel(%d, %d, %.1f, %d)\n",
+                   channel, mode, trim_dB, enabled);
+        result = SetInputChannel((InputChannel_e)channel, (Mode_e)mode, trim_dB, enabled ? Enabled : Disabled);
+        if (result != 0)
+        {
+            g_DspErrorCount++;
+            if (g_DspErrorCount >= DSP_MAX_CONSECUTIVE_ERRORS)
+            {
+                g_DspLibDisabled = 1;
+                UART_Printf("[API] !!! DSP lib disabled after %lu consecutive errors\n", g_DspErrorCount);
+            }
+        }
+        else
+        {
+            g_DspErrorCount = 0;
+        }
     }
+#endif
 
+    /* 即使 DSP Library 失敗，仍更新內部狀態以保持網頁同步 */
+    g_InputChannels[channel].mode = mode;
+    g_InputChannels[channel].trim_dB = trim_dB;
+    g_InputChannels[channel].enabled = enabled;
+
+    UART_Printf("[API] <<< Input Ch%d result=%d\n", channel, result);
     return result;
 }
 
@@ -324,7 +378,7 @@ int DSP_Amplifier_Set_Zone(uint8_t zone, uint8_t mode, uint8_t volume, uint8_t e
     /* 參數驗證 */
     if (zone >= MAX_ZONES)
     {
-        UART_Printf("[DSP_API] Zone - invalid zone %d\n", zone);
+        UART_Printf("[API] >>> Set Zone%d - INVALID\n", zone);
         return -1;
     }
 
@@ -334,34 +388,49 @@ int DSP_Amplifier_Set_Zone(uint8_t zone, uint8_t mode, uint8_t volume, uint8_t e
     /* Mode 驗證: 1=MONO, 2=STEREO */
     if (mode != 1 && mode != 2) mode = 2;
 
-    UART_Printf("[DSP_API] Zone%d: mode=%d, vol=%d, en=%d, in=0x%04X, out=0x%04X\n",
+    UART_Printf("[API] >>> Set Zone%d: mode=%d, vol=%d, en=%d, in=0x%04X, out=0x%04X\n",
                zone, mode, volume, enabled, inputSels, outputSels);
 
 #ifdef DSP_LIB_SIMULATION_MODE
-    UART_Printf("[DSP_API] [SIM] SetZone(%d, %d, %d, %d, 0x%04X, 0x%04X) simulated\n",
+    UART_Printf("[API] --> [SIM] SetZone(%d, %d, %d, %d, 0x%04X, 0x%04X)\n",
                zone, mode, volume, enabled, inputSels, outputSels);
     result = 0;
 #else
-    /* 呼叫 lib 函式: SetZone(Zone, Mode, Volume, Enabled, InputSels, OutputSels) */
-    result = SetZone((ZoneIndex)zone, mode, volume, enabled ? Enabled : Disabled,
-                     (InputSel_e)inputSels, (OutputSel_e)outputSels);
-#endif
-
-    if (result == 0)
+    if (g_DspLibDisabled)
     {
-        /* 更新本地狀態 */
-        g_Zones[zone].mode = mode;
-        g_Zones[zone].volume = volume;
-        g_Zones[zone].enabled = enabled;
-        g_Zones[zone].inputSels = inputSels;
-        g_Zones[zone].outputSels = outputSels;
-        UART_Printf("[DSP_API] Zone%d set success\n", zone);
+        UART_Printf("[API] --> SetZone() SKIPPED (DSP lib disabled)\n");
+        result = 1;
     }
     else
     {
-        UART_Printf("[DSP_API] Zone%d set failed, result=%d\n", zone, result);
+        UART_Printf("[API] --> SetZone(%d, %d, %d, %d, 0x%04X, 0x%04X)\n",
+                   zone, mode, volume, enabled, inputSels, outputSels);
+        result = SetZone((ZoneIndex)zone, mode, volume, enabled ? Enabled : Disabled,
+                         (InputSel_e)inputSels, (OutputSel_e)outputSels);
+        if (result != 0)
+        {
+            g_DspErrorCount++;
+            if (g_DspErrorCount >= DSP_MAX_CONSECUTIVE_ERRORS)
+            {
+                g_DspLibDisabled = 1;
+                UART_Printf("[API] !!! DSP lib disabled after %lu consecutive errors\n", g_DspErrorCount);
+            }
+        }
+        else
+        {
+            g_DspErrorCount = 0;
+        }
     }
+#endif
 
+    /* 即使 DSP Library 失敗，仍更新內部狀態以保持網頁同步 */
+    g_Zones[zone].mode = mode;
+    g_Zones[zone].volume = volume;
+    g_Zones[zone].enabled = enabled;
+    g_Zones[zone].inputSels = inputSels;
+    g_Zones[zone].outputSels = outputSels;
+
+    UART_Printf("[API] <<< Zone%d result=%d\n", zone, result);
     return result;
 }
 
@@ -428,6 +497,32 @@ int DSP_Amplifier_Get_All_Outputs(DSP_OutputStatus* out_outputs, uint8_t max_cou
 }
 
 /**
+ * @brief 設定 Output Enable
+ * @param channel Output channel (0-9)
+ * @param mode 1=MONO, 2=STEREO
+ * @param enabled 0=Disabled, 1=Enabled
+ * @return 0: 成功, -1: 失敗
+ */
+int DSP_Amplifier_Set_Output_Enable(uint8_t channel, uint8_t mode, uint8_t enabled)
+{
+    if (channel >= MAX_OUTPUT_CHANNELS) return -1;
+
+    UART_Printf("[API] >>> Set Output%d Enable: %s\n", channel, enabled ? "ON" : "OFF");
+
+#ifdef DSP_LIB_SIMULATION_MODE
+    UART_Printf("[API] --> [SIM] SetOutputEnable(%d, %d, %d)\n", channel, enabled, mode);
+#else
+    UART_Printf("[API] --> SetOutputEnable(%d, %d, %d)\n", channel, enabled, mode);
+    SetOutputEnable((OutputChannel_e)channel, enabled ? Enabled : Disabled, (Mode_e)mode);
+#endif
+
+    g_Outputs[channel].mode = mode;
+    g_Outputs[channel].enabled = enabled ? 1 : 0;
+    UART_Printf("[API] <<< Output%d Enable OK\n", channel);
+    return 0;
+}
+
+/**
  * @brief 設定 Output Trim
  */
 int DSP_Amplifier_Set_Output_Trim(uint8_t channel, uint8_t mode, double trim_dB)
@@ -436,16 +531,18 @@ int DSP_Amplifier_Set_Output_Trim(uint8_t channel, uint8_t mode, double trim_dB)
     if (trim_dB < -12.0) trim_dB = -12.0;
     if (trim_dB > 12.0) trim_dB = 12.0;
 
-    UART_Printf("[DSP_API] Output%d Trim: mode=%d, trim=%.1fdB\n", channel, mode, trim_dB);
+    UART_Printf("[API] >>> Set Output%d Trim: %.1fdB\n", channel, trim_dB);
 
 #ifdef DSP_LIB_SIMULATION_MODE
-    UART_Printf("[DSP_API] [SIM] SetOutputTrim(%d, %d, %.1f) simulated\n", channel, mode, trim_dB);
+    UART_Printf("[API] --> [SIM] SetOutputTrim(%d, %d, %.1f)\n", channel, mode, trim_dB);
 #else
+    UART_Printf("[API] --> SetOutputTrim(%d, %d, %.1f)\n", channel, mode, trim_dB);
     SetOutputTrim((OutputChannel_e)channel, (Mode_e)mode, trim_dB);
 #endif
 
     g_Outputs[channel].mode = mode;
     g_Outputs[channel].trim_dB = trim_dB;
+    UART_Printf("[API] <<< Output%d Trim OK\n", channel);
     return 0;
 }
 
@@ -457,16 +554,18 @@ int DSP_Amplifier_Set_Output_Delay(uint8_t channel, uint8_t mode, uint8_t delay_
     if (channel >= MAX_OUTPUT_CHANNELS) return -1;
     if (delay_ms > 30) delay_ms = 30;
 
-    UART_Printf("[DSP_API] Output%d Delay: mode=%d, delay=%dms\n", channel, mode, delay_ms);
+    UART_Printf("[API] >>> Set Output%d Delay: %dms\n", channel, delay_ms);
 
 #ifdef DSP_LIB_SIMULATION_MODE
-    UART_Printf("[DSP_API] [SIM] SetOutputDelay(%d, %d, %d) simulated\n", channel, mode, delay_ms);
+    UART_Printf("[API] --> [SIM] SetOutputDelay(%d, %d, %d)\n", channel, mode, delay_ms);
 #else
+    UART_Printf("[API] --> SetOutputDelay(%d, %d, %d)\n", channel, mode, delay_ms);
     SetOutputDelay((OutputChannel_e)channel, (Mode_e)mode, delay_ms);
 #endif
 
     g_Outputs[channel].mode = mode;
     g_Outputs[channel].delay_ms = delay_ms;
+    UART_Printf("[API] <<< Output%d Delay OK\n", channel);
     return 0;
 }
 
@@ -477,16 +576,18 @@ int DSP_Amplifier_Set_Output_Polarity(uint8_t channel, uint8_t mode, uint8_t pol
 {
     if (channel >= MAX_OUTPUT_CHANNELS) return -1;
 
-    UART_Printf("[DSP_API] Output%d Polarity: mode=%d, pol=%d\n", channel, mode, polarity);
+    UART_Printf("[API] >>> Set Output%d Polarity: %s\n", channel, polarity ? "Inverted" : "Normal");
 
 #ifdef DSP_LIB_SIMULATION_MODE
-    UART_Printf("[DSP_API] [SIM] SetOutputPolarity(%d, %d, %d) simulated\n", channel, mode, polarity);
+    UART_Printf("[API] --> [SIM] SetOutputPolarity(%d, %d, %d)\n", channel, mode, polarity);
 #else
+    UART_Printf("[API] --> SetOutputPolarity(%d, %d, %d)\n", channel, mode, polarity);
     SetOutputPolarity((OutputChannel_e)channel, (Mode_e)mode, polarity);
 #endif
 
     g_Outputs[channel].mode = mode;
     g_Outputs[channel].polarity = polarity ? 1 : 0;
+    UART_Printf("[API] <<< Output%d Polarity OK\n", channel);
     return 0;
 }
 
@@ -497,16 +598,18 @@ int DSP_Amplifier_Set_Output_PinkNoise(uint8_t channel, uint8_t mode, uint8_t en
 {
     if (channel >= MAX_OUTPUT_CHANNELS) return -1;
 
-    UART_Printf("[DSP_API] Output%d PinkNoise: mode=%d, en=%d\n", channel, mode, enabled);
+    UART_Printf("[API] >>> Set Output%d PinkNoise: %s\n", channel, enabled ? "ON" : "OFF");
 
 #ifdef DSP_LIB_SIMULATION_MODE
-    UART_Printf("[DSP_API] [SIM] SetOutputPinkNoise(%d, %d, %d) simulated\n", channel, mode, enabled);
+    UART_Printf("[API] --> [SIM] SetOutputPinkNoise(%d, %d, %d)\n", channel, mode, enabled);
 #else
+    UART_Printf("[API] --> SetOutputPinkNoise(%d, %d, %d)\n", channel, mode, enabled);
     SetOutputPinkNoise((OutputChannel_e)channel, (Mode_e)mode, enabled ? Enabled : Disabled);
 #endif
 
     g_Outputs[channel].mode = mode;
     g_Outputs[channel].pinkNoise = enabled ? 1 : 0;
+    UART_Printf("[API] <<< Output%d PinkNoise OK\n", channel);
     return 0;
 }
 
@@ -519,19 +622,22 @@ int DSP_Amplifier_Set_Output_Limiter(uint8_t channel, uint8_t mode, uint8_t enab
     if (threshold_dB > 0.0) threshold_dB = 0.0;
     if (threshold_dB < -24.0) threshold_dB = -24.0;
 
-    UART_Printf("[DSP_API] Output%d Limiter: mode=%d, en=%d, thresh=%.1fdB\n",
-               channel, mode, enabled, threshold_dB);
+    UART_Printf("[API] >>> Set Output%d Limiter: %s, %.1fdB\n",
+               channel, enabled ? "ON" : "OFF", threshold_dB);
 
 #ifdef DSP_LIB_SIMULATION_MODE
-    UART_Printf("[DSP_API] [SIM] SetOutputLimiter(%d, %d, %d, %.1f) simulated\n",
+    UART_Printf("[API] --> [SIM] SetOutputLimiter(%d, %d, %d, %.1f)\n",
                channel, mode, enabled, threshold_dB);
 #else
+    UART_Printf("[API] --> SetOutputLimiter(%d, %d, %d, %.1f)\n",
+               channel, mode, enabled, threshold_dB);
     SetOutputLimiter((OutputChannel_e)channel, (Mode_e)mode, enabled ? Enabled : Disabled, threshold_dB);
 #endif
 
     g_Outputs[channel].mode = mode;
     g_Outputs[channel].limiter.enabled = enabled ? 1 : 0;
     g_Outputs[channel].limiter.threshold_dB = threshold_dB;
+    UART_Printf("[API] <<< Output%d Limiter OK\n", channel);
     return 0;
 }
 
@@ -544,13 +650,15 @@ int DSP_Amplifier_Set_Output_HighPass(uint8_t channel, uint8_t mode, uint8_t ena
     if (freq < 0.0) freq = 0.0;
     if (freq > 24000.0) freq = 24000.0;
 
-    UART_Printf("[DSP_API] Output%d HP: mode=%d, en=%d, freq=%.0f, ord=%d, shape=%d\n",
-               channel, mode, enabled, freq, order, shape);
+    UART_Printf("[API] >>> Set Output%d HP: %s, %.0fHz, order=%d, shape=%d\n",
+               channel, enabled ? "ON" : "OFF", freq, order, shape);
 
 #ifdef DSP_LIB_SIMULATION_MODE
-    UART_Printf("[DSP_API] [SIM] SetOutputHighPass(%d, %d, %d, %.0f, %d, %d) simulated\n",
+    UART_Printf("[API] --> [SIM] SetOutputHighPass(%d, %d, %d, %.0f, %d, %d)\n",
                channel, enabled, mode, freq, order, shape);
 #else
+    UART_Printf("[API] --> SetOutputHighPass(%d, %d, %d, %.0f, %d, %d)\n",
+               channel, enabled, mode, freq, order, shape);
     SetOutputHighPass((OutputChannel_e)channel, enabled ? Enabled : Disabled, (Mode_e)mode,
                       freq, (Order_e)order, (HPLP_FilterShape_e)shape);
 #endif
@@ -560,6 +668,7 @@ int DSP_Amplifier_Set_Output_HighPass(uint8_t channel, uint8_t mode, uint8_t ena
     g_Outputs[channel].highpass.freq = freq;
     g_Outputs[channel].highpass.order = (DSP_FilterOrder)order;
     g_Outputs[channel].highpass.shape = (DSP_FilterShape)shape;
+    UART_Printf("[API] <<< Output%d HP OK\n", channel);
     return 0;
 }
 
@@ -572,13 +681,15 @@ int DSP_Amplifier_Set_Output_LowPass(uint8_t channel, uint8_t mode, uint8_t enab
     if (freq < 0.0) freq = 0.0;
     if (freq > 24000.0) freq = 24000.0;
 
-    UART_Printf("[DSP_API] Output%d LP: mode=%d, en=%d, freq=%.0f, ord=%d, shape=%d\n",
-               channel, mode, enabled, freq, order, shape);
+    UART_Printf("[API] >>> Set Output%d LP: %s, %.0fHz, order=%d, shape=%d\n",
+               channel, enabled ? "ON" : "OFF", freq, order, shape);
 
 #ifdef DSP_LIB_SIMULATION_MODE
-    UART_Printf("[DSP_API] [SIM] SetOutputLowPass(%d, %d, %d, %.0f, %d, %d) simulated\n",
+    UART_Printf("[API] --> [SIM] SetOutputLowPass(%d, %d, %d, %.0f, %d, %d)\n",
                channel, enabled, mode, freq, order, shape);
 #else
+    UART_Printf("[API] --> SetOutputLowPass(%d, %d, %d, %.0f, %d, %d)\n",
+               channel, enabled, mode, freq, order, shape);
     SetOutputLowPass((OutputChannel_e)channel, enabled ? Enabled : Disabled, (Mode_e)mode,
                      freq, (Order_e)order, (HPLP_FilterShape_e)shape);
 #endif
@@ -588,6 +699,7 @@ int DSP_Amplifier_Set_Output_LowPass(uint8_t channel, uint8_t mode, uint8_t enab
     g_Outputs[channel].lowpass.freq = freq;
     g_Outputs[channel].lowpass.order = (DSP_FilterOrder)order;
     g_Outputs[channel].lowpass.shape = (DSP_FilterShape)shape;
+    UART_Printf("[API] <<< Output%d LP OK\n", channel);
     return 0;
 }
 
@@ -604,13 +716,15 @@ int DSP_Amplifier_Set_Output_EQ(uint8_t channel, uint8_t mode, uint8_t eq_index,
     if (q < 0.1) q = 0.1;
     if (q > 8.0) q = 8.0;
 
-    UART_Printf("[DSP_API] Output%d EQ%d: mode=%d, en=%d, type=%d, freq=%.0f, gain=%.1f, Q=%.2f\n",
-               channel, eq_index, mode, enabled, type, freq, gain, q);
+    UART_Printf("[API] >>> Set Output%d EQ%d: %s, type=%d, %.0fHz, %.1fdB, Q=%.2f\n",
+               channel, eq_index, enabled ? "ON" : "OFF", type, freq, gain, q);
 
 #ifdef DSP_LIB_SIMULATION_MODE
-    UART_Printf("[DSP_API] [SIM] SetOutputEQ(%d, %d, %d, %d, %d, %.0f, %.1f, %.2f) simulated\n",
+    UART_Printf("[API] --> [SIM] SetOutputEQ(%d, %d, %d, %d, %d, %.0f, %.1f, %.2f)\n",
                channel, enabled, mode, eq_index, type, freq, gain, q);
 #else
+    UART_Printf("[API] --> SetOutputEQ(%d, %d, %d, %d, %d, %.0f, %.1f, %.2f)\n",
+               channel, enabled, mode, eq_index, type, freq, gain, q);
     SetOutputEQ((OutputChannel_e)channel, enabled ? Enabled : Disabled, (Mode_e)mode,
                 (EQs_e)eq_index, (EQ_Shape_e)type, freq, gain, q);
 #endif
@@ -621,6 +735,7 @@ int DSP_Amplifier_Set_Output_EQ(uint8_t channel, uint8_t mode, uint8_t eq_index,
     g_Outputs[channel].eq[eq_index].freq = freq;
     g_Outputs[channel].eq[eq_index].gain = gain;
     g_Outputs[channel].eq[eq_index].q = q;
+    UART_Printf("[API] <<< Output%d EQ%d OK\n", channel, eq_index);
     return 0;
 }
 
@@ -677,15 +792,19 @@ void CommonDspJob(void)
  */
 static void DSP_Job_Timer_Callback(NeonRTOS_TimerHandle timer)
 {
-    /* 只有在 Power ON 狀態才執行 DSP Job */
+    /* 只有在 Power ON 狀態且 DSP Library 未被停用時才執行 DSP Job */
     if (g_SystemStatus.power == DSP_POWER_ON)
     {
 #ifdef DSP_LIB_SIMULATION_MODE
         /* 模擬模式：只輸出訊息 */
         /* 不輸出訊息避免 log 太多 */
 #else
-        /* 呼叫 DSP Library 的 JobPer20ms() */
-        JobPer20ms();
+        /* 如果 DSP Library 被停用，不呼叫 JobPer20ms() 避免持續錯誤 */
+        if (!g_DspLibDisabled)
+        {
+            /* 呼叫 DSP Library 的 JobPer20ms() */
+            JobPer20ms();
+        }
 #endif
     }
 }
@@ -977,8 +1096,7 @@ static void DSP_Settings_CopyFromState(DSP_Settings* settings)
 static void DSP_Settings_CopyToState(const DSP_Settings* settings)
 {
     /* 注意：Power 狀態不自動恢復，開機時預設為 OFF */
-    /* g_SystemStatus = settings->system; */
-    g_SystemStatus.power = DSP_POWER_OFF;  /* 開機時總是從 OFF 開始 */
+    g_SystemStatus.power = DSP_POWER_OFF;
 
     memcpy(g_InputChannels, settings->inputs, sizeof(g_InputChannels));
     memcpy(g_Zones, settings->zones, sizeof(g_Zones));
@@ -988,10 +1106,11 @@ static void DSP_Settings_CopyToState(const DSP_Settings* settings)
 /**
  * @brief 檢查 Flash 中的設定是否有效
  * @return 1: 有效, 0: 無效
+ * @note 使用 static 變數避免 stack overflow (DSP_Settings 結構很大)
  */
 int DSP_Settings_IsValid(void)
 {
-    DSP_Settings settings;
+    static DSP_Settings settings;  /* 使用 static 避免 stack overflow */
 
     /* 從 Flash 讀取設定 */
     DSP_Flash_Read(DSP_SETTINGS_FLASH_ADDR, (uint8_t*)&settings, sizeof(DSP_Settings));
@@ -1030,10 +1149,11 @@ int DSP_Settings_IsValid(void)
 /**
  * @brief 儲存目前設定到 Flash
  * @return 0: 成功, -1: 失敗
+ * @note 使用 static 變數避免 stack overflow (DSP_Settings 結構很大)
  */
 int DSP_Settings_Save(void)
 {
-    DSP_Settings settings;
+    static DSP_Settings settings;  /* 使用 static 避免 stack overflow */
 
     UART_Printf("[DSP_API] Saving settings to Flash...\n");
 
@@ -1077,10 +1197,11 @@ int DSP_Settings_Save(void)
 /**
  * @brief 從 Flash 載入設定
  * @return 0: 成功, -1: 失敗 (載入預設值)
+ * @note 使用 static 變數避免 stack overflow (DSP_Settings 結構很大)
  */
 int DSP_Settings_Load(void)
 {
-    DSP_Settings settings;
+    static DSP_Settings settings;  /* 使用 static 避免 stack overflow */
 
     UART_Printf("[DSP_API] Loading settings from Flash...\n");
 
@@ -1106,10 +1227,11 @@ int DSP_Settings_Load(void)
 /**
  * @brief 重設為預設設定 (Reset Demo)
  * @return 0: 成功, -1: 失敗
+ * @note 使用 static 變數避免 stack overflow (DSP_Settings 結構很大)
  */
 int DSP_Settings_Reset(void)
 {
-    DSP_Settings settings;
+    static DSP_Settings settings;  /* 使用 static 避免 stack overflow */
 
     UART_Printf("[DSP_API] Resetting to default settings...\n");
 

@@ -68,6 +68,9 @@ const DSP_API = {
   async setOutputPinkNoise(ch, mode, enabled) {
     return this.request(`/DSP/Output/${ch}/PinkNoise`, { method: 'POST', body: JSON.stringify({ mode, enabled: enabled ? 1 : 0 }) });
   },
+  async setOutputEnabled(ch, mode, enabled) {
+    return this.request(`/DSP/Output/${ch}/Enabled`, { method: 'POST', body: JSON.stringify({ mode, enabled: enabled ? 1 : 0 }) });
+  },
   async setOutputLimiter(ch, mode, enabled, threshold) {
     return this.request(`/DSP/Output/${ch}/Limiter`, { method: 'POST', body: JSON.stringify({ mode, enabled: enabled ? 1 : 0, threshold }) });
   },
@@ -82,8 +85,13 @@ const DSP_API = {
   },
 
   // Settings API
-  async saveSettings() { return this.request('/DSP/Settings/Save', { method: 'POST' }); },
-  async resetSettings() { return this.request('/DSP/Settings/Reset', { method: 'POST' }); }
+  async saveSettings() { return this.request('/DSP/Settings/Save', { method: 'POST', body: '{}' }); },
+  async resetSettings() { return this.request('/DSP/Settings/Reset', { method: 'POST', body: '{}' }); },
+
+  // Debug/State API
+  async getState() { return this.request('/DSP/State'); },
+  async getRegisters() { return this.request('/DSP/Registers'); },
+  async getParameters() { return this.request('/DSP/Parameters'); }
 };
 
 // ==================== 頁面初始化函式 ====================
@@ -246,6 +254,41 @@ async function initOutputPage() {
 // Settings 頁面初始化
 async function initSettingsPage() {
   console.log('[Settings] Initializing...');
+
+  // 取得三個 pre 元素
+  const statePreEl = document.getElementById('internal-ui-state-pre');
+  const registersPreEl = document.getElementById('dsp-registers-pre');
+  const parametersPreEl = document.getElementById('dsp-parameters-pre');
+
+  // 並行載入三個 API
+  try {
+    const [stateData, registersData, parametersData] = await Promise.all([
+      DSP_API.getState().catch(e => ({ error: 'Failed to load state' })),
+      DSP_API.getRegisters().catch(e => ({ error: 'Failed to load registers' })),
+      DSP_API.getParameters().catch(e => ({ error: 'Failed to load parameters' }))
+    ]);
+
+    // 更新 Internal UI State
+    if (statePreEl) {
+      statePreEl.textContent = JSON.stringify(stateData, null, 2);
+      console.log('[Settings] Internal UI State loaded');
+    }
+
+    // 更新 DSP Register Addresses
+    if (registersPreEl) {
+      registersPreEl.textContent = JSON.stringify(registersData, null, 2);
+      console.log('[Settings] DSP Registers loaded');
+    }
+
+    // 更新 DSP Parameters
+    if (parametersPreEl) {
+      parametersPreEl.textContent = JSON.stringify(parametersData, null, 2);
+      console.log('[Settings] DSP Parameters loaded');
+    }
+
+  } catch (e) {
+    console.error('[Settings] Failed to load debug data:', e);
+  }
 }
 
 // ==================== 事件綁定函式 ====================
@@ -287,6 +330,36 @@ function bindDashboardEvents() {
         console.error(`[Dashboard] Zone ${zoneNumber} volume set failed`);
       }
     });
+  });
+
+  // Zone Input Select (Dashboard 頁面的 Zone 卡片上的 Input 選擇下拉選單)
+  const zoneCards = document.querySelectorAll('.card.bg-base-100');
+  zoneCards.forEach((card, cardIndex) => {
+    const zoneIndex = cardIndex;  // Dashboard 顯示 Zone 1-4, 對應 API index 0-3
+    const inputSelect = card.querySelector('select.select-bordered');
+
+    if (inputSelect) {
+      inputSelect.addEventListener('change', async function() {
+        // 計算 inputSels bitmask
+        let inputSels = 0;
+        if (this.value !== '') {
+          const inputChannel = parseInt(this.value);
+          // Stereo 模式：選擇的 channel 和下一個 channel
+          inputSels = (1 << inputChannel) | (1 << (inputChannel + 1));
+        }
+
+        // 取得目前的 volume
+        const rangeInput = card.querySelector('input.range[data-zone]');
+        const volume = rangeInput ? parseInt(rangeInput.value) : 50;
+
+        try {
+          await DSP_API.setZone(zoneIndex, { mode: 2, volume, enabled: true, inputSels, outputSels: 0 });
+          console.log(`[Dashboard] Zone ${zoneIndex + 1} input set to channel:`, this.value || 'None');
+        } catch (e) {
+          console.error(`[Dashboard] Zone ${zoneIndex + 1} input set failed`);
+        }
+      });
+    }
   });
 
   // Reset Demo Button
@@ -366,7 +439,42 @@ function bindZoneEvents() {
 
   cards.forEach((card, zoneIndex) => {
     const rangeInput = card.querySelector('input.range');
+    const inputSelect = card.querySelector('select');  // Input 選擇下拉選單
+    const outputCheckboxes = card.querySelectorAll('.checkbox.checkbox-primary');  // Output 勾選框
 
+    // Helper: 取得目前 Zone 的所有設定並發送 API
+    async function sendZoneSettings() {
+      const volume = parseInt(rangeInput?.value) || 50;
+      const mode = 2;  // Stereo
+      const enabled = true;
+
+      // 計算 inputSels bitmask
+      let inputSels = 0;
+      if (inputSelect && inputSelect.value !== '') {
+        const inputChannel = parseInt(inputSelect.value);
+        // Stereo 模式：選擇的 channel 和下一個 channel
+        inputSels = (1 << inputChannel) | (1 << (inputChannel + 1));
+      }
+
+      // 計算 outputSels bitmask
+      let outputSels = 0;
+      outputCheckboxes.forEach((checkbox, idx) => {
+        if (checkbox.checked) {
+          // Stereo 模式：每個勾選框代表兩個 channel
+          const outputChannel = idx * 2;
+          outputSels |= (1 << outputChannel) | (1 << (outputChannel + 1));
+        }
+      });
+
+      try {
+        await DSP_API.setZone(zoneIndex, { mode, volume, enabled, inputSels, outputSels });
+        console.log(`[Zone] Zone ${zoneIndex} set: vol=${volume}, in=0x${inputSels.toString(16)}, out=0x${outputSels.toString(16)}`);
+      } catch (e) {
+        console.error(`[Zone] Zone ${zoneIndex} set failed`);
+      }
+    }
+
+    // Volume slider 事件
     if (rangeInput) {
       rangeInput.addEventListener('change', async function() {
         const volume = parseInt(this.value);
@@ -376,6 +484,16 @@ function bindZoneEvents() {
         } catch (e) { console.error(`[Zone] Zone ${zoneIndex} volume set failed`); }
       });
     }
+
+    // Input 選擇事件
+    if (inputSelect) {
+      inputSelect.addEventListener('change', sendZoneSettings);
+    }
+
+    // Output 勾選框事件
+    outputCheckboxes.forEach(checkbox => {
+      checkbox.addEventListener('change', sendZoneSettings);
+    });
   });
 }
 
@@ -478,6 +596,92 @@ function bindOutputEvents() {
       if (eqGain) eqGain.addEventListener('change', sendThisEQ);
       if (eqQ) eqQ.addEventListener('change', sendThisEQ);
     }
+
+    // Trim 事件綁定 (toggle + 數值)
+    const trimToggle = card.querySelector('input[data-parameter="trim"]');
+    const trimLabel = card.querySelector('label[data-parameter="trim"]');
+    const trimInput = trimLabel?.querySelector('input[type="number"]');
+
+    async function sendTrim() {
+      const enabled = trimToggle?.checked || false;
+      const trim = parseFloat(trimInput?.value) || 0;
+      if (enabled) {
+        try {
+          await DSP_API.setOutputTrim(outputChannel, 2, trim);
+          console.log(`[Output] Ch${outputChannel} trim set to:`, trim);
+        } catch (e) { console.error(`[Output] Ch${outputChannel} trim set failed`); }
+      }
+    }
+
+    if (trimToggle) trimToggle.addEventListener('change', sendTrim);
+    if (trimInput) trimInput.addEventListener('change', sendTrim);
+
+    // Delay 事件綁定 (toggle + 數值)
+    const delayToggle = card.querySelector('input[data-parameter="delay"]');
+    const delayLabel = card.querySelector('label[data-parameter="delay"]');
+    const delayInput = delayLabel?.querySelector('input[type="number"]');
+
+    async function sendDelay() {
+      const enabled = delayToggle?.checked || false;
+      const delay = parseInt(delayInput?.value) || 0;
+      if (enabled) {
+        try {
+          await DSP_API.setOutputDelay(outputChannel, 2, delay);
+          console.log(`[Output] Ch${outputChannel} delay set to:`, delay);
+        } catch (e) { console.error(`[Output] Ch${outputChannel} delay set failed`); }
+      }
+    }
+
+    if (delayToggle) delayToggle.addEventListener('change', sendDelay);
+    if (delayInput) delayInput.addEventListener('change', sendDelay);
+
+    // Polarity 事件綁定 (toggle + 選擇)
+    const polarityToggle = card.querySelector('input[data-parameter="polarity"]');
+    const polarityLabel = card.querySelector('label[data-parameter="polarity"]');
+    const polaritySelect = polarityLabel?.querySelector('select');
+
+    async function sendPolarity() {
+      const enabled = polarityToggle?.checked || false;
+      const polarity = polaritySelect?.value === 'invert' ? 1 : 0;
+      if (enabled) {
+        try {
+          await DSP_API.setOutputPolarity(outputChannel, 2, polarity);
+          console.log(`[Output] Ch${outputChannel} polarity set to:`, polaritySelect?.value);
+        } catch (e) { console.error(`[Output] Ch${outputChannel} polarity set failed`); }
+      }
+    }
+
+    if (polarityToggle) polarityToggle.addEventListener('change', sendPolarity);
+    if (polaritySelect) polaritySelect.addEventListener('change', sendPolarity);
+
+    // Limiter 事件綁定 (toggle + 數值)
+    const limiterToggle = card.querySelector('input[data-parameter="limiter"]');
+    const limiterLabel = card.querySelector('label[data-parameter="limiter"]');
+    const limiterInput = limiterLabel?.querySelector('input[type="number"]');
+
+    async function sendLimiter() {
+      const enabled = limiterToggle?.checked || false;
+      const threshold = parseFloat(limiterInput?.value) || 0;
+      try {
+        await DSP_API.setOutputLimiter(outputChannel, 2, enabled, threshold);
+        console.log(`[Output] Ch${outputChannel} limiter set: enabled=${enabled}, threshold=${threshold}`);
+      } catch (e) { console.error(`[Output] Ch${outputChannel} limiter set failed`); }
+    }
+
+    if (limiterToggle) limiterToggle.addEventListener('change', sendLimiter);
+    if (limiterInput) limiterInput.addEventListener('change', sendLimiter);
+
+    // Pink Noise 事件綁定
+    const pinkNoiseToggle = card.querySelector('input[data-parameter="pinknoise"]');
+    if (pinkNoiseToggle) {
+      pinkNoiseToggle.addEventListener('change', async function() {
+        const enabled = this.checked;
+        try {
+          await DSP_API.setOutputPinkNoise(outputChannel, 2, enabled);
+          console.log(`[Output] Ch${outputChannel} pink noise set to:`, enabled);
+        } catch (e) { console.error(`[Output] Ch${outputChannel} pink noise set failed`); }
+      });
+    }
   });
 }
 
@@ -576,11 +780,13 @@ document.addEventListener('DOMContentLoaded', async function () {
   // Zone Management Mode 切換功能 for zone-management.html
   if (currentPage === 'zone-management') {
     bindZoneModeChangeEvents();
+    bindZoneManagementApiEvents();  // 綁定 enabled toggle API 呼叫事件
   }
   
   // Output Management Mode 切換功能 for output-management.html
   if (currentPage === 'output-management') {
     bindOutputModeChangeEvents();
+    bindOutputManagementApiEvents();  // 綁定 enabled toggle API 呼叫事件
   }
   
   // Fixed volume 切換功能
@@ -1376,6 +1582,7 @@ function splitToMonoCards(originalCard, container, title) {
   
   // 重新綁定事件
   bindModeChangeEvents();
+  bindInputEvents();  // 綁定新卡片的 trim、enabled 等 API 呼叫事件
 }
 
 // 將兩個 Mono card 合併為一個 Stereo card
@@ -1436,6 +1643,7 @@ function mergeToStereoCard(originalCard, container, title) {
     
     // 重新綁定事件
     bindModeChangeEvents();
+    bindInputEvents();  // 綁定新卡片的 trim、enabled 等 API 呼叫事件
   }
 }
 
@@ -1819,6 +2027,46 @@ function bindOutputCheckboxEvents(zoneCard) {
   });
 }
 
+// Zone Management API 事件綁定 (enabled toggle)
+function bindZoneManagementApiEvents() {
+  const zoneCards = document.querySelectorAll('.zone-card');
+
+  zoneCards.forEach(card => {
+    const zoneNumber = parseInt(card.getAttribute('data-zone')) || 0;
+    const channel = card.getAttribute('data-channel'); // 'Left', 'Right', or null for Stereo
+    const enabledToggle = card.querySelector('.toggle.toggle-success');
+    const modeSelect = card.querySelector('.zone-mode-select');
+
+    if (enabledToggle) {
+      // 移除舊的事件監聽器 (clone and replace)
+      const newToggle = enabledToggle.cloneNode(true);
+      enabledToggle.parentNode.replaceChild(newToggle, enabledToggle);
+
+      newToggle.addEventListener('change', async function() {
+        const enabled = this.checked;
+        const mode = modeSelect?.value === 'Mono' ? 1 : 2;
+
+        // 計算實際的 zone index
+        // Zone Management 頁面: Zone 1~4 對應 API zone 0~3, Zone 5~8 對應 API zone 4~7
+        // Mono 模式: Left 使用原 zone index, Right 使用 zone index + 4 (或對應的配對 zone)
+        let apiZoneIndex = zoneNumber - 1;
+
+        if (channel === 'Right') {
+          // Mono Right channel 對應到 Zone 5-8 (index 4-7)
+          apiZoneIndex = zoneNumber - 1 + 4;
+        }
+
+        try {
+          await DSP_API.setZone(apiZoneIndex, { mode, volume: 50, enabled, inputSels: 0, outputSels: 0 });
+          console.log(`[Zone Management] Zone ${zoneNumber} ${channel || ''} enabled set to:`, enabled);
+        } catch (e) {
+          console.error(`[Zone Management] Zone ${zoneNumber} ${channel || ''} set failed`);
+        }
+      });
+    }
+  });
+}
+
 // Zone Management Mode 切換事件綁定
 function bindZoneModeChangeEvents() {
   const zoneCards = document.querySelectorAll('.zone-card');
@@ -1869,9 +2117,10 @@ function splitZoneToMonoCards(originalCard, container, zoneNumber) {
     container.appendChild(monoCard1);
     container.appendChild(monoCard2);
   }
-  
+
   // 重新綁定事件
   bindZoneModeChangeEvents();
+  bindZoneManagementApiEvents();  // 綁定新卡片的 enabled toggle API 呼叫事件
 }
 
 // 將兩個 Zone Mono card 合併為一個 Stereo card
@@ -1922,9 +2171,10 @@ function mergeZoneToStereoCard(originalCard, container, zoneNumber) {
     } else {
       container.appendChild(stereoCard);
     }
-    
+
     // 重新綁定事件
     bindZoneModeChangeEvents();
+    bindZoneManagementApiEvents();  // 綁定新卡片的 enabled toggle API 呼叫事件
   }
 }
 
@@ -2017,6 +2267,45 @@ function isZoneMonoCard(card) {
   return hasChannel && hasZoneData;
 }
 
+// Output Management API 事件綁定 (enabled toggle)
+function bindOutputManagementApiEvents() {
+  const outputCards = document.querySelectorAll('.output-card');
+
+  outputCards.forEach(card => {
+    const outputAttr = card.getAttribute('data-output');
+    const enabledToggle = card.querySelector('.toggle.toggle-success');
+    const modeSelect = card.querySelector('.output-mode-select');
+
+    if (enabledToggle) {
+      // 移除舊的事件監聽器 (clone and replace)
+      const newToggle = enabledToggle.cloneNode(true);
+      enabledToggle.parentNode.replaceChild(newToggle, enabledToggle);
+
+      newToggle.addEventListener('change', async function() {
+        const enabled = this.checked;
+        const mode = modeSelect?.value === 'Mono' ? 1 : 2;
+
+        // 解析 output channel (可能是 "1-2" 或 "1")
+        let outputChannel = 0;
+        if (outputAttr.includes('-')) {
+          // Stereo: "1-2" -> channel 0
+          outputChannel = parseInt(outputAttr.split('-')[0]) - 1;
+        } else {
+          // Mono: "1" -> channel 0
+          outputChannel = parseInt(outputAttr) - 1;
+        }
+
+        try {
+          await DSP_API.setOutputEnabled(outputChannel, mode, enabled);
+          console.log(`[Output Management] Output ${outputAttr} enabled set to:`, enabled);
+        } catch (e) {
+          console.error(`[Output Management] Output ${outputAttr} set failed`);
+        }
+      });
+    }
+  });
+}
+
 // Output Management Mode 切換事件綁定
 function bindOutputModeChangeEvents() {
   const outputCards = document.querySelectorAll('.output-card');
@@ -2070,9 +2359,10 @@ function splitOutputToMonoCards(originalCard, container, outputRange) {
     container.appendChild(monoCard1);
     container.appendChild(monoCard2);
   }
-  
+
   // 重新綁定事件
   bindOutputModeChangeEvents();
+  bindOutputManagementApiEvents();  // 綁定新卡片的 enabled toggle API 呼叫事件
 }
 
 // 將兩個 Output Mono card 合併為一個 Stereo card
@@ -2131,9 +2421,10 @@ function mergeOutputToStereoCard(originalCard, container, outputRange) {
     } else {
       container.appendChild(stereoCard);
     }
-    
+
     // 重新綁定事件
     bindOutputModeChangeEvents();
+    bindOutputManagementApiEvents();  // 綁定新卡片的 enabled toggle API 呼叫事件
   }
 }
 

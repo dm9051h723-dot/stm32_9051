@@ -51,26 +51,10 @@ typedef enum hwGPIO_Interrupt_Action_t
   hwGPIO_Interrupt_Action_MAX = 4
 } hwGPIO_Interrupt_Action;
 
-typedef enum hwGPIO_Port_Name_t{
-    hwGPIO_Port_A = 0,
-    hwGPIO_Port_B = 1,
-    hwGPIO_Port_C = 2,
-    hwGPIO_Port_D = 3,
-    hwGPIO_Port_E = 4,
-    hwGPIO_Port_F = 5,
-    hwGPIO_Port_G = 6,
-    hwGPIO_Port_H = 7,
-    hwGPIO_Port_I = 8
-} hwGPIO_Port_Name;
-
-typedef struct{
-    uint8_t num_of_pins;
-    hwGPIO_Pin* pin_list;
-    uint32_t pin_mask;
-    hwGPIO_Direction port_dir;
-    hwGPIO_Pull_Mode port_pull_mode;
-    port_t mbed_port_obj;
-}hwGPIO_Port_Obj;
+//internal use
+extern bool gpio_pin_init_status[hwGPIO_Pin_MAX];
+void GPIO_Enable_RCC_Clock(GPIO_TypeDef * base);
+void GPIO_Disable_RCC_Clock(GPIO_TypeDef * base);
 
 bool GPIO_Pin_is_Init(hwGPIO_Pin pin);
 hwGPIO_OpStatus GPIO_Pin_Init(hwGPIO_Pin pin, hwGPIO_Direction dir, hwGPIO_Pull_Mode pull_mode);
@@ -94,13 +78,6 @@ bool GPIO_Interrupt_Is_Enabled(hwGPIO_Int_Pin irq_pin);
 hwGPIO_OpStatus GPIO_Interrupt_Enable(hwGPIO_Int_Pin pin);
 hwGPIO_OpStatus GPIO_Interrupt_Disable(hwGPIO_Int_Pin pin);
 hwGPIO_OpStatus GPIO_Interrupt_Pin_Read(hwGPIO_Int_Pin pin, bool* level);
-
-hwGPIO_OpStatus GPIO_Port_Init(hwGPIO_Port_Obj* port_obj, uint8_t num_of_pins, const hwGPIO_Pin pin_list[], hwGPIO_Direction dir);
-hwGPIO_OpStatus GPIO_Port_DeInit(hwGPIO_Port_Obj* port_obj);
-hwGPIO_OpStatus GPIO_Port_Set_Direction(hwGPIO_Port_Obj* port_obj, hwGPIO_Direction dir);
-hwGPIO_OpStatus GPIO_Port_Get_Direction(hwGPIO_Port_Obj* port_obj, hwGPIO_Direction* dir);
-hwGPIO_OpStatus GPIO_Port_Write(hwGPIO_Port_Obj* port_obj, uint32_t value);
-hwGPIO_OpStatus GPIO_Port_Read(hwGPIO_Port_Obj* port_obj, uint32_t* value);
 
 #ifdef  __cplusplus
 }

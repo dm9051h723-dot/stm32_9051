@@ -1,263 +1,886 @@
 
 #include "GPIO_Pin_STM32H723.h"
 
-#ifdef STM32H723xx
-PinName GPIO_Map_Soc_Pin(hwGPIO_Pin pin)
+GPIO_TypeDef * GPIO_Map_Soc_Base(hwGPIO_Pin pin)
 {
-    PinName socPin = NC;
+    GPIO_TypeDef * socBase = NULL;
     switch(pin)
     {
-        case hwGPIO_Pin_A0: socPin = PA_0; break;
-        case hwGPIO_Pin_A1: socPin = PA_1; break;
-        case hwGPIO_Pin_A2: socPin = PA_2; break;
-        case hwGPIO_Pin_A3: socPin = PA_3; break;
-        case hwGPIO_Pin_A4: socPin = PA_4; break;
-        case hwGPIO_Pin_A5: socPin = PA_5; break;
-        case hwGPIO_Pin_A6: socPin = PA_6; break;
-        case hwGPIO_Pin_A7: socPin = PA_7; break;
-        case hwGPIO_Pin_A8: socPin = PA_8; break;
-        case hwGPIO_Pin_A9: socPin = PA_9; break;
-        case hwGPIO_Pin_A10: socPin = PA_10; break;
-        case hwGPIO_Pin_A11: socPin = PA_11; break;
-        case hwGPIO_Pin_A12: socPin = PA_12; break;
-        case hwGPIO_Pin_A13: socPin = PA_13; break;
-        case hwGPIO_Pin_A14: socPin = PA_14; break;
-        case hwGPIO_Pin_A15: socPin = PA_15; break;
-        case hwGPIO_Pin_B0: socPin = PB_0; break;
-        case hwGPIO_Pin_B1: socPin = PB_1; break;
-        case hwGPIO_Pin_B2: socPin = PB_2; break;
-        case hwGPIO_Pin_B3: socPin = PB_3; break;
-        case hwGPIO_Pin_B4: socPin = PB_4; break;
-        case hwGPIO_Pin_B5: socPin = PB_5; break;
-        case hwGPIO_Pin_B6: socPin = PB_6; break;
-        case hwGPIO_Pin_B7: socPin = PB_7; break;
-        case hwGPIO_Pin_B8: socPin = PB_8; break;
-        case hwGPIO_Pin_B9: socPin = PB_9; break;
-        case hwGPIO_Pin_B10: socPin = PB_10; break;
-        case hwGPIO_Pin_B11: socPin = PB_11; break;
-        case hwGPIO_Pin_B12: socPin = PB_12; break;
-        case hwGPIO_Pin_B13: socPin = PB_13; break;
-        case hwGPIO_Pin_B14: socPin = PB_14; break;
-        case hwGPIO_Pin_B15: socPin = PB_15; break;
-        case hwGPIO_Pin_C0: socPin = PC_0; break;
-        case hwGPIO_Pin_C1: socPin = PC_1; break;
-        case hwGPIO_Pin_C2: socPin = PC_2; break;
-        case hwGPIO_Pin_C3: socPin = PC_3; break;
-        case hwGPIO_Pin_C4: socPin = PC_4; break;
-        case hwGPIO_Pin_C5: socPin = PC_5; break;
-        case hwGPIO_Pin_C6: socPin = PC_6; break;
-        case hwGPIO_Pin_C7: socPin = PC_7; break;
-        case hwGPIO_Pin_C8: socPin = PC_8; break;
-        case hwGPIO_Pin_C9: socPin = PC_9; break;
-        case hwGPIO_Pin_C10: socPin = PC_10; break;
-        case hwGPIO_Pin_C11: socPin = PC_11; break;
-        case hwGPIO_Pin_C12: socPin = PC_12; break;
-        case hwGPIO_Pin_C13: socPin = PC_13; break;
-        case hwGPIO_Pin_C14: socPin = PC_14; break;
-        case hwGPIO_Pin_C15: socPin = PC_15; break;
-        case hwGPIO_Pin_D0: socPin = PD_0; break;
-        case hwGPIO_Pin_D1: socPin = PD_1; break;
-        case hwGPIO_Pin_D2: socPin = PD_2; break;
-        case hwGPIO_Pin_D3: socPin = PD_3; break;
-        case hwGPIO_Pin_D4: socPin = PD_4; break;
-        case hwGPIO_Pin_D5: socPin = PD_5; break;
-        case hwGPIO_Pin_D6: socPin = PD_6; break;
-        case hwGPIO_Pin_D7: socPin = PD_7; break;
-        case hwGPIO_Pin_D8: socPin = PD_8; break;
-        case hwGPIO_Pin_D9: socPin = PD_9; break;
-        case hwGPIO_Pin_D10: socPin = PD_10; break;
-        case hwGPIO_Pin_D11: socPin = PD_11; break;
-        case hwGPIO_Pin_D12: socPin = PD_12; break;
-        case hwGPIO_Pin_D13: socPin = PD_13; break;
-        case hwGPIO_Pin_D14: socPin = PD_14; break;
-        case hwGPIO_Pin_D15: socPin = PD_15; break;
-        case hwGPIO_Pin_E0: socPin = PE_0; break;
-        case hwGPIO_Pin_E1: socPin = PE_1; break;
-        case hwGPIO_Pin_E2: socPin = PE_2; break;
-        case hwGPIO_Pin_E3: socPin = PE_3; break;
-        case hwGPIO_Pin_E4: socPin = PE_4; break;
-        case hwGPIO_Pin_E5: socPin = PE_5; break;
-        case hwGPIO_Pin_E6: socPin = PE_6; break;
-        case hwGPIO_Pin_E7: socPin = PE_7; break;
-        case hwGPIO_Pin_E8: socPin = PE_8; break;
-        case hwGPIO_Pin_E9: socPin = PE_9; break;
-        case hwGPIO_Pin_E10: socPin = PE_10; break;
-        case hwGPIO_Pin_E11: socPin = PE_11; break;
-        case hwGPIO_Pin_E12: socPin = PE_12; break;
-        case hwGPIO_Pin_E13: socPin = PE_13; break;
-        case hwGPIO_Pin_E14: socPin = PE_14; break;
-        case hwGPIO_Pin_E15: socPin = PE_15; break;
-        case hwGPIO_Pin_F0: socPin = PF_0; break;
-        case hwGPIO_Pin_F1: socPin = PF_1; break;
-        case hwGPIO_Pin_F2: socPin = PF_2; break;
-        case hwGPIO_Pin_F3: socPin = PF_3; break;
-        case hwGPIO_Pin_F4: socPin = PF_4; break;
-        case hwGPIO_Pin_F5: socPin = PF_5; break;
-        case hwGPIO_Pin_F6: socPin = PF_6; break;
-        case hwGPIO_Pin_F7: socPin = PF_7; break;
-        case hwGPIO_Pin_F8: socPin = PF_8; break;
-        case hwGPIO_Pin_F9: socPin = PF_9; break;
-        case hwGPIO_Pin_F10: socPin = PF_10; break;
-        case hwGPIO_Pin_F11: socPin = PF_11; break;
-        case hwGPIO_Pin_F12: socPin = PF_12; break;
-        case hwGPIO_Pin_F13: socPin = PF_13; break;
-        case hwGPIO_Pin_F14: socPin = PF_14; break;
-        case hwGPIO_Pin_F15: socPin = PF_15; break;
-        case hwGPIO_Pin_G0: socPin = PG_0; break;
-        case hwGPIO_Pin_G1: socPin = PG_1; break;
-        case hwGPIO_Pin_G2: socPin = PG_2; break;
-        case hwGPIO_Pin_G3: socPin = PG_3; break;
-        case hwGPIO_Pin_G4: socPin = PG_4; break;
-        case hwGPIO_Pin_G5: socPin = PG_5; break;
-        case hwGPIO_Pin_G6: socPin = PG_6; break;
-        case hwGPIO_Pin_G7: socPin = PG_7; break;
-        case hwGPIO_Pin_G8: socPin = PG_8; break;
-        case hwGPIO_Pin_G9: socPin = PG_9; break;
-        case hwGPIO_Pin_G10: socPin = PG_10; break;
-        case hwGPIO_Pin_G11: socPin = PG_11; break;
-        case hwGPIO_Pin_G12: socPin = PG_12; break;
-        case hwGPIO_Pin_G13: socPin = PG_13; break;
-        case hwGPIO_Pin_G15: socPin = PG_15; break;
-        case hwGPIO_Pin_H0: socPin = PH_0; break;
-        case hwGPIO_Pin_H1: socPin = PH_1; break;
+        case hwGPIO_Pin_A0:
+        case hwGPIO_Pin_A1:
+        case hwGPIO_Pin_A2:
+        case hwGPIO_Pin_A3:
+        case hwGPIO_Pin_A4:
+        case hwGPIO_Pin_A5:
+        case hwGPIO_Pin_A6:
+        case hwGPIO_Pin_A7:
+        case hwGPIO_Pin_A8:
+        case hwGPIO_Pin_A9:
+        case hwGPIO_Pin_A10:
+        case hwGPIO_Pin_A11:
+        case hwGPIO_Pin_A12:
+        case hwGPIO_Pin_A13:
+        case hwGPIO_Pin_A14:
+        case hwGPIO_Pin_A15:
+            socBase = GPIOA;
+            break;
+        case hwGPIO_Pin_B0:
+        case hwGPIO_Pin_B1:
+        case hwGPIO_Pin_B2:
+        case hwGPIO_Pin_B3:
+        case hwGPIO_Pin_B4:
+        case hwGPIO_Pin_B5:
+        case hwGPIO_Pin_B6:
+        case hwGPIO_Pin_B7:
+        case hwGPIO_Pin_B8:
+        case hwGPIO_Pin_B9:
+        case hwGPIO_Pin_B10:
+        case hwGPIO_Pin_B11:
+        case hwGPIO_Pin_B12:
+        case hwGPIO_Pin_B13:
+        case hwGPIO_Pin_B14:
+        case hwGPIO_Pin_B15:
+            socBase = GPIOB;
+            break;
+        case hwGPIO_Pin_C0:
+        case hwGPIO_Pin_C1:
+        case hwGPIO_Pin_C2:
+        case hwGPIO_Pin_C3:
+        case hwGPIO_Pin_C4:
+        case hwGPIO_Pin_C5:
+        case hwGPIO_Pin_C6:
+        case hwGPIO_Pin_C7:
+        case hwGPIO_Pin_C8:
+        case hwGPIO_Pin_C9:
+        case hwGPIO_Pin_C10:
+        case hwGPIO_Pin_C11:
+        case hwGPIO_Pin_C12:
+        case hwGPIO_Pin_C13:
+        case hwGPIO_Pin_C14:
+        case hwGPIO_Pin_C15:
+            socBase = GPIOC;
+            break;
+        case hwGPIO_Pin_D0:
+        case hwGPIO_Pin_D1:
+        case hwGPIO_Pin_D2:
+        case hwGPIO_Pin_D3:
+        case hwGPIO_Pin_D4:
+        case hwGPIO_Pin_D5:
+        case hwGPIO_Pin_D6:
+        case hwGPIO_Pin_D7:
+        case hwGPIO_Pin_D8:
+        case hwGPIO_Pin_D9:
+        case hwGPIO_Pin_D10:
+        case hwGPIO_Pin_D11:
+        case hwGPIO_Pin_D12:
+        case hwGPIO_Pin_D13:
+        case hwGPIO_Pin_D14:
+        case hwGPIO_Pin_D15:
+            socBase = GPIOD;
+            break;
+        case hwGPIO_Pin_E0:
+        case hwGPIO_Pin_E1:
+        case hwGPIO_Pin_E2:
+        case hwGPIO_Pin_E3:
+        case hwGPIO_Pin_E4:
+        case hwGPIO_Pin_E5:
+        case hwGPIO_Pin_E6:
+        case hwGPIO_Pin_E7:
+        case hwGPIO_Pin_E8:
+        case hwGPIO_Pin_E9:
+        case hwGPIO_Pin_E10:
+        case hwGPIO_Pin_E11:
+        case hwGPIO_Pin_E12:
+        case hwGPIO_Pin_E13:
+        case hwGPIO_Pin_E14:
+        case hwGPIO_Pin_E15:
+            socBase = GPIOE;
+            break;
+        case hwGPIO_Pin_F0:
+        case hwGPIO_Pin_F1:
+        case hwGPIO_Pin_F2:
+        case hwGPIO_Pin_F3:
+        case hwGPIO_Pin_F4:
+        case hwGPIO_Pin_F5:
+        case hwGPIO_Pin_F6:
+        case hwGPIO_Pin_F7:
+        case hwGPIO_Pin_F8:
+        case hwGPIO_Pin_F9:
+        case hwGPIO_Pin_F10:
+        case hwGPIO_Pin_F11:
+        case hwGPIO_Pin_F12:
+        case hwGPIO_Pin_F13:
+        case hwGPIO_Pin_F14:
+        case hwGPIO_Pin_F15:
+            socBase = GPIOF;
+            break;
+        case hwGPIO_Pin_G0:
+        case hwGPIO_Pin_G1:
+        case hwGPIO_Pin_G2:
+        case hwGPIO_Pin_G3:
+        case hwGPIO_Pin_G4:
+        case hwGPIO_Pin_G5:
+        case hwGPIO_Pin_G6:
+        case hwGPIO_Pin_G7:
+        case hwGPIO_Pin_G8:
+        case hwGPIO_Pin_G9:
+        case hwGPIO_Pin_G10:
+        case hwGPIO_Pin_G11:
+        case hwGPIO_Pin_G12:
+        case hwGPIO_Pin_G13:
+        case hwGPIO_Pin_G15:
+            socBase = GPIOG;
+            break;
+        case hwGPIO_Pin_H0:
+        case hwGPIO_Pin_H1:
+            socBase = GPIOH;
+            break;
     }
 
-    if(socPin==NC){return socPin;}
-
-    if(pin&hwGPIO_Pin_Alt_0) {socPin |= ALT0;}
-    if(pin&hwGPIO_Pin_Alt_1) {socPin |= ALT1;}
-    if(pin&hwGPIO_Pin_Alt_2) {socPin |= ALT2;}
+    return socBase;
+}
+uint16_t GPIO_Map_Soc_Pin(hwGPIO_Pin pin)
+{
+    uint16_t socPin = 0;
+    switch(pin)
+    {
+        case hwGPIO_Pin_A0:
+        case hwGPIO_Pin_B0:
+        case hwGPIO_Pin_C0:
+        case hwGPIO_Pin_D0:
+        case hwGPIO_Pin_E0:
+        case hwGPIO_Pin_F0:
+        case hwGPIO_Pin_G0:
+        case hwGPIO_Pin_H0:
+            socPin = GPIO_PIN_0;
+            break;
+        case hwGPIO_Pin_A1:
+        case hwGPIO_Pin_B1:
+        case hwGPIO_Pin_C1:
+        case hwGPIO_Pin_D1:
+        case hwGPIO_Pin_E1:
+        case hwGPIO_Pin_F1:
+        case hwGPIO_Pin_G1:
+        case hwGPIO_Pin_H1:
+            socPin = GPIO_PIN_1;
+            break;
+        case hwGPIO_Pin_A2:
+        case hwGPIO_Pin_B2:
+        case hwGPIO_Pin_C2:
+        case hwGPIO_Pin_D2:
+        case hwGPIO_Pin_E2:
+        case hwGPIO_Pin_F2:
+        case hwGPIO_Pin_G2:
+            socPin = GPIO_PIN_2;
+            break;
+        case hwGPIO_Pin_A3:
+        case hwGPIO_Pin_B3:
+        case hwGPIO_Pin_C3:
+        case hwGPIO_Pin_D3:
+        case hwGPIO_Pin_E3:
+        case hwGPIO_Pin_F3:
+        case hwGPIO_Pin_G3:
+            socPin = GPIO_PIN_3;
+            break;
+        case hwGPIO_Pin_A4:
+        case hwGPIO_Pin_B4:
+        case hwGPIO_Pin_C4:
+        case hwGPIO_Pin_D4:
+        case hwGPIO_Pin_E4:
+        case hwGPIO_Pin_F4:
+        case hwGPIO_Pin_G4:
+            socPin = GPIO_PIN_4;
+            break;
+        case hwGPIO_Pin_A5:
+        case hwGPIO_Pin_B5:
+        case hwGPIO_Pin_C5:
+        case hwGPIO_Pin_D5:
+        case hwGPIO_Pin_E5:
+        case hwGPIO_Pin_F5:
+        case hwGPIO_Pin_G5:
+            socPin = GPIO_PIN_5;
+            break;
+        case hwGPIO_Pin_A6:
+        case hwGPIO_Pin_B6:
+        case hwGPIO_Pin_C6:
+        case hwGPIO_Pin_D6:
+        case hwGPIO_Pin_E6:
+        case hwGPIO_Pin_F6:
+        case hwGPIO_Pin_G6:
+            socPin = GPIO_PIN_6;
+            break;
+        case hwGPIO_Pin_A7:
+        case hwGPIO_Pin_B7:
+        case hwGPIO_Pin_C7:
+        case hwGPIO_Pin_D7:
+        case hwGPIO_Pin_E7:
+        case hwGPIO_Pin_F7:
+        case hwGPIO_Pin_G7:
+            socPin = GPIO_PIN_7;
+            break;
+        case hwGPIO_Pin_A8:
+        case hwGPIO_Pin_B8:
+        case hwGPIO_Pin_C8:
+        case hwGPIO_Pin_D8:
+        case hwGPIO_Pin_E8:
+        case hwGPIO_Pin_F8:
+        case hwGPIO_Pin_G8:
+            socPin = GPIO_PIN_8;
+            break;
+        case hwGPIO_Pin_A9:
+        case hwGPIO_Pin_B9:
+        case hwGPIO_Pin_C9:
+        case hwGPIO_Pin_D9:
+        case hwGPIO_Pin_E9:
+        case hwGPIO_Pin_F9:
+        case hwGPIO_Pin_G9:
+            socPin = GPIO_PIN_9;
+            break;
+        case hwGPIO_Pin_A10:
+        case hwGPIO_Pin_B10:
+        case hwGPIO_Pin_C10:
+        case hwGPIO_Pin_D10:
+        case hwGPIO_Pin_E10:
+        case hwGPIO_Pin_F10:
+        case hwGPIO_Pin_G10:
+            socPin = GPIO_PIN_10;
+            break;
+        case hwGPIO_Pin_A11:
+        case hwGPIO_Pin_B11:
+        case hwGPIO_Pin_C11:
+        case hwGPIO_Pin_D11:
+        case hwGPIO_Pin_E11:
+        case hwGPIO_Pin_F11:
+        case hwGPIO_Pin_G11:
+            socPin = GPIO_PIN_11;
+            break;
+        case hwGPIO_Pin_A12:
+        case hwGPIO_Pin_B12:
+        case hwGPIO_Pin_C12:
+        case hwGPIO_Pin_D12:
+        case hwGPIO_Pin_E12:
+        case hwGPIO_Pin_F12:
+        case hwGPIO_Pin_G12:
+            socPin = GPIO_PIN_12;
+            break;
+        case hwGPIO_Pin_A13:
+        case hwGPIO_Pin_B13:
+        case hwGPIO_Pin_C13:
+        case hwGPIO_Pin_D13:
+        case hwGPIO_Pin_E13:
+        case hwGPIO_Pin_F13:
+        case hwGPIO_Pin_G13:
+            socPin = GPIO_PIN_13;
+            break;
+        case hwGPIO_Pin_A14:
+        case hwGPIO_Pin_B14:
+        case hwGPIO_Pin_C14:
+        case hwGPIO_Pin_D14:
+        case hwGPIO_Pin_E14:
+        case hwGPIO_Pin_F14:
+        case hwGPIO_Pin_G14:
+            socPin = GPIO_PIN_14;
+            break;
+        case hwGPIO_Pin_A15:
+        case hwGPIO_Pin_B15:
+        case hwGPIO_Pin_C15:
+        case hwGPIO_Pin_D15:
+        case hwGPIO_Pin_E15:
+        case hwGPIO_Pin_F15:
+        case hwGPIO_Pin_G15:
+            socPin = GPIO_PIN_15;
+            break;
+    }
 
     return socPin;
 }
 
-PinName GPIO_Int_Map_Soc_Pin(hwGPIO_Int_Pin pin)
+GPIO_TypeDef * GPIO_Int_Map_Soc_Base(hwGPIO_Int_Pin pin)
 {
-    PinName socPin = NC;
+    GPIO_TypeDef * socBase = NULL;
     switch(pin)
     {
-        case hwGPIO_Int_Pin_A0: socPin = PA_0; break;
-        case hwGPIO_Int_Pin_A1: socPin = PA_1; break;
-        case hwGPIO_Int_Pin_A2: socPin = PA_2; break;
-        case hwGPIO_Int_Pin_A3: socPin = PA_3; break;
-        case hwGPIO_Int_Pin_A4: socPin = PA_4; break;
-        case hwGPIO_Int_Pin_A5: socPin = PA_5; break;
-        case hwGPIO_Int_Pin_A6: socPin = PA_6; break;
-        case hwGPIO_Int_Pin_A7: socPin = PA_7; break;
-        case hwGPIO_Int_Pin_A8: socPin = PA_8; break;
-        case hwGPIO_Int_Pin_A9: socPin = PA_9; break;
-        case hwGPIO_Int_Pin_A10: socPin = PA_10; break;
-        case hwGPIO_Int_Pin_A11: socPin = PA_11; break;
-        case hwGPIO_Int_Pin_A12: socPin = PA_12; break;
-        case hwGPIO_Int_Pin_A13: socPin = PA_13; break;
-        case hwGPIO_Int_Pin_A14: socPin = PA_14; break;
-        case hwGPIO_Int_Pin_A15: socPin = PA_15; break;
-        case hwGPIO_Int_Pin_B0: socPin = PB_0; break;
-        case hwGPIO_Int_Pin_B1: socPin = PB_1; break;
-        case hwGPIO_Int_Pin_B2: socPin = PB_2; break;
-        case hwGPIO_Int_Pin_B3: socPin = PB_3; break;
-        case hwGPIO_Int_Pin_B4: socPin = PB_4; break;
-        case hwGPIO_Int_Pin_B5: socPin = PB_5; break;
-        case hwGPIO_Int_Pin_B6: socPin = PB_6; break;
-        case hwGPIO_Int_Pin_B7: socPin = PB_7; break;
-        case hwGPIO_Int_Pin_B8: socPin = PB_8; break;
-        case hwGPIO_Int_Pin_B9: socPin = PB_9; break;
-        case hwGPIO_Int_Pin_B10: socPin = PB_10; break;
-        case hwGPIO_Int_Pin_B11: socPin = PB_11; break;
-        case hwGPIO_Int_Pin_B12: socPin = PB_12; break;
-        case hwGPIO_Int_Pin_B13: socPin = PB_13; break;
-        case hwGPIO_Int_Pin_B14: socPin = PB_14; break;
-        case hwGPIO_Int_Pin_B15: socPin = PB_15; break;
-        case hwGPIO_Int_Pin_C0: socPin = PC_0; break;
-        case hwGPIO_Int_Pin_C1: socPin = PC_1; break;
-        case hwGPIO_Int_Pin_C2: socPin = PC_2; break;
-        case hwGPIO_Int_Pin_C3: socPin = PC_3; break;
-        case hwGPIO_Int_Pin_C4: socPin = PC_4; break;
-        case hwGPIO_Int_Pin_C5: socPin = PC_5; break;
-        case hwGPIO_Int_Pin_C6: socPin = PC_6; break;
-        case hwGPIO_Int_Pin_C7: socPin = PC_7; break;
-        case hwGPIO_Int_Pin_C8: socPin = PC_8; break;
-        case hwGPIO_Int_Pin_C9: socPin = PC_9; break;
-        case hwGPIO_Int_Pin_C10: socPin = PC_10; break;
-        case hwGPIO_Int_Pin_C11: socPin = PC_11; break;
-        case hwGPIO_Int_Pin_C12: socPin = PC_12; break;
-        case hwGPIO_Int_Pin_C13: socPin = PC_13; break;
-        case hwGPIO_Int_Pin_C14: socPin = PC_14; break;
-        case hwGPIO_Int_Pin_C15: socPin = PC_15; break;
-        case hwGPIO_Int_Pin_D0: socPin = PD_0; break;
-        case hwGPIO_Int_Pin_D1: socPin = PD_1; break;
-        case hwGPIO_Int_Pin_D2: socPin = PD_2; break;
-        case hwGPIO_Int_Pin_D3: socPin = PD_3; break;
-        case hwGPIO_Int_Pin_D4: socPin = PD_4; break;
-        case hwGPIO_Int_Pin_D5: socPin = PD_5; break;
-        case hwGPIO_Int_Pin_D6: socPin = PD_6; break;
-        case hwGPIO_Int_Pin_D7: socPin = PD_7; break;
-        case hwGPIO_Int_Pin_D8: socPin = PD_8; break;
-        case hwGPIO_Int_Pin_D9: socPin = PD_9; break;
-        case hwGPIO_Int_Pin_D10: socPin = PD_10; break;
-        case hwGPIO_Int_Pin_D11: socPin = PD_11; break;
-        case hwGPIO_Int_Pin_D12: socPin = PD_12; break;
-        case hwGPIO_Int_Pin_D13: socPin = PD_13; break;
-        case hwGPIO_Int_Pin_D14: socPin = PD_14; break;
-        case hwGPIO_Int_Pin_D15: socPin = PD_15; break;
-        case hwGPIO_Int_Pin_E0: socPin = PE_0; break;
-        case hwGPIO_Int_Pin_E1: socPin = PE_1; break;
-        case hwGPIO_Int_Pin_E2: socPin = PE_2; break;
-        case hwGPIO_Int_Pin_E3: socPin = PE_3; break;
-        case hwGPIO_Int_Pin_E4: socPin = PE_4; break;
-        case hwGPIO_Int_Pin_E5: socPin = PE_5; break;
-        case hwGPIO_Int_Pin_E6: socPin = PE_6; break;
-        case hwGPIO_Int_Pin_E7: socPin = PE_7; break;
-        case hwGPIO_Int_Pin_E8: socPin = PE_8; break;
-        case hwGPIO_Int_Pin_E9: socPin = PE_9; break;
-        case hwGPIO_Int_Pin_E10: socPin = PE_10; break;
-        case hwGPIO_Int_Pin_E11: socPin = PE_11; break;
-        case hwGPIO_Int_Pin_E12: socPin = PE_12; break;
-        case hwGPIO_Int_Pin_E13: socPin = PE_13; break;
-        case hwGPIO_Int_Pin_E14: socPin = PE_14; break;
-        case hwGPIO_Int_Pin_E15: socPin = PE_15; break;
-        case hwGPIO_Int_Pin_F0: socPin = PF_0; break;
-        case hwGPIO_Int_Pin_F1: socPin = PF_1; break;
-        case hwGPIO_Int_Pin_F2: socPin = PF_2; break;
-        case hwGPIO_Int_Pin_F3: socPin = PF_3; break;
-        case hwGPIO_Int_Pin_F4: socPin = PF_4; break;
-        case hwGPIO_Int_Pin_F5: socPin = PF_5; break;
-        case hwGPIO_Int_Pin_F6: socPin = PF_6; break;
-        case hwGPIO_Int_Pin_F7: socPin = PF_7; break;
-        case hwGPIO_Int_Pin_F8: socPin = PF_8; break;
-        case hwGPIO_Int_Pin_F9: socPin = PF_9; break;
-        case hwGPIO_Int_Pin_F10: socPin = PF_10; break;
-        case hwGPIO_Int_Pin_F11: socPin = PF_11; break;
-        case hwGPIO_Int_Pin_F12: socPin = PF_12; break;
-        case hwGPIO_Int_Pin_F13: socPin = PF_13; break;
-        case hwGPIO_Int_Pin_F14: socPin = PF_14; break;
-        case hwGPIO_Int_Pin_F15: socPin = PF_15; break;
-        case hwGPIO_Int_Pin_G0: socPin = PG_0; break;
-        case hwGPIO_Int_Pin_G1: socPin = PG_1; break;
-        case hwGPIO_Int_Pin_G2: socPin = PG_2; break;
-        case hwGPIO_Int_Pin_G3: socPin = PG_3; break;
-        case hwGPIO_Int_Pin_G4: socPin = PG_4; break;
-        case hwGPIO_Int_Pin_G5: socPin = PG_5; break;
-        case hwGPIO_Int_Pin_G6: socPin = PG_6; break;
-        case hwGPIO_Int_Pin_G7: socPin = PG_7; break;
-        case hwGPIO_Int_Pin_G8: socPin = PG_8; break;
-        case hwGPIO_Int_Pin_G9: socPin = PG_9; break;
-        case hwGPIO_Int_Pin_G10: socPin = PG_10; break;
-        case hwGPIO_Int_Pin_G11: socPin = PG_11; break;
-        case hwGPIO_Int_Pin_G12: socPin = PG_12; break;
-        case hwGPIO_Int_Pin_G13: socPin = PG_13; break;
-        case hwGPIO_Int_Pin_G14: socPin = PG_14; break;
-        case hwGPIO_Int_Pin_G15: socPin = PG_15; break;
-        case hwGPIO_Int_Pin_H0: socPin = PH_0; break;
-        case hwGPIO_Int_Pin_H1: socPin = PH_1; break;
+        case hwGPIO_Int_Pin_A0:
+        case hwGPIO_Int_Pin_A1:
+        case hwGPIO_Int_Pin_A2:
+        case hwGPIO_Int_Pin_A3:
+        case hwGPIO_Int_Pin_A4:
+        case hwGPIO_Int_Pin_A5:
+        case hwGPIO_Int_Pin_A6:
+        case hwGPIO_Int_Pin_A7:
+        case hwGPIO_Int_Pin_A8:
+        case hwGPIO_Int_Pin_A9:
+        case hwGPIO_Int_Pin_A10:
+        case hwGPIO_Int_Pin_A11:
+        case hwGPIO_Int_Pin_A12:
+        case hwGPIO_Int_Pin_A13:
+        case hwGPIO_Int_Pin_A14:
+        case hwGPIO_Int_Pin_A15:
+            socBase = GPIOA;
+            break;
+        case hwGPIO_Int_Pin_B0:
+        case hwGPIO_Int_Pin_B1:
+        case hwGPIO_Int_Pin_B2:
+        case hwGPIO_Int_Pin_B3:
+        case hwGPIO_Int_Pin_B4:
+        case hwGPIO_Int_Pin_B5:
+        case hwGPIO_Int_Pin_B6:
+        case hwGPIO_Int_Pin_B7:
+        case hwGPIO_Int_Pin_B8:
+        case hwGPIO_Int_Pin_B9:
+        case hwGPIO_Int_Pin_B10:
+        case hwGPIO_Int_Pin_B11:
+        case hwGPIO_Int_Pin_B12:
+        case hwGPIO_Int_Pin_B13:
+        case hwGPIO_Int_Pin_B14:
+        case hwGPIO_Int_Pin_B15:
+            socBase = GPIOB;
+            break;
+        case hwGPIO_Int_Pin_C0:
+        case hwGPIO_Int_Pin_C1:
+        case hwGPIO_Int_Pin_C2:
+        case hwGPIO_Int_Pin_C3:
+        case hwGPIO_Int_Pin_C4:
+        case hwGPIO_Int_Pin_C5:
+        case hwGPIO_Int_Pin_C6:
+        case hwGPIO_Int_Pin_C7:
+        case hwGPIO_Int_Pin_C8:
+        case hwGPIO_Int_Pin_C9:
+        case hwGPIO_Int_Pin_C10:
+        case hwGPIO_Int_Pin_C11:
+        case hwGPIO_Int_Pin_C12:
+        case hwGPIO_Int_Pin_C13:
+        case hwGPIO_Int_Pin_C14:
+        case hwGPIO_Int_Pin_C15:
+            socBase = GPIOC;
+            break;
+        case hwGPIO_Int_Pin_D0:
+        case hwGPIO_Int_Pin_D1:
+        case hwGPIO_Int_Pin_D2:
+        case hwGPIO_Int_Pin_D3:
+        case hwGPIO_Int_Pin_D4:
+        case hwGPIO_Int_Pin_D5:
+        case hwGPIO_Int_Pin_D6:
+        case hwGPIO_Int_Pin_D7:
+        case hwGPIO_Int_Pin_D8:
+        case hwGPIO_Int_Pin_D9:
+        case hwGPIO_Int_Pin_D10:
+        case hwGPIO_Int_Pin_D11:
+        case hwGPIO_Int_Pin_D12:
+        case hwGPIO_Int_Pin_D13:
+        case hwGPIO_Int_Pin_D14:
+        case hwGPIO_Int_Pin_D15:
+            socBase = GPIOD;
+            break;
+        case hwGPIO_Int_Pin_E0:
+        case hwGPIO_Int_Pin_E1:
+        case hwGPIO_Int_Pin_E2:
+        case hwGPIO_Int_Pin_E3:
+        case hwGPIO_Int_Pin_E4:
+        case hwGPIO_Int_Pin_E5:
+        case hwGPIO_Int_Pin_E6:
+        case hwGPIO_Int_Pin_E7:
+        case hwGPIO_Int_Pin_E8:
+        case hwGPIO_Int_Pin_E9:
+        case hwGPIO_Int_Pin_E10:
+        case hwGPIO_Int_Pin_E11:
+        case hwGPIO_Int_Pin_E12:
+        case hwGPIO_Int_Pin_E13:
+        case hwGPIO_Int_Pin_E14:
+        case hwGPIO_Int_Pin_E15:
+            socBase = GPIOE;
+            break;
+        case hwGPIO_Int_Pin_F0:
+        case hwGPIO_Int_Pin_F1:
+        case hwGPIO_Int_Pin_F2:
+        case hwGPIO_Int_Pin_F3:
+        case hwGPIO_Int_Pin_F4:
+        case hwGPIO_Int_Pin_F5:
+        case hwGPIO_Int_Pin_F6:
+        case hwGPIO_Int_Pin_F7:
+        case hwGPIO_Int_Pin_F8:
+        case hwGPIO_Int_Pin_F9:
+        case hwGPIO_Int_Pin_F10:
+        case hwGPIO_Int_Pin_F11:
+        case hwGPIO_Int_Pin_F12:
+        case hwGPIO_Int_Pin_F13:
+        case hwGPIO_Int_Pin_F14:
+        case hwGPIO_Int_Pin_F15:
+            socBase = GPIOF;
+            break;
+        case hwGPIO_Int_Pin_G0:
+        case hwGPIO_Int_Pin_G1:
+        case hwGPIO_Int_Pin_G2:
+        case hwGPIO_Int_Pin_G3:
+        case hwGPIO_Int_Pin_G4:
+        case hwGPIO_Int_Pin_G5:
+        case hwGPIO_Int_Pin_G6:
+        case hwGPIO_Int_Pin_G7:
+        case hwGPIO_Int_Pin_G8:
+        case hwGPIO_Int_Pin_G9:
+        case hwGPIO_Int_Pin_G10:
+        case hwGPIO_Int_Pin_G11:
+        case hwGPIO_Int_Pin_G12:
+        case hwGPIO_Int_Pin_G13:
+        case hwGPIO_Int_Pin_G15:
+            socBase = GPIOG;
+            break;
+        case hwGPIO_Int_Pin_H0:
+        case hwGPIO_Int_Pin_H1:
+            socBase = GPIOH;
+            break;
     }
 
-    if(socPin==NC){return socPin;}
+    return socBase;
+}
 
-    if(pin&hwGPIO_Pin_Alt_0) {socPin |= ALT0;}
-    if(pin&hwGPIO_Pin_Alt_1) {socPin |= ALT1;}
-    if(pin&hwGPIO_Pin_Alt_2) {socPin |= ALT2;}
+uint16_t GPIO_Int_Map_Soc_Pin(hwGPIO_Int_Pin pin)
+{
+    uint16_t socPin = 0;
+    switch(pin)
+    {
+        case hwGPIO_Int_Pin_A0:
+        case hwGPIO_Int_Pin_B0:
+        case hwGPIO_Int_Pin_C0:
+        case hwGPIO_Int_Pin_D0:
+        case hwGPIO_Int_Pin_E0:
+        case hwGPIO_Int_Pin_F0:
+        case hwGPIO_Int_Pin_G0:
+        case hwGPIO_Int_Pin_H0:
+            socPin = GPIO_PIN_0;
+            break;
+        case hwGPIO_Int_Pin_A1:
+        case hwGPIO_Int_Pin_B1:
+        case hwGPIO_Int_Pin_C1:
+        case hwGPIO_Int_Pin_D1:
+        case hwGPIO_Int_Pin_E1:
+        case hwGPIO_Int_Pin_F1:
+        case hwGPIO_Int_Pin_G1:
+        case hwGPIO_Int_Pin_H1:
+            socPin = GPIO_PIN_1;
+            break;
+        case hwGPIO_Int_Pin_A2:
+        case hwGPIO_Int_Pin_B2:
+        case hwGPIO_Int_Pin_C2:
+        case hwGPIO_Int_Pin_D2:
+        case hwGPIO_Int_Pin_E2:
+        case hwGPIO_Int_Pin_F2:
+        case hwGPIO_Int_Pin_G2:
+            socPin = GPIO_PIN_2;
+            break;
+        case hwGPIO_Int_Pin_A3:
+        case hwGPIO_Int_Pin_B3:
+        case hwGPIO_Int_Pin_C3:
+        case hwGPIO_Int_Pin_D3:
+        case hwGPIO_Int_Pin_E3:
+        case hwGPIO_Int_Pin_F3:
+        case hwGPIO_Int_Pin_G3:
+            socPin = GPIO_PIN_3;
+            break;
+        case hwGPIO_Int_Pin_A4:
+        case hwGPIO_Int_Pin_B4:
+        case hwGPIO_Int_Pin_C4:
+        case hwGPIO_Int_Pin_D4:
+        case hwGPIO_Int_Pin_E4:
+        case hwGPIO_Int_Pin_F4:
+        case hwGPIO_Int_Pin_G4:
+            socPin = GPIO_PIN_4;
+            break;
+        case hwGPIO_Int_Pin_A5:
+        case hwGPIO_Int_Pin_B5:
+        case hwGPIO_Int_Pin_C5:
+        case hwGPIO_Int_Pin_D5:
+        case hwGPIO_Int_Pin_E5:
+        case hwGPIO_Int_Pin_F5:
+        case hwGPIO_Int_Pin_G5:
+            socPin = GPIO_PIN_5;
+            break;
+        case hwGPIO_Int_Pin_A6:
+        case hwGPIO_Int_Pin_B6:
+        case hwGPIO_Int_Pin_C6:
+        case hwGPIO_Int_Pin_D6:
+        case hwGPIO_Int_Pin_E6:
+        case hwGPIO_Int_Pin_F6:
+        case hwGPIO_Int_Pin_G6:
+            socPin = GPIO_PIN_6;
+            break;
+        case hwGPIO_Int_Pin_A7:
+        case hwGPIO_Int_Pin_B7:
+        case hwGPIO_Int_Pin_C7:
+        case hwGPIO_Int_Pin_D7:
+        case hwGPIO_Int_Pin_E7:
+        case hwGPIO_Int_Pin_F7:
+        case hwGPIO_Int_Pin_G7:
+            socPin = GPIO_PIN_7;
+            break;
+        case hwGPIO_Int_Pin_A8:
+        case hwGPIO_Int_Pin_B8:
+        case hwGPIO_Int_Pin_C8:
+        case hwGPIO_Int_Pin_D8:
+        case hwGPIO_Int_Pin_E8:
+        case hwGPIO_Int_Pin_F8:
+        case hwGPIO_Int_Pin_G8:
+            socPin = GPIO_PIN_8;
+            break;
+        case hwGPIO_Int_Pin_A9:
+        case hwGPIO_Int_Pin_B9:
+        case hwGPIO_Int_Pin_C9:
+        case hwGPIO_Int_Pin_D9:
+        case hwGPIO_Int_Pin_E9:
+        case hwGPIO_Int_Pin_F9:
+        case hwGPIO_Int_Pin_G9:
+            socPin = GPIO_PIN_9;
+            break;
+        case hwGPIO_Int_Pin_A10:
+        case hwGPIO_Int_Pin_B10:
+        case hwGPIO_Int_Pin_C10:
+        case hwGPIO_Int_Pin_D10:
+        case hwGPIO_Int_Pin_E10:
+        case hwGPIO_Int_Pin_F10:
+        case hwGPIO_Int_Pin_G10:
+            socPin = GPIO_PIN_10;
+            break;
+        case hwGPIO_Int_Pin_A11:
+        case hwGPIO_Int_Pin_B11:
+        case hwGPIO_Int_Pin_C11:
+        case hwGPIO_Int_Pin_D11:
+        case hwGPIO_Int_Pin_E11:
+        case hwGPIO_Int_Pin_F11:
+        case hwGPIO_Int_Pin_G11:
+            socPin = GPIO_PIN_11;
+            break;
+        case hwGPIO_Int_Pin_A12:
+        case hwGPIO_Int_Pin_B12:
+        case hwGPIO_Int_Pin_C12:
+        case hwGPIO_Int_Pin_D12:
+        case hwGPIO_Int_Pin_E12:
+        case hwGPIO_Int_Pin_F12:
+        case hwGPIO_Int_Pin_G12:
+            socPin = GPIO_PIN_12;
+            break;
+        case hwGPIO_Int_Pin_A13:
+        case hwGPIO_Int_Pin_B13:
+        case hwGPIO_Int_Pin_C13:
+        case hwGPIO_Int_Pin_D13:
+        case hwGPIO_Int_Pin_E13:
+        case hwGPIO_Int_Pin_F13:
+        case hwGPIO_Int_Pin_G13:
+            socPin = GPIO_PIN_13;
+            break;
+        case hwGPIO_Int_Pin_A14:
+        case hwGPIO_Int_Pin_B14:
+        case hwGPIO_Int_Pin_C14:
+        case hwGPIO_Int_Pin_D14:
+        case hwGPIO_Int_Pin_E14:
+        case hwGPIO_Int_Pin_F14:
+        case hwGPIO_Int_Pin_G14:
+            socPin = GPIO_PIN_14;
+            break;
+        case hwGPIO_Int_Pin_A15:
+        case hwGPIO_Int_Pin_B15:
+        case hwGPIO_Int_Pin_C15:
+        case hwGPIO_Int_Pin_D15:
+        case hwGPIO_Int_Pin_E15:
+        case hwGPIO_Int_Pin_F15:
+        case hwGPIO_Int_Pin_G15:
+            socPin = GPIO_PIN_15;
+            break;
+    }
 
     return socPin;
 }
-#endif // STM32H723xx
+
+uint32_t GPIO_Int_Map_Exti_Port(hwGPIO_Int_Pin pin)
+{
+    uint32_t extiPort = 0;
+    switch(pin)
+    {
+        case hwGPIO_Int_Pin_A0:
+        case hwGPIO_Int_Pin_A1:
+        case hwGPIO_Int_Pin_A2:
+        case hwGPIO_Int_Pin_A3:
+        case hwGPIO_Int_Pin_A4:
+        case hwGPIO_Int_Pin_A5:
+        case hwGPIO_Int_Pin_A6:
+        case hwGPIO_Int_Pin_A7:
+        case hwGPIO_Int_Pin_A8:
+        case hwGPIO_Int_Pin_A9:
+        case hwGPIO_Int_Pin_A10:
+        case hwGPIO_Int_Pin_A11:
+        case hwGPIO_Int_Pin_A12:
+        case hwGPIO_Int_Pin_A13:
+        case hwGPIO_Int_Pin_A14:
+        case hwGPIO_Int_Pin_A15:
+            extiPort = EXTI_GPIOA;
+            break;
+        case hwGPIO_Int_Pin_B0:
+        case hwGPIO_Int_Pin_B1:
+        case hwGPIO_Int_Pin_B2:
+        case hwGPIO_Int_Pin_B3:
+        case hwGPIO_Int_Pin_B4:
+        case hwGPIO_Int_Pin_B5:
+        case hwGPIO_Int_Pin_B6:
+        case hwGPIO_Int_Pin_B7:
+        case hwGPIO_Int_Pin_B8:
+        case hwGPIO_Int_Pin_B9:
+        case hwGPIO_Int_Pin_B10:
+        case hwGPIO_Int_Pin_B11:
+        case hwGPIO_Int_Pin_B12:
+        case hwGPIO_Int_Pin_B13:
+        case hwGPIO_Int_Pin_B14:
+        case hwGPIO_Int_Pin_B15:
+            extiPort = EXTI_GPIOB;
+            break;
+        case hwGPIO_Int_Pin_C0:
+        case hwGPIO_Int_Pin_C1:
+        case hwGPIO_Int_Pin_C2:
+        case hwGPIO_Int_Pin_C3:
+        case hwGPIO_Int_Pin_C4:
+        case hwGPIO_Int_Pin_C5:
+        case hwGPIO_Int_Pin_C6:
+        case hwGPIO_Int_Pin_C7:
+        case hwGPIO_Int_Pin_C8:
+        case hwGPIO_Int_Pin_C9:
+        case hwGPIO_Int_Pin_C10:
+        case hwGPIO_Int_Pin_C11:
+        case hwGPIO_Int_Pin_C12:
+        case hwGPIO_Int_Pin_C13:
+        case hwGPIO_Int_Pin_C14:
+        case hwGPIO_Int_Pin_C15:
+            extiPort = EXTI_GPIOC;
+            break;
+        case hwGPIO_Int_Pin_D0:
+        case hwGPIO_Int_Pin_D1:
+        case hwGPIO_Int_Pin_D2:
+        case hwGPIO_Int_Pin_D3:
+        case hwGPIO_Int_Pin_D4:
+        case hwGPIO_Int_Pin_D5:
+        case hwGPIO_Int_Pin_D6:
+        case hwGPIO_Int_Pin_D7:
+        case hwGPIO_Int_Pin_D8:
+        case hwGPIO_Int_Pin_D9:
+        case hwGPIO_Int_Pin_D10:
+        case hwGPIO_Int_Pin_D11:
+        case hwGPIO_Int_Pin_D12:
+        case hwGPIO_Int_Pin_D13:
+        case hwGPIO_Int_Pin_D14:
+        case hwGPIO_Int_Pin_D15:
+            extiPort = EXTI_GPIOD;
+            break;
+        case hwGPIO_Int_Pin_E0:
+        case hwGPIO_Int_Pin_E1:
+        case hwGPIO_Int_Pin_E2:
+        case hwGPIO_Int_Pin_E3:
+        case hwGPIO_Int_Pin_E4:
+        case hwGPIO_Int_Pin_E5:
+        case hwGPIO_Int_Pin_E6:
+        case hwGPIO_Int_Pin_E7:
+        case hwGPIO_Int_Pin_E8:
+        case hwGPIO_Int_Pin_E9:
+        case hwGPIO_Int_Pin_E10:
+        case hwGPIO_Int_Pin_E11:
+        case hwGPIO_Int_Pin_E12:
+        case hwGPIO_Int_Pin_E13:
+        case hwGPIO_Int_Pin_E14:
+        case hwGPIO_Int_Pin_E15:
+            extiPort = EXTI_GPIOE;
+            break;
+        case hwGPIO_Int_Pin_F0:
+        case hwGPIO_Int_Pin_F1:
+        case hwGPIO_Int_Pin_F2:
+        case hwGPIO_Int_Pin_F3:
+        case hwGPIO_Int_Pin_F4:
+        case hwGPIO_Int_Pin_F5:
+        case hwGPIO_Int_Pin_F6:
+        case hwGPIO_Int_Pin_F7:
+        case hwGPIO_Int_Pin_F8:
+        case hwGPIO_Int_Pin_F9:
+        case hwGPIO_Int_Pin_F10:
+        case hwGPIO_Int_Pin_F11:
+        case hwGPIO_Int_Pin_F12:
+        case hwGPIO_Int_Pin_F13:
+        case hwGPIO_Int_Pin_F14:
+        case hwGPIO_Int_Pin_F15:
+            extiPort = EXTI_GPIOF;
+            break;
+        case hwGPIO_Int_Pin_G0:
+        case hwGPIO_Int_Pin_G1:
+        case hwGPIO_Int_Pin_G2:
+        case hwGPIO_Int_Pin_G3:
+        case hwGPIO_Int_Pin_G4:
+        case hwGPIO_Int_Pin_G5:
+        case hwGPIO_Int_Pin_G6:
+        case hwGPIO_Int_Pin_G7:
+        case hwGPIO_Int_Pin_G8:
+        case hwGPIO_Int_Pin_G9:
+        case hwGPIO_Int_Pin_G10:
+        case hwGPIO_Int_Pin_G11:
+        case hwGPIO_Int_Pin_G12:
+        case hwGPIO_Int_Pin_G13:
+        case hwGPIO_Int_Pin_G15:
+            extiPort = EXTI_GPIOG;
+            break;
+        case hwGPIO_Int_Pin_H0:
+        case hwGPIO_Int_Pin_H1:
+            extiPort = EXTI_GPIOH;
+            break;
+    }
+
+    return extiPort;
+}
+
+uint32_t GPIO_Int_Map_Exti_Line(hwGPIO_Int_Pin pin)
+{
+    uint32_t extiLine = 0;
+    switch(pin)
+    {
+        case hwGPIO_Int_Pin_A0:
+        case hwGPIO_Int_Pin_B0:
+        case hwGPIO_Int_Pin_C0:
+        case hwGPIO_Int_Pin_D0:
+        case hwGPIO_Int_Pin_E0:
+        case hwGPIO_Int_Pin_F0:
+        case hwGPIO_Int_Pin_G0:
+        case hwGPIO_Int_Pin_H0:
+            extiLine = EXTI_LINE_0;
+            break;
+        case hwGPIO_Int_Pin_A1:
+        case hwGPIO_Int_Pin_B1:
+        case hwGPIO_Int_Pin_C1:
+        case hwGPIO_Int_Pin_D1:
+        case hwGPIO_Int_Pin_E1:
+        case hwGPIO_Int_Pin_F1:
+        case hwGPIO_Int_Pin_G1:
+        case hwGPIO_Int_Pin_H1:
+            extiLine = EXTI_LINE_1;
+            break;
+        case hwGPIO_Int_Pin_A2:
+        case hwGPIO_Int_Pin_B2:
+        case hwGPIO_Int_Pin_C2:
+        case hwGPIO_Int_Pin_D2:
+        case hwGPIO_Int_Pin_E2:
+        case hwGPIO_Int_Pin_F2:
+        case hwGPIO_Int_Pin_G2:
+            extiLine = EXTI_LINE_2;
+            break;
+        case hwGPIO_Int_Pin_A3:
+        case hwGPIO_Int_Pin_B3:
+        case hwGPIO_Int_Pin_C3:
+        case hwGPIO_Int_Pin_D3:
+        case hwGPIO_Int_Pin_E3:
+        case hwGPIO_Int_Pin_F3:
+        case hwGPIO_Int_Pin_G3:
+            extiLine = EXTI_LINE_3;
+            break;
+        case hwGPIO_Int_Pin_A4:
+        case hwGPIO_Int_Pin_B4:
+        case hwGPIO_Int_Pin_C4:
+        case hwGPIO_Int_Pin_D4:
+        case hwGPIO_Int_Pin_E4:
+        case hwGPIO_Int_Pin_F4:
+        case hwGPIO_Int_Pin_G4:
+            extiLine = EXTI_LINE_4;
+            break;
+        case hwGPIO_Int_Pin_A5:
+        case hwGPIO_Int_Pin_B5:
+        case hwGPIO_Int_Pin_C5:
+        case hwGPIO_Int_Pin_D5:
+        case hwGPIO_Int_Pin_E5:
+        case hwGPIO_Int_Pin_F5:
+        case hwGPIO_Int_Pin_G5:
+            extiLine = EXTI_LINE_5;
+            break;
+        case hwGPIO_Int_Pin_A6:
+        case hwGPIO_Int_Pin_B6:
+        case hwGPIO_Int_Pin_C6:
+        case hwGPIO_Int_Pin_D6:
+        case hwGPIO_Int_Pin_E6:
+        case hwGPIO_Int_Pin_F6:
+        case hwGPIO_Int_Pin_G6:
+            extiLine = EXTI_LINE_6;
+            break;
+        case hwGPIO_Int_Pin_A7:
+        case hwGPIO_Int_Pin_B7:
+        case hwGPIO_Int_Pin_C7:
+        case hwGPIO_Int_Pin_D7:
+        case hwGPIO_Int_Pin_E7:
+        case hwGPIO_Int_Pin_F7:
+        case hwGPIO_Int_Pin_G7:
+            extiLine = EXTI_LINE_7;
+            break;
+        case hwGPIO_Int_Pin_A8:
+        case hwGPIO_Int_Pin_B8:
+        case hwGPIO_Int_Pin_C8:
+        case hwGPIO_Int_Pin_D8:
+        case hwGPIO_Int_Pin_E8:
+        case hwGPIO_Int_Pin_F8:
+        case hwGPIO_Int_Pin_G8:
+            extiLine = EXTI_LINE_8;
+            break;
+        case hwGPIO_Int_Pin_A9:
+        case hwGPIO_Int_Pin_B9:
+        case hwGPIO_Int_Pin_C9:
+        case hwGPIO_Int_Pin_D9:
+        case hwGPIO_Int_Pin_E9:
+        case hwGPIO_Int_Pin_F9:
+        case hwGPIO_Int_Pin_G9:
+            extiLine = EXTI_LINE_9;
+            break;
+        case hwGPIO_Int_Pin_A10:
+        case hwGPIO_Int_Pin_B10:
+        case hwGPIO_Int_Pin_C10:
+        case hwGPIO_Int_Pin_D10:
+        case hwGPIO_Int_Pin_E10:
+        case hwGPIO_Int_Pin_F10:
+        case hwGPIO_Int_Pin_G10:
+            extiLine = EXTI_LINE_10;
+            break;
+        case hwGPIO_Int_Pin_A11:
+        case hwGPIO_Int_Pin_B11:
+        case hwGPIO_Int_Pin_C11:
+        case hwGPIO_Int_Pin_D11:
+        case hwGPIO_Int_Pin_E11:
+        case hwGPIO_Int_Pin_F11:
+        case hwGPIO_Int_Pin_G11:
+            extiLine = EXTI_LINE_11;
+            break;
+        case hwGPIO_Int_Pin_A12:
+        case hwGPIO_Int_Pin_B12:
+        case hwGPIO_Int_Pin_C12:
+        case hwGPIO_Int_Pin_D12:
+        case hwGPIO_Int_Pin_E12:
+        case hwGPIO_Int_Pin_F12:
+        case hwGPIO_Int_Pin_G12:
+            extiLine = EXTI_LINE_12;
+            break;
+        case hwGPIO_Int_Pin_A13:
+        case hwGPIO_Int_Pin_B13:
+        case hwGPIO_Int_Pin_C13:
+        case hwGPIO_Int_Pin_D13:
+        case hwGPIO_Int_Pin_E13:
+        case hwGPIO_Int_Pin_F13:
+        case hwGPIO_Int_Pin_G13:
+            extiLine = EXTI_LINE_13;
+            break;
+        case hwGPIO_Int_Pin_A14:
+        case hwGPIO_Int_Pin_B14:
+        case hwGPIO_Int_Pin_C14:
+        case hwGPIO_Int_Pin_D14:
+        case hwGPIO_Int_Pin_E14:
+        case hwGPIO_Int_Pin_F14:
+        case hwGPIO_Int_Pin_G14:
+            extiLine = EXTI_LINE_14;
+            break;
+        case hwGPIO_Int_Pin_A15:
+        case hwGPIO_Int_Pin_B15:
+        case hwGPIO_Int_Pin_C15:
+        case hwGPIO_Int_Pin_D15:
+        case hwGPIO_Int_Pin_E15:
+        case hwGPIO_Int_Pin_F15:
+        case hwGPIO_Int_Pin_G15:
+            extiLine = EXTI_LINE_15;
+            break;
+    }
+
+    return extiLine;
+}
