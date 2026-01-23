@@ -25,19 +25,13 @@
 
 int DSP_Amplifier_Get_All_LED_Status(cJSON *pcjson)
 {
-	cJSON * pSubJson_main = cJSON_CreateObject();
-	if (NULL == pSubJson_main)
-	{
-		return -1;
-	}
-	
 	cJSON * pSubJson_individual_lst = cJSON_CreateArray();
 	if (NULL == pSubJson_individual_lst)
 	{
 		return -1;
 	}
         
-        cJSON_AddNumberToObject(pcjson, "num_of_zones", MAX_NUM_OF_DSP_AMP_SW);
+    cJSON_AddNumberToObject(pcjson, "num_of_zones", MAX_NUM_OF_DSP_AMP_SW);
 	cJSON_AddItemToObject(pcjson, "all_zone_status", pSubJson_individual_lst);
 	
 	cJSON * pSubJson_individual[MAX_NUM_OF_DSP_AMP_SW];
