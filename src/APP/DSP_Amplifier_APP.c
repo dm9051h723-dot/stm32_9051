@@ -804,7 +804,7 @@ int DSP_Amplifier_CGI_Zone_Single(HTTPd_WebSocked_Client_Connection *connData)
 /**
  * @brief 將 Output 狀態轉為 JSON
  */
-static void Output_ToJSON(cJSON* json, const DSP_OutputStatus* out)
+static bool Output_ToJSON(cJSON* json, const DSP_OutputStatus* out)
 {
     cJSON_AddNumberToObject(json, "channel", out->channel);
     cJSON_AddNumberToObject(json, "mode", out->mode);
@@ -824,12 +824,14 @@ static void Output_ToJSON(cJSON* json, const DSP_OutputStatus* out)
 
     /* Limiter */
     cJSON* limiter = cJSON_CreateObject();
+    if(limiter == NULL) return false;
     cJSON_AddBoolToObject(limiter, "enabled", out->limiter.enabled);
     cJSON_AddNumberToObject(limiter, "threshold", out->limiter.threshold_dB);
     cJSON_AddItemToObject(json, "limiter", limiter);
 
     /* HighPass */
     cJSON* hp = cJSON_CreateObject();
+    if(hp == NULL) return false;
     cJSON_AddBoolToObject(hp, "enabled", out->highpass.enabled);
     cJSON_AddNumberToObject(hp, "freq", out->highpass.freq);
     cJSON_AddNumberToObject(hp, "order", out->highpass.order);
@@ -838,6 +840,7 @@ static void Output_ToJSON(cJSON* json, const DSP_OutputStatus* out)
 
     /* LowPass */
     cJSON* lp = cJSON_CreateObject();
+    if(lp == NULL) return false;
     cJSON_AddBoolToObject(lp, "enabled", out->lowpass.enabled);
     cJSON_AddNumberToObject(lp, "freq", out->lowpass.freq);
     cJSON_AddNumberToObject(lp, "order", out->lowpass.order);
@@ -846,9 +849,15 @@ static void Output_ToJSON(cJSON* json, const DSP_OutputStatus* out)
 
     /* EQ Bands */
     cJSON* eq_arr = cJSON_CreateArray();
+    if(eq_arr == NULL) return false;
     for (int i = 0; i < MAX_EQ_BANDS; i++)
     {
         cJSON* eq = cJSON_CreateObject();
+        if(eq == NULL)
+        {
+             cJSON_Delete(eq_arr);
+             return false;
+        }
         cJSON_AddNumberToObject(eq, "band", i);
         cJSON_AddBoolToObject(eq, "enabled", out->eq[i].enabled);
         cJSON_AddNumberToObject(eq, "type", out->eq[i].type);
@@ -858,6 +867,8 @@ static void Output_ToJSON(cJSON* json, const DSP_OutputStatus* out)
         cJSON_AddItemToArray(eq_arr, eq);
     }
     cJSON_AddItemToObject(json, "eq", eq_arr);
+
+    return true;
 }
 
 /**
@@ -895,8 +906,18 @@ int DSP_Amplifier_CGI_Output_All(HTTPd_WebSocked_Client_Connection *connData)
             cJSON* out_json = cJSON_CreateObject();
             if(out_json != NULL)
             {
-                Output_ToJSON(out_json, out);
+                if(!Output_ToJSON(out_json, out))
+                {
+                    cJSON_Delete(out_json);
+                    cJSON_Delete(rsp_json);
+                    return HTTPd_Send_CGI_Response(connData, 500, "txt", NULL, 0);
+                }
                 cJSON_AddItemToArray(outputs_arr, out_json);
+            }
+            else
+            {
+                cJSON_Delete(rsp_json);
+                return HTTPd_Send_CGI_Response(connData, 500, "txt", NULL, 0);
             }
         }
     }
@@ -951,7 +972,11 @@ int DSP_Amplifier_CGI_Output_Single(HTTPd_WebSocked_Client_Connection *connData)
         UART_Printf("[DSP_APP] /DSP/Output/%d GET\n", channel);
         cJSON* rsp_json = cJSON_CreateObject();
         if(rsp_json == NULL) return HTTPd_Send_CGI_Response(connData, 500, "txt", NULL, 0);
-        Output_ToJSON(rsp_json, current);
+        if(!Output_ToJSON(rsp_json, current))
+        {
+            cJSON_Delete(rsp_json);
+            return HTTPd_Send_CGI_Response(connData, 500, "txt", NULL, 0);
+        }
         return HTTPd_Send_CGI_JSON_Response(connData, 200, rsp_json, true);
     }
 
@@ -1105,7 +1130,11 @@ int DSP_Amplifier_CGI_Output_Single(HTTPd_WebSocked_Client_Connection *connData)
     if(rsp_json == NULL) return HTTPd_Send_CGI_Response(connData, 500, "txt", NULL, 0);
 
     const DSP_OutputStatus* updated = DSP_Amplifier_Get_Output(channel);
-    Output_ToJSON(rsp_json, updated);
+    if(!Output_ToJSON(rsp_json, updated))
+    {
+         cJSON_Delete(rsp_json);
+         return HTTPd_Send_CGI_Response(connData, 500, "txt", NULL, 0);
+    }
     cJSON_AddNumberToObject(rsp_json, "result", result);
 
     return HTTPd_Send_CGI_JSON_Response(connData, 200, rsp_json, true);
@@ -1228,6 +1257,11 @@ int DSP_Amplifier_CGI_State(HTTPd_WebSocked_Client_Connection *connData)
         if(ch != NULL)
         {
             cJSON* ch_json = cJSON_CreateObject();
+            if(ch_json == NULL)
+            {
+                 cJSON_Delete(rsp_json);
+                 return HTTPd_Send_CGI_Response(connData, 500, "txt", NULL, 0);
+            }
             cJSON_AddNumberToObject(ch_json, "ch", ch->channel);
             cJSON_AddNumberToObject(ch_json, "trim", ch->trim_dB);
             cJSON_AddBoolToObject(ch_json, "en", ch->enabled);
@@ -1249,6 +1283,11 @@ int DSP_Amplifier_CGI_State(HTTPd_WebSocked_Client_Connection *connData)
         if(z != NULL)
         {
             cJSON* z_json = cJSON_CreateObject();
+            if(z_json == NULL)
+            {
+                 cJSON_Delete(rsp_json);
+                 return HTTPd_Send_CGI_Response(connData, 500, "txt", NULL, 0);
+            }
             cJSON_AddNumberToObject(z_json, "z", z->zone);
             cJSON_AddNumberToObject(z_json, "vol", z->volume);
             cJSON_AddBoolToObject(z_json, "en", z->enabled);
@@ -1270,6 +1309,11 @@ int DSP_Amplifier_CGI_State(HTTPd_WebSocked_Client_Connection *connData)
         if(out != NULL)
         {
             cJSON* out_json = cJSON_CreateObject();
+            if(out_json == NULL)
+            {
+                 cJSON_Delete(rsp_json);
+                 return HTTPd_Send_CGI_Response(connData, 500, "txt", NULL, 0);
+            }
             cJSON_AddNumberToObject(out_json, "ch", out->channel);
             cJSON_AddNumberToObject(out_json, "trim", out->trim_dB);
             cJSON_AddNumberToObject(out_json, "delay", out->delay_ms);
@@ -1416,6 +1460,11 @@ int DSP_Amplifier_CGI_Parameters(HTTPd_WebSocked_Client_Connection *connData)
         if(ch != NULL)
         {
             cJSON* ch_json = cJSON_CreateObject();
+            if(ch_json == NULL)
+            {
+                 cJSON_Delete(rsp_json);
+                 return HTTPd_Send_CGI_Response(connData, 500, "txt", NULL, 0);
+            }
             cJSON_AddNumberToObject(ch_json, "channel", ch->channel);
             cJSON_AddNumberToObject(ch_json, "trim", ch->trim_dB);
             cJSON_AddBoolToObject(ch_json, "enabled", ch->enabled);
@@ -1437,6 +1486,11 @@ int DSP_Amplifier_CGI_Parameters(HTTPd_WebSocked_Client_Connection *connData)
         if(z != NULL)
         {
             cJSON* z_json = cJSON_CreateObject();
+            if(z_json == NULL)
+            {
+                 cJSON_Delete(rsp_json);
+                 return HTTPd_Send_CGI_Response(connData, 500, "txt", NULL, 0);
+            }
             cJSON_AddNumberToObject(z_json, "zone", z->zone);
             cJSON_AddNumberToObject(z_json, "volume", z->volume);
             cJSON_AddBoolToObject(z_json, "enabled", z->enabled);
@@ -1460,6 +1514,11 @@ int DSP_Amplifier_CGI_Parameters(HTTPd_WebSocked_Client_Connection *connData)
         if(out != NULL)
         {
             cJSON* out_json = cJSON_CreateObject();
+            if(out_json == NULL)
+            {
+                 cJSON_Delete(rsp_json);
+                 return HTTPd_Send_CGI_Response(connData, 500, "txt", NULL, 0);
+            }
             cJSON_AddNumberToObject(out_json, "channel", out->channel);
             cJSON_AddNumberToObject(out_json, "trim", out->trim_dB);
             cJSON_AddNumberToObject(out_json, "delay", out->delay_ms);
@@ -1469,21 +1528,30 @@ int DSP_Amplifier_CGI_Parameters(HTTPd_WebSocked_Client_Connection *connData)
 
             /* Limiter */
             cJSON* limiter = cJSON_CreateObject();
-            cJSON_AddBoolToObject(limiter, "enabled", out->limiter.enabled);
-            cJSON_AddNumberToObject(limiter, "threshold", out->limiter.threshold_dB);
-            cJSON_AddItemToObject(out_json, "limiter", limiter);
+            if(limiter != NULL)
+            {
+                 cJSON_AddBoolToObject(limiter, "enabled", out->limiter.enabled);
+                 cJSON_AddNumberToObject(limiter, "threshold", out->limiter.threshold_dB);
+                 cJSON_AddItemToObject(out_json, "limiter", limiter);
+            }
 
             /* HighPass */
             cJSON* hp = cJSON_CreateObject();
-            cJSON_AddBoolToObject(hp, "enabled", out->highpass.enabled);
-            cJSON_AddNumberToObject(hp, "freq", out->highpass.freq);
-            cJSON_AddItemToObject(out_json, "highpass", hp);
+            if(hp != NULL)
+            {
+                 cJSON_AddBoolToObject(hp, "enabled", out->highpass.enabled);
+                 cJSON_AddNumberToObject(hp, "freq", out->highpass.freq);
+                 cJSON_AddItemToObject(out_json, "highpass", hp);
+            }
 
             /* LowPass */
             cJSON* lp = cJSON_CreateObject();
-            cJSON_AddBoolToObject(lp, "enabled", out->lowpass.enabled);
-            cJSON_AddNumberToObject(lp, "freq", out->lowpass.freq);
-            cJSON_AddItemToObject(out_json, "lowpass", lp);
+            if(lp != NULL)
+            {
+                 cJSON_AddBoolToObject(lp, "enabled", out->lowpass.enabled);
+                 cJSON_AddNumberToObject(lp, "freq", out->lowpass.freq);
+                 cJSON_AddItemToObject(out_json, "lowpass", lp);
+            }
 
             cJSON_AddItemToArray(outputs_arr, out_json);
         }
